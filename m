@@ -2,101 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85DB606A31C
-	for <linux-um@archiver.kernel.org>; Sun, 29 Nov 2026 21:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED4F606A325
+	for <linux-um@archiver.kernel.org>; Sun, 29 Nov 2026 21:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yrXm9K6R;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=AclwH0XS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=htss3fku
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hE1Ft2+8;
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=d8vRzxYt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=fgU1rEkA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Content-Type:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VjHMIfI53uzAgIXaARXry7nuWx4yT+jLVI2Vy/w/QBk=; b=yrXm9K6R3HHUyKuPF14a1Qn2eM
-	B9U2/hcp/tHIuQ9du3xqCMx0pN0jAZbS2Z07rVhb5rXLk8s/iegqSOf5aiwP0vtw0W6jcp7PsUuUf
-	18OENxGwKS8YgEC/UepEY2DfGzmfh27IhkID1wbXLAec9mXdPUjOMUFRoffHuSuUsYAXBRwEx4KXN
-	RHSmEB4eQwraM9hNodP4Ol/G1BGA5285JQL5vL4BEmICR6h2Z/LWewRHWkq3RaCmias7C1EJRpYII
-	RsHBx78Uc23khGQMN4/+Bedi1VJA3G3yME5EQR4uypez9d9JoCijLh7yd4pRBve7rxTV8I1YVk+Ka
-	RtX/5ejg==;
+	bh=vhC5fsQg8d45Bifcf6O71h8hSOeLuwv1nI5aMDxT/f8=; b=hE1Ft2+8Bt2dIpQv/Jle4+GrIJ
+	5Zadqq/8U7q5z2E10+EDUfdAeyuIbHgrIUQC4w3B/fm2wmte4A6A5pLq01ONVQYoVs0oaqRh+L1WX
+	ecoa5xCi7LTivuVXYVa4Q/fyYIQ/BHxjWRMa/xgzkMPEo+hFwHVX4eccCKpQ3l1mLblODhvItPSBl
+	cCwrZvY70B0yWB9FWj4LmxqwRmGj5WB33xCyBVN11EEVjtqHJHduPcGgSKVkKq7vc554P4GA5LfIb
+	C5bi51CVxJFcwZonzaFRlksH1BU6/nLlBK2Forf6e2m1fEGmcILzbvq0tFmvxLNNuXkmQwdRTkINT
+	C+/gWrQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXmWQ-00000002VhM-0QGb;
-	Sun, 29 Nov 2026 21:33:22 +0000
-Received: from fhigh-b4-smtp.messagingengine.com ([202.12.124.155])
+	id 1xXmWb-00000002VkW-0QZ1;
+	Sun, 29 Nov 2026 21:33:33 +0000
+Received: from fout-b3-smtp.messagingengine.com ([202.12.124.146])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXmWM-00000002VgA-3ljI
+	id 1xXmWU-00000002Vif-3UMX
 	for linux-um@lists.infradead.org;
-	Sun, 29 Nov 2026 21:33:21 +0000
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 8E3E77A035D
-	for <linux-um@lists.infradead.org>; Sun, 29 Nov 2026 16:33:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Sun, 29 Nov 2026 16:33:15 -0500
+	Sun, 29 Nov 2026 21:33:30 +0000
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id C4C611D003A4
+	for <linux-um@lists.infradead.org>; Sun, 29 Nov 2026 16:33:25 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Sun, 29 Nov 2026 16:33:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:reply-to:subject
-	:subject:to:to; s=fm3; t=1795987994; x=1796074394; bh=VjHMIfI53u
-	zAgIXaARXry7nuWx4yT+jLVI2Vy/w/QBk=; b=AclwH0XSeOi4WAnzQvXwgKXB9l
-	Wpdn2SFmKfYHS/Qr08g/OlkE9u0v2es0m3eRGTPxVXavjXwxbV8YBioTG0KCMEbp
-	Ix66GtFK0jUoyiCuPNBJqBordjxfXCrRUTDXH8WMlnVngwRZue4g7yF49CtPjzSn
-	aESXVZ1UbxlnA7pBKzLitrG0ruikBlubpVCvOQvdcF6AAgzHe6M9+Sto9OPW+dBm
-	GRnvwNd6cmTF4bonkwM5VEnUY0vh4G8hUG3kLIgpa/O4JM32s+eyydzm/A8yq7Z7
-	28X3VsZZ9+iyLDE8VTsEo6Bz1mOWcSD3UwF3HVMiM8GlkSP9ol6aatY3lEOw==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988004;
+	 x=1796074404; bh=vhC5fsQg8d45Bifcf6O71h8hSOeLuwv1nI5aMDxT/f8=; b=
+	d8vRzxYtjjXySYt3u15y6yd9tUQ+EZLtkXczC1Osik+6o+jyTYtQqsGkyugR19x2
+	brJPdF4C4tcJPZkn9D7bEZwK0jpG+18TaCl/AdunshjJfwpxrDY/NTZAHT04vLTP
+	6WW320Gvbz5S17cTyx5OV7OokCaUDJULybihIkuoMRwg2ByDvrtHsbLk7Y0eKwRd
+	e1Z06rK0RVFNPpmoEgl7Zq6HiEsT+JpIDkMlh3DWwmONKYFgXsTA9d2I2M/RuVgI
+	TQfLFelW6PYEeIMIMA0dPN63g4MMoeMwxHl0cKoPXRj5RevMOkESWnwJxwEpl79w
+	v6KTS7ZrqF0jBQYwzDHPig==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1795987994; x=1796074394; bh=VjHMIfI53uzAgIXaARXry7nuWx4y
-	T+jLVI2Vy/w/QBk=; b=htss3fkuVQJkmFVw/hPnsEArr2XyyC7zaVpObeEThUL8
-	thz7Ctx6ABmjNId4ocJQApa++eAH9hpQafVeUz0KIlapO2VArvPvGNXQkWfOdOHG
-	XlWRXAm9isp1DCryepG4USIIYt1W1fUTxjEDCklc2ykL8hjZAJ2JIut3Ed8Z690F
-	+z+1BTvV/QLezqfd2vZ+eXS9Zu7hnQP0nVEBtgTe7X66J1FcXYEs7QvzkPfoEfHH
-	PpUohbsQoF+ZGMUDbSQuZ4x9dSwOBqmQlA1FtBOTsRleCgCLXUVXSCDrsweROMLq
-	+/YZMoUdNA3/zkVGDJZqH9gLMFxhnBLS9KdwZL6uNQ==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795988004; x=1796074404; bh=v
+	hC5fsQg8d45Bifcf6O71h8hSOeLuwv1nI5aMDxT/f8=; b=fgU1rEkAdQDC7Oba6
+	D1NJu4suDxjsm5aPB03W2SSum8BiZVNuWpn8+pXpfrj0o6PbonX5RoWvqpV6mq7v
+	Yg7tVHnAsfWDthZ+gLCC9NBITqHnY9CGFjkAFLkkMFAKJAYLT/gm162xTxeyU3w0
+	YkL0NhZawMcNm3dGosiig+5xejwOVI9sWqMy2Sa/997Sy0zuAurMoECQ122sv1uL
+	hI1+a9zYeYsHa8Cv8QutyiCKl7fNYn+/+0cFWTOxeo7AK0wBFESNlpZ40kM4kKye
+	/LGCxkuPredfOi5YqgGXsOQYIUBFrT6jyycIOW/ei46cHMjw2rPCnVOQyEl2m7UJ
+	GrV9A==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795987994; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1795988004; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LXVtQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm3:rsa-sha256:qV++OKDdzYQYShra16FT5g1qZ1wTb6g5WEUc5hhwZdQkJaF
-	ZofFzbXHYp1ZL6fpH+BTchs0zTLJUbF0gIBAcpwhz1KJjNzsQH8g4kFbWYmZlf6J
-	wDdUGpaAKFCLgjq2zsElmQAGOD8yltNqJfN2huzM0+yX7N6jd7mc+urT8GVXdYhT
-	IXmHr1E7P8qS7BURS+povHadJ0GcWfLZZNCmRzm3zgDwGfUlfE2vKjREKtv16zHd
-	TAvOHPMrc+sDyDnPikmkMCeHgwJQ8IYtRybYJrxWhC6NbBzCfeVgVikIgVbeGMHK
-	kRrgkGDqDgDpRo9ITy/HWe5JQMPCZ0etfcB0mdg==;
+	s=fm3:rsa-sha256:OzlwkYoWR7kMKvBxnUBNpbKD6Ld6yFvIALqZbx+i6pQl8qz
+	RPGG73Stb+JE+BFAHnsIwGcNd7h2GRFJITreK6OQKZDVRbZiqobRTj+jsLlcCMRP
+	2GFH8VeU8dUslLlokgYCz6wkgt8UtlDTJDyeraNQcPxNf4q5HK1vq+EBjsdJzxJX
+	2MG7ybk7aEftbO/QXckwEs/hk6WTsJWkGO1KMmrUOwvcLEspENgyIfRh8oMDj7Ye
+	cLMFXS52mkS5/8sDcTZGXI08rJG/N7PsfC2TPaqdJY9w6sWcs5G12J653mOoA6w3
+	6DOACuQ+9ynAJLybOnDfjw7sAslDDJADJtQKJGA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,reply-to,subject,to;
-Message-Instance: m=1; h=sha256:DoHfzUWb2Q1HE/KgnFRD/zDJzgwgA9jBZEKS3SnSbiQ=:YzXDEwVR9eNPmll2e24GgmtCuMURx888ahEhcATOtbs=;
-X-ME-Sender: <xms:GJoMa7R6b89f8Ys2e41FDlJUnK89VkH_Nys3T-ZXwc9krS8kY22tTA>
-    <xme:GJoMaztUiMV6ZCQKKjUew6ZpExNikvqmhyeWyV8KAE_WX_QapJ623vJesBGmWzThY
-    j4J7XBA4yM9XanjO5iEK_meKCu6EAEe3_ssUzulpm27Y5tm0v0>
-X-ME-Received: <xmr:GJoMa14xDBl9a3O5fcjV0OTcrXU1jbE9u-ooy2F-kflV_YLUXUSjxKONjOuaKtdZKNk4bBJfXAWn6ABk1WauhjTGPH-ByXE>
-X-ME-Proxy-Cause: dmFkZTGMYYIeWdLBRtLnn54B80UgU8+UwZTIrgiHFhNPuZ5Yk4MhiCV6Hkr5aD8WPoejJC
-    bGP4lhKXhheTjaYJ/3LtPAOxcK2vd6eN/tcmIT6CNKCk7syym205YYIcAjVm67lrV4zFq9
-    bod4Z4l6p4wBRwIsmFTdEdS8fYX5Tu7EHOyIqspqVSnGQJOVoVgMaXV9EjYopmn6+h2BiY
-    qPUVfgrV6/MT0abRVU6rP+7ZJ75YePsppBrEmV+TfRhoeswMGGJwYDqB4AsmCCTsSjXwvS
-    hVxkdCm7q2i7718hPF/gDcpCW5QSO2PHtV6XbgZptT5ZHB9+WxDey4Z9u9SbPvoR6N32DD
-    8AWu2DWg20VS+5J4yJYKdRy5Zu5AxnHvLT1Hs1KQAiAf8WwDq88CnKMmBgrAqCSJI+i68S
-    e02X/gedavKN5bcvKbAon4Yzk2GNiB8zhl/APZGZDt3rrUIDirxWR0obPxZJAuatALgsDu
-    eMAcmDEoU4D6Ct4fLT9H16O/3Q72bSU0VPRxJSIW1MHgqq4yG/kcU4kfjswcBzXI2rGZrq
-    oPHGujgpX1vQnEzhsiplJbxbZ2GZtcSw39pKuBo5yN2nalc2wF0t6KBS5K88b+Ai6SEMJK
-    l1ctlrOjcnp1jgvI+P+eH0/8Zk2kcx/kO+wCxQbvgiAcglgHeh+vsd64yHjA
-X-ME-Proxy: <xmx:GJoMayKx6cmVEZ88lG6kGSMa1fPjXQLHliB3tj65Bt5b5cHWQWwLgw>
-    <xmx:GJoMa_TrW88cKCqukLLqld-x2q3Q9CLITtB5WEJ0WcBTEtRs1Xu0zw>
-    <xmx:GJoMa1qG4nmzZ24ZQMjyHNxkggMORUMqz9GqZhkBdlIwLnQy7ViS5A>
-    <xmx:GJoMa9ZYbITesBSDJYq-G6lSSZzdA08JrzHkr2GEua7ZIiavaPgPGQ>
-    <xmx:GpoMa7wFWRmm9gIyTz4EOse9dHIF64iloTnFlt6GvYVoIxCsj1UNgxjl>
+	in-reply-to,message-id,mime-version,references,reply-to,subject,
+	to;
+Message-Instance: m=1; h=sha256:6RXvhcTPUFPZoQC3nH1OcVkLK041cRgcIeRedkALZss=:m48h43R0vdMJ5ex7CmVr71oScc25CmsJQRrS0xAhUYk=;
+X-ME-Sender: <xms:JJoMa-FRl4OpHLa28y1UWXdlMCFGJdQSw7XB1yXIBCqF9QixEzjxew>
+    <xme:JJoMa2RgTam1yf0_hdkx0RWHR2GnwnyBZOffIYTSgW8RSDV9tfjjRY0AODZAE7f_N
+    f7ktF9jNhlMtX73ZZ-392doyLNo1PWP5lpswxhTsKqv_ISpfvg>
+X-ME-Received: <xmr:JJoMa9M0q-DQd8QRNw07s3daCgLg1igjmfYMQtfucPf2y6BrtJtE6ZpqQPoDIyN8g7ICeLnWvp9cBYaAdWC-WR2a9tAHL0U>
+X-ME-Proxy-Cause: dmFkZTGfp+6UBLGiiDzhhvWZmQgOIh1cOq5mJlXMIt9t8f7mgPkw9O54UqDYx8m+G8xM/o
+    Glp6CyspmZznXyFFGTCiv0+krGDh55+K3LA9NTcd2lLQv7PKNzaQhv27TLlWxE8jja9yt/
+    eWlUFkLA5Mr6taIlfz0dk/M2LK2EBEcXYVypLDPkiTTWLeGvj4LSG0FLNy+RdJxiQyRXZn
+    Wtdviy/lwLA5MUDNqsONoZ0BA3L1qr3jXexL1MpEbyY/vX4FIEohn710ZVd5tExKi7b4rL
+    GDdjuLOQekOyngfsMy6xhvW4PC8qoH2NEz/5pIsvLOSQuF+h6FUmbTSUtapjYLQKLuF1R7
+    U88+YtkZSNo2z7N2jVrSnlX5ndqKJsEIK3MlGq0HfLWXjr+awRsK4azRNWpbeF5asAwjOW
+    EVhHU01+J44L13vDFe4W+v1O06re6d/cLqPXvNxyLnMbADwyjVfQ0YohoPNtpSKnn4fgx1
+    bfvcyR68Z0pI0RkpOFWEO47XjwVzmSLSO7sYuT9KfCzMXafi3fc1if2NN+SHEfnd9UH04L
+    P4EThSAyQ4xBMhxYzmZXKmO1GOVnNkgZ2kFGNr1zcgzzGTCmpdLAxV/j5jIUAJfM4j20Fe
+    0QvKZQgcyOBhqPiJNhZLnHJvdHQ8/O7CJTVk4LWaRrPWCDY72BBe3Sxf0+0A
+X-ME-Proxy: <xmx:JJoMa_NHlUsZBrU0T97g3-kM461rfa88RnltMpBbqHdUY2TPPjuOfg>
+    <xmx:JJoMa_HolnWDkSxfzxTBqRsY4pGE2Bu7DC8tGpISLldzNtJdJxRgZQ>
+    <xmx:JJoMaxOMh9-wPgjdQo_uIlXwA-Jvfbo2zkcjVYcRvj4AifvbEUMQWQ>
+    <xmx:JJoMa5v-X8MsrPJF_0UhMS-iDq444bBWJ00tnZWYuWendjXiuYg4tA>
+    <xmx:JJoMazxAkJVyoEeJngajQex74ZaoUv_rrepV-B1SiJ-Oe59RH553COgN>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:33:08 -0500 (EST)
+ 29 Nov 2026 16:33:19 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>
@@ -115,17 +118,18 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-um@lists.infradead.org,
 	linux-afs@lists.infradead.org
-Subject: [PATCH v4 0/8] multiple-filesystems: prepare for changes to VFS locking
-Date: Mon, 30 Nov 2026 08:21:36 +1100
-Message-ID: <20261129213259.2837044-1-neilb@ownmail.net>
+Subject: [PATCH v4 1/8] coda: don't d_drop() early.
+Date: Mon, 30 Nov 2026 08:21:37 +1100
+Message-ID: <20261129213259.2837044-2-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
+In-Reply-To: <20261129213259.2837044-1-neilb@ownmail.net>
+References: <20261129213259.2837044-1-neilb@ownmail.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_133318_981480_19090C1E 
-X-CRM114-Status: UNSURE (   9.71  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261129_133327_035748_0C89BD83 
+X-CRM114-Status: GOOD (  13.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,51 +142,57 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Reply-To: NeilBrown <neil@brown.name>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-So v3 was a bit of a disaster - sorry about that.  I hope no-one spent
-much time looking at it :-(
-But I'm feeling better about this one - which doesn't try to do as much.
+From: NeilBrown <neil@brown.name>
 
-I've fixed up a whole bunch of problems that sashiko.dev found in the
-afs patches, and made the procfs change a lot simpler.  Hopefully it
-isn't too simple - it does mean iterate_shared can sometimes do more
-work, but I suspect the cost will be small.
+Proposed locking changes will mean that calling d_drop() could
+effectively unlock the name allowing a parallel lookup to proceed.
+For this reason it should only be called *after* the attempt to create a
+symlink (in this case) has completed (whether successfully or not).
 
-I now understand the context of d_add_ci() and realise that it has
-significant implications on my design.  Any filesystem that uses
-d_add_ci() cannot cache negative dentries because (it seems) there is no
-canonical name for an equivalence classes of case-insensitive names.
-And that means I cannot lock a "name" in a directory by locking the
-corresponding dentry, at least not when the name doesn't exist yet.
+So move the d_drop() to after the venus_symlink() call.
 
-I think I have a solution for d_add_ci(), but there is some non-trival
-prep work needed so I'll delay that for now.
+Doing this also means that if the upcall that handles venus_symlink()
+happens to look up the name being created, it will get -ENOENT rather
+then a possible deadlock.
 
-So here are tiny changes to coda and hostfs, several changes to afs, and the afore-mentioned change to readdir in procfs.
-The goal is to
-a: not drop dentries while an operation is on-going
-b: not call d_alloc_parallel() while holding i_rwsem on the parent.
+Acked-by: Jan Harkes <jaharkes@cs.cmu.edu>
+Signed-off-by: NeilBrown <neil@brown.name>
+---
+ fs/coda/dir.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I'll follow up if sasiko.dev is happy, so feel free to ignore these until
-that follow-up.
+diff --git a/fs/coda/dir.c b/fs/coda/dir.c
+index a85be5962e62..b47299527b65 100644
+--- a/fs/coda/dir.c
++++ b/fs/coda/dir.c
+@@ -249,13 +249,13 @@ static int coda_symlink(const struct mnt_idmap *idmap,
+ 	if (symlen > CODA_MAXPATHLEN)
+ 		return -ENAMETOOLONG;
+ 
++	error = venus_symlink(dir_inode->i_sb, coda_i2f(dir_inode), name, len,
++			      symname, symlen);
+ 	/*
+-	 * This entry is now negative. Since we do not create
++	 * This entry is still negative. Since we did not create
+ 	 * an inode for the entry we have to drop it.
+ 	 */
+ 	d_drop(de);
+-	error = venus_symlink(dir_inode->i_sb, coda_i2f(dir_inode), name, len,
+-			      symname, symlen);
+ 
+ 	/* mtime is no good anymore */
+ 	if (!error)
 
-Thanks,
-NeilBrown
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+-- 
+2.50.0.107.gf914562f5916.dirty
 
-
- [PATCH v4 1/8] coda: don't d_drop() early.
- [PATCH v4 2/8] hostfs: don't d_drop() before d_splice_alias() in
- [PATCH v4 3/8] afs: don't unhash/rehash dentries during unlink/rename
- [PATCH v4 4/8] afs: use d_splice_alias() in afs_vnode_new_inode()
- [PATCH v4 5/8] afs: use d_alloc_trylock in afs_sillyrename()
- [PATCH v4 6/8] afs: use d_duplicate()
- [PATCH v4 7/8] procfs: drop parent lock for d_alloc_parallel() in
- [PATCH v4 8/8] afs: lookup_atsys to drop and reclaim lock.
 
