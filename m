@@ -2,33 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6673F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D25E606A32D
 	for <linux-um@archiver.kernel.org>; Thu,  3 Dec 2026 01:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgbM7x8g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xc8IBg6F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8kg2K19l6CON+JqTH5N4W9EowssFB03NyKHRQwBT88E=; b=VgbM7x8gF4Pw2O
-	4JWSZbXxLiK70aOMYhP9OUtX5DgJ83IRG/DbTVd7qflxmJ1CVXQpX26crGVcHkIgpjEEwkH+twv87
-	ZhJHRlSFol6S8Varq0rXenmqlhoN59iohfh/TmeMvSR7ergHcM1Gu1lXx6cBnTvAsRkfR0eQjk3ee
-	XdW/W09QMuffXDF/ue9I9ZIZubg1eiVH9svB+VJGB47+bkLp/bwVRZlQezeWWZ0+iWi9xbyLq/vB1
-	gOARyVsSep8QS8HnEW3+LQ8LwmgUwSBndI0Rz/oT7JZIhuK/SlGUprgzJW3uQUQknlVVE3W6xhR2D
-	J+QRnuaIH1YpJgkA6nog==;
+	List-Owner; bh=oMH2qyDlUTDFdNpXd9VdB/jN7L51B92pLjaAlx20g40=; b=xc8IBg6F+XGLw6
+	hr6Yok7c3tTHnNNiiM2KoWIyXczEpDEqdQgiX03yv04eAMBAuU9drPP612c7UxnFzcWC2yeF+ZcQo
+	tyPhtkqqiy/4OSrQHnPHVi7OuspiqDrj0tGaj/+sL1ijTC5u0Y/Atjf4YsYRnC5/4tEGqT5mKV6zz
+	b4OjCpSOPRF4zANF62GkDyuMgSN/EoGenzNb7/jOovtUMrP1KEz/vchbXpbxiwYVaAX78xFxtp3HR
+	+bilDrwOj84h/ZrFN2WiZOMUU7bo668Yz8q57+LN7Dh6QO8mWfAzb6FYUwzPn1a8q2fF3I+mez5De
+	KrsCDNQ2P+b+R30NDcew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw1u-0000000DANg-0Ugx;
+	id 1xYw1u-0000000DANo-0kfy;
 	Thu, 03 Dec 2026 01:54:38 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw1q-0000000DAL4-0Zz1
+	id 1xYw1o-0000000DAL3-2duH
 	for linux-um@lists.infradead.org;
 	Thu, 03 Dec 2026 01:54:36 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 706FAC9331; Thu,  3 Dec 2026 10:54:33 +0900 (JST)
+	id 5A11AC9311; Thu,  3 Dec 2026 10:54:31 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -55,10 +55,10 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v10 3/6] virtio_net: parse tunnel csum_start
- little-endian
+Subject: [PATCH RFC net v10 2/6] um: vector: trim skbs before verifying the
+ header
 Date: Thu, 03 Dec 2026 10:53:19 +0900
-Message-ID: <20261203.rfcv10.52108.3.zakinko@snowrabbit.org>
+Message-ID: <20261203.rfcv10.52108.2.zakinko@snowrabbit.org>
 In-Reply-To: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
@@ -66,8 +66,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_175435_048786_B7EA467E 
-X-CRM114-Status: GOOD (  10.90  )
+X-CRM114-CacheID: sfid-20261202_175435_463737_C788FA7C 
+X-CRM114-Status: GOOD (  11.94  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,45 +88,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michael S. Tsirkin <mst@redhat.com>
 
-All tunnel related virtio features are > 32, so none of this
-functionality can be enabled on legacy mixed-endian device.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-Accordingly, all tunnel header fields, csum_start included, are
-little-endian.
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
-The nested virtio net header import parses csum_start that way, but the
-inner transport offset is parsed with the endianness specified by the
-interface.
+Trim first, so the import sees the packet as it was received.
 
-If tun is misconfigured to legacy big-endian mode while the tunnel
-features are enabled, the two parses of this field disagree, and the
-value stored in skb->inner_transport_header - which is only
-bounds-checked from below - can point past the end of the packet, where
-GSO segmentation later dereferences it.
-
-To fix, parse the field little-endian in both places.
-
-Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-Cc: Paolo Abeni <pabeni@redhat.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- include/linux/virtio_net.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index fc9667176f23..3135dae031a4 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	inner_l3min = virtio_l3min(inner_isv6);
- 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index e902e78c5ff6..828bd61995b8 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -873,6 +873,7 @@ static int vector_legacy_rx(struct vector_private *vp)
  
--	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-+	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
- 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
- 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
- 	if (outer_th < outer_l3min ||
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
 -- 
 2.54.0 (Apple Git-157)
 
