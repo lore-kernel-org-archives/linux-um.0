@@ -2,34 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF0B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3129606A332
 	for <linux-um@archiver.kernel.org>; Fri,  4 Dec 2026 04:02:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2TIRM5SD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZT6qbnbj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=g/nOn6dEcEYfz4tSGWr4ply5nFQeDEwFV3n7zbyfN/o=; b=2TIRM5SDVKEwe+2tbFliee2dRB
-	v7UnQC4uS3eSu5a9PmNiphLi+BJ4+F07BKF96nqzDBDXeVtDZ8dmmB9nw8hvp+lavF9cahjN6c1CP
-	XjI9M4zuSaLPye0wjPAxg+FPJmsHsyzn+PiAYnqC47b9sHR4mKbD/zpu23eZJPNJARHZE9YUxCzx3
-	NyviyuUom1QXHJWC86dBlC9egYaGWrmoxc7sbZ70Kal0APD3ZVhc6qxU7hKF11AVogSiPivGAGKcF
-	HCHhraIk4izylbTDYbmXyINJBpIRsPBCSN3hsIcxe03oO62cgsMk9ajeJjuuVbWapQ88paK7y4V3u
-	zI4IHfGw==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=oMH2qyDlUTDFdNpXd9VdB/jN7L51B92pLjaAlx20g40=; b=ZT6qbnbj2omkiN
+	O6XrutB+4rtA1DQiBHlA8os1I0uCGu75n1l/lx5ErVApBDjThngxNEDXZdyfMjvW3MdPXx/sIqFjT
+	KEqUvUbRynIa0WzzbGvmxdNYVMBVAzlahhsqVKo186BFdPz/rGlFjOn8CRjN6Dj4J/Q3PkQYjeh+h
+	EzRUxF7n7nhMHxqJE338ksH6xgM+8D6yz8PKVhfplMaW3CHfGEb6emdBTgFtbyJstuDtHO5b/nNR/
+	33/YTZ+MAOc1YKZ40gWyQ8QK+8r/DzrOX1LwwiigrGfUZSdZJ9dji4Trowb5sKNbFYE+rO3QAJCFL
+	P1jeWDskgDFa3I3IwDKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZKVS-0000000Ga4p-0zZg;
+	id 1xZKVS-0000000Ga4V-01pd;
 	Fri, 04 Dec 2026 04:02:46 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZKUS-0000000GZyW-0Nob
+	id 1xZKUS-0000000GZyd-2xkz
 	for linux-um@lists.infradead.org;
-	Fri, 04 Dec 2026 04:02:30 +0000
+	Fri, 04 Dec 2026 04:02:25 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id E01BAC92FE; Fri,  4 Dec 2026 13:01:35 +0900 (JST)
+	id 17D04C9331; Fri,  4 Dec 2026 13:01:40 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -56,16 +55,19 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v11 0/6] more virtio-net csum hardening
+Subject: [PATCH RFC net v11 2/6] um: vector: trim skbs before verifying the
+ header
 Date: Fri, 04 Dec 2026 13:01:23 +0900
-Message-ID: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
+Message-ID: <20261204.rfcv11.99731.2.zakinko@snowrabbit.org>
+In-Reply-To: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
+References: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_200154_555915_19F2C3CA 
-X-CRM114-Status: GOOD (  10.54  )
+X-CRM114-CacheID: sfid-20261203_200154_557162_870BCF4A 
+X-CRM114-Status: GOOD (  12.05  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,67 +79,70 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Michael's series again, now v11. Patches 1-4 and 6 are his; patch 5 is
-mine. The only change since v10 is in patch 4.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Changes since v10:
-- Patch 4: AF_PACKET took has_eth from dev->type, which TUNSETLINK can
-  also change on an IFF_TAP device that still builds Ethernet headers.
-  Its frames were then validated from the network header, so a non-IP
-  EtherType with an IPv4 header behind it kept CHECKSUM_PARTIAL and a
-  VLAN-tagged frame lost it. A device with eth_header_ops now counts as
-  Ethernet too. Sashiko found this.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-The two issues Michael listed as open in v7 are still open, hence the
-RFC: the inner packet of a tunnel can have a valid header at
-inner_nh_offset that overlaps the real transport header, and completing
-the checksum at input breaks nf/BPF programs that edit the payload and
-rely on CHECKSUM_PARTIAL.
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
-Patches 1-3, 5 and 6 are unchanged from v10 and were tested as described
-there. For patch 4 I sent, through AF_PACKET with a vnet header on a tap
-that TUNSETLINK made ARPHRD_NONE, a plain IPv4/UDP frame, one with
-EtherType 0x88cc and an IPv4/UDP header after it, and an 802.1Q-tagged
-one, and looked at the skb at __dev_queue_xmit(): v11 keeps the partial
-checksum on the first and the third and completes the second. The
-TUNSETLINK'd IFF_TUN case from v9 behaves as before. Based on net
-e6474ead54b8, the same base as v10; it also applies to current net
-(90ae4042bd9f).
+Trim first, so the import sees the packet as it was received.
 
-Michael S. Tsirkin (5):
-  net: account for ingress-resolved virtio net hdr state
-  um: vector: trim skbs before verifying the header
-  virtio_net: parse tunnel csum_start little-endian
-  net: resolve uncommon partial checksums at ingress
-  net: add a sysctl to opt out of virtio net hdr checksum validation
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Showta Ishizaki (1):
-  net: virtio: compute the outer checksum of non-GSO tunnel packets
-
- Documentation/admin-guide/sysctl/net.rst |  19 ++
- arch/um/drivers/vector_kern.c            |   6 +-
- arch/um/drivers/vector_transports.c      |   4 +-
- drivers/net/tap.c                        |   4 +-
- drivers/net/tun.c                        |  44 +++-
- drivers/net/tun_vnet.h                   |   4 +-
- drivers/net/virtio_net.c                 |   2 +-
- include/linux/virtio_net.h               | 263 ++++++++++++++++++++++-
- include/net/netns/core.h                 |   1 +
- net/core/dev.c                           |   7 +
- net/core/net_namespace.c                 |   1 +
- net/core/sysctl_net_core.c               |  50 +++++
- net/packet/af_packet.c                   |  24 ++-
- 13 files changed, 405 insertions(+), 24 deletions(-)
-
-
-base-commit: e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index e902e78c5ff6..828bd61995b8 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -873,6 +873,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
 -- 
 2.54.0 (Apple Git-157)
 
