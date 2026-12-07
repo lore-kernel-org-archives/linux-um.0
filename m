@@ -2,82 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2558C606A335
-	for <linux-um@archiver.kernel.org>; Mon,  7 Dec 2026 13:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FD5606A32F
+	for <linux-um@archiver.kernel.org>; Mon,  7 Dec 2026 16:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ujGBs7Pf;
-	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mNzRDNoR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=I7HF0GEnr5CgLs4qyzhj3kmzxvNbAkdlwELwc/ZyrWA=; b=ujGBs7Pfyf9wMZL2UK2izQqNMR
-	XovZDs+utakZLVEj3usC6B0wojJ2y19rIvj7cSX7PT0b14shhrSLxmb+bSsNyEycTGsxwsPEBC3t8
-	StV+wFJeev6bLYawhb1WzXIeAeP51NWI4SsuSSXkECyI/zZjRT8g/RRNWDggvNNlvDcltTUEBpedy
-	/YErvpWKCtFJg6jjarP0ktKMqpZ32UMZjZMqn1D9IixLqDEFWhiKKsnS5JcaG3km9RnhD1MxMO5Bk
-	Y9GDNOMM2m/V7vOoh/xNdhAzFC83+BJ7L1p/cahV9YSmXZUjk//WmVIdveCXgOPKZGPCn8vTCCay9
-	bI95mEMg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=; b=mNzRDNoR1bvvd2
+	Z3mhEOE6HC00zFHs358tsiqLdqkLL7sEA7NRphUiF7M8aArpt/2mqTQZOGQXVPMfeHUr53DxTqSj3
+	Gl0Qi7zxojJv9JkKaS82mU8HfrtJ8bC7/7AdoCO7FqwMLXWuDg2lLjR1u1bSMALhnnJ23vDK7RiXk
+	je1qWSVWPFxx3sN6nc6Kn/zqYAEBFNXOQwawlu3uZKi0abOoyUHNL+slba4sWmFh6aqz3dc57Q64z
+	cW9xw3WLdICFUaz0xIs3/U3Ff5+gl2+odHkprfdKsw5ke+S+fLCg+wLNJ7N2nv2UzDWECWmTGp6sR
+	EDKLcVqZ+8YJ5TaiUMKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYev-00000005mor-2ED2;
-	Mon, 07 Dec 2026 13:21:37 +0000
-Received: from mail.avm.de ([2001:bf0:244:244::119])
+	id 1xabug-00000006X3j-2C56;
+	Mon, 07 Dec 2026 16:50:06 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYer-00000005mnK-3Yop
+	id 1xabue-00000006X3J-3MlK
 	for linux-um@lists.infradead.org;
-	Mon, 07 Dec 2026 13:21:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796649687; bh=nQMDah5T0LU3DfuHkkJeYlQ/pOXC4ahw3KNXP7vglts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ilDPiTk3a2GpigVVovQsZNNegBXgIixzgtmJiJAzRTtWubeQBNoripzw7ovqNZmzQ
-	 aMU8/0iVPgZ07+OM3D0eroYI12lO9jLXGF8gGh7zny26G3OPwtdB2crMIFRNXlTrp7
-	 98/ET36nVU1EaSfAsI/gr5lT8Jw0kcPMOVnIdX/+ovSUY8bp1yLZiE9mS7N9+I1hrD
-	 6NKCUqtwpOALmLK3UP9/mpsPRTDE7FrhPev89h4WVpbS8cZtfeCo+5B/6hxb4rLI6C
-	 tMELk7ktPyVqPFFOsWzhgj9arBcngLeDJX2AX3KR7yq657Z6Jt9bldBm+UM9XLpJW2
-	 DWf1moMRDfTHw==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b16b2d7-9684-7f0000032729-7f000001c9c6-1
-	for <multiple-recipients>; Mon, 07 Dec 2026 14:21:27 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 14:21:27 +0100 (CET)
-Date: Mon, 7 Dec 2026 14:21:26 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: HONG Yifan <elsk@google.com>
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Masahiro Yamada <masahiroy@kernel.org>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
- set
-Message-ID: <20261207-sophisticated-fine-starling-1818ae@l-nschier-aarch64>
+	Mon, 07 Dec 2026 16:50:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 0E7926232E;
+	Mon,  7 Dec 2026 16:50:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 45FEC1F0093B;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662203;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=C+RrHxYqiHoh8NEWBQ3WFnYmLHnR13wohQ+RlP0LMNygGGvXlWnusKpUwE0fjZNl2
+	 TlNW1HieRGm+EsgRTgd1rRIcXA4+nrNFSiCEbMUkTqZOvGi2fT+CPS16RBRmA3gtFi
+	 AhC8fEFDKW1/ShSoZeQuceFhvSsTTGf5OItOBfT5KRldnzQfMpDOzLYlSbctd0HeRw
+	 xncWAGkz3dRsQgHmH4SvuXgxa/kYr3V4/9NjuxqMtZP5qMBCqfRaxwY3AcaJ1e7jlI
+	 6vQyX7j0eKQvnT3dOFWqVj5Z/+IKjKpfqCMumf4sfFq//wIk1Rrz0M/IPMedRjafOu
+	 etUYZksYNsxPQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
+Cc: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ Masahiro Yamada <masahiroy@kernel.org>, Richard Weinberger <richard@nod.at>, 
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+ linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
 References: <20261204232102.1380500-1-elsk@google.com>
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH
+ is set
+Message-Id: <179666028251.634644.11000162281106441279.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:18:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796649687-DBDB4B72-06A7E1B2/0/0
-X-purgate-type: clean
-X-purgate-size: 1714
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-02  mail-id: 85772A0536  external: no
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_052134_532219_6A6BE1D6 
-X-CRM114-Status: GOOD (  13.64  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=55VE46ndIiNHYhjsUznvKi7Tn79UOrtkJ9kuKJxB6rY=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtw9H1CoHIGZQuRSkaF5HuQATAxJQy6N9wFIE
+ DrlHPPjfpiJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcPQAKCRAHUgpwFiYS
+ aco2EACeqY7S0jqbkCFm8bkNw6C4egWheS1GHY+0aVPtzY8uF9RrDtU+1d5qaXi/iBLJnXTfdrC
+ vBmBdX15kJx/E+Ekj5qgd0La6kT/8VQfuxwJmASniu80MRb+v73CVE6I6BBIQX7TiPjHkrGL+S8
+ U/5Co4XAsSoMLBCwF10zMCdLgWPzeL+Qg1t9XW5rdIMHqlJxAM2TbqXJgXbsx9zh5g5PTLB06cH
+ NY13d8qKy69Wt4MUxJ0FY4V0nVLoC1TB/4kvFFMU9jF3dvYjzfdGgUj3Bmzs6Ik9cZHuaL9RiWP
+ N6PikvlFGKePGSCT43GpVqrj/42LRG3SU3LpbZd6EaS2Fb5Sed9i/MxepWQ9IvdJ4eI+HEkm4jQ
+ z2Yie7Yk0bp3s2V4liZmE1BbtDxR0KtxCFmDsOt3DAJu1E7NBdYfLomWtoepJjJgrfRLGZk739n
+ s6btiTUMwU2ywNL1Lm+9YNA9HI8Igf0y3CxrU3w0NcNqYYJazjD1Ef4/QF/sxdH2jE9PuP1DosX
+ xIdln99NrYtSEEp+82Tvyzm8B8Ha2fyBhD210rjp7+NLsQ/kQWonwzUoQk3yG7zO1/vMuIYzkeG
+ 428EJVie2k7fLoCRuMkurLjANXAh67pMADmHv5DdRNFNY5cKXYx4YtG6wnC3ia9nJ29MzMwxDW3
+ HSBvWU3yS3clDsQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,47 +89,34 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 11:21:02PM +0000, HONG Yifan wrote:
-> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
-> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
-> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
-> archheaders a second time.
-> 
-> Because headers is in no-dot-config-targets, the recursive sub-make skips
-> include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
-> -Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
-> causing scripts/unifdef to be recompiled on every prepare build with
-> CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
-> recursive $(build)=scripts scripts/unifdef also races with the scripts
-> target even when scripts depends on the outer scripts_unifdef.
-> 
-> arch/um/Makefile's archheaders target already invokes
-> ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
-> arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
-> directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
-> arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
-> into top-level headers.
-> 
-> Investigation, verification, and patch drafting were assisted by Gemini.
-> 
-> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
-> Signed-off-by: HONG Yifan <elsk@google.com>
-> ---
->  Makefile | 8 ++------
->  1 file changed, 2 insertions(+), 6 deletions(-)
-> 
+On Fri, 04 Dec 2026 23:21:02 +0000, HONG Yifan wrote:
+> kbuild: avoid recursive make headers when HEADER_ARCH is set
 
-Thanks!
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+[1/1] kbuild: avoid recursive make headers when HEADER_ARCH is set
+      https://git.kernel.org/kbuild/c/5c07d041
+
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
+
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
+
+Best regards,
+-- 
+Nicolas
+
+
 
