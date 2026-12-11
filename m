@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA1F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B270E606A686
 	for <linux-um@archiver.kernel.org>; Fri, 11 Dec 2026 17:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XJThX1JW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIovINsD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2yMwWpbN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZbBss8R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fV0evffgB/xrZ4reIcY04ZTUYuRc/DkU6cChmDOGquU=; b=XJThX1JWUmLgBSn5H40CLW+W0f
-	a4dGKokyh40GHVS27u+OvGHF3u/JQETsGlFNmVkhBoZIxWblXnkfe8+pEtOXmQLITcjm3kjC1aH1Q
-	vRk6AoZ+zddElyXj58vLuYpVrugtwZ7SzjcZL/7Gm81C1sEFafOSWr2oug/QitUZUqIXUu1YVdScv
-	XZSCZBE8oo1g8S20bnZxswsXsXR5SrQuppyV2OSmJwYOdwd1EFYw7AH9noFt4F3l9ZcvdG7kWvfT8
-	pw56JlgyDsIHrvAbA8/1IISSaZeSmIVF/ykou4KPnlIYTmvCsR2q6xPuhF3BusEqLg31h1I+pJyaJ
-	7hWJxygA==;
+	bh=ZVjh3kCHvVyrFL0W13xXllYGDs4m0+j0DWJsgauTkW4=; b=2yMwWpbNDVcnzbXEBMeeUs+dOK
+	Y/ig4F8fr17qHsspvBjQhN/18VQer0dPx5kO+H4xQX9Vd5gZkwx4oxhC1cWb34rry1RAG6D7K9Z6F
+	jISGdseZoOc8OFKXlJckKm28m8cKO7dJUuvcoCwgPJHPtorvzSUtiW8OqUW1O82jI6D3RFv/X1qle
+	At+Wt7Peg0hBlHShx41kHEdKtUf5fnndjAEy43EaAKV8VfHBPZFB5F17sdsthiicf++GyNuZjWoOv
+	J/+BrHUzQe/dtRbL2woEoSM4idQF+VZQb74yVIZ3rOhRuTODEVqlCpk3h/RfK9F5ud0RGRg/5WMc3
+	0vrIJmoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4uR-00000001Zmm-1a4l;
+	id 1xc4uR-00000001Zmv-1yXV;
 	Fri, 11 Dec 2026 17:59:55 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4uQ-00000001ZmM-0375
+	id 1xc4uQ-00000001ZmP-1Hgd
 	for linux-um@lists.infradead.org;
 	Fri, 11 Dec 2026 17:59:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1ABD960D8E;
+	by tor.source.kernel.org (Postfix) with ESMTP id 74D0F6116B;
 	Fri, 11 Dec 2026 17:59:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797011992;
-	b=Y4JBGP7FxF1MFljusH8kWeztykc5rmAB3KmTV+cbRT86GCQYvlZzxWMSS4yRxTWX5nJ1
-	 CPsSPvvSfaI+ENxhSO54DPudtQiYISmm6a7GnXU3caHxZJTrnc/E+3KVVKT8D1E8F9tkm
-	 h7oUfIBf83rF0FyB1J9GYE0SB+whujaBsmURjKa9uwBLuruTxBNofE6IZtXZeyW7BAJGK
-	 8PQuk6TmUQ91Tj6aEtcm5NXCNihDqhLjyhiXRBnNzsjDTi+isvKmo3eTP8p5oSyiqVld4
-	 Il+MzRAMUdhwt7FQJ15hZ40Ma94p2s2hgr1qVHRbPc42c/cWi36AMDI7w5fO0TwfGkA==
+	t=1797011993;
+	b=zh7SltYej0HANyUQ1WZO7Hhj/Ck7d3C9JgtNdPNmXzx3ex7msqozl/0Bo/yY1iLjIsua
+	 s0MuVI5Ashr3Ng1etb31pfVilzSlaPN0sGtGnWAqMESG+cy7KRb2YcQzEK9IDo7Hhv89G
+	 qKVQ7fsJIV4pHNEH+1mKwomTJ7jdQfJhbtT8Mi9JJHVWENwyiHQrXO3hLX+nIc6+I7oCd
+	 uBNMVijXJn75qCDJ/Im7EIBe75VDbSiaK2/CC4xJJ4q/cEyRInO4TB1AWMmO2vmKjJ7ru
+	 gDwjf8Ewwt6U2pRMLdk/XqYqcugYToYd7cDgyQ9hIa3+o1svHI7jTviYAcgRf+8hnSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797011992;
+	c=relaxed/relaxed; t=1797011993;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fV0evffgB/xrZ4reIcY04ZTUYuRc/DkU6cChmDOGquU=;
-	b=jRqT9a4j2sMW1gtWwEbUEjGodqXZv/r5n+eOt39cvooifQSBocgUWSUt6rw0qiyr2GCW
-	 Usxm31vFNqsDSRt9O14KA80GX955G9XLk18weviBQmosTOcw/pCaPSpfQdPiuy12+Aogs
-	 sb6tSt/5ixkVXs8LXTNNqnk+dufHb026JTXO6evthgdNseMc07HTsOmFZnR6IRESn644V
-	 SJAmspCeRqnsNsKjcK8PUR1Fa/XlmIRMZ1w4VXGjBWcIFBwD6U3MGweKnkMzGceubFuxl
-	 kR2XIexVYeE5FUP19l4GI+r2iRcF+MCIrZXmNUFsF8MOwJaIA4mL2QGJmWOzkPA/8GA==
+	bh=ZVjh3kCHvVyrFL0W13xXllYGDs4m0+j0DWJsgauTkW4=;
+	b=xde0YgxuzvXYyp+br2mI+tAaS1JKg2np3DrPDwexWHhgU6Ac04Y/ajTGe0eFxEvvnGL0
+	 nzOw5Q3VTdsYW4p827KHtbxgxZpxu/3lNROpbvSOq6bF9OBoMNj1qWDLFh/ZCRD6NPdud
+	 AY+Lm4PZp9Cu8wozYT2oFfDp+hhbFa56myEI3xPEz+Bf/GZn0u/pXg6Pf2NN5tSptcTHo
+	 g5zAv6bMsquuTFO7apMI2DyUDaMKADb6CLRJzfK1W7l4yhMDhsrWN+od3Grq0zcd94w03
+	 hCRHO28HOiKca6VytyxwR4aedhLYk/OYSol5tEPvZ9OsJsUxELdssXPlvbGVU0TLzNg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1865A1F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 481171F01564;
 	Fri, 11 Dec 2026 17:59:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011992;
-	bh=fV0evffgB/xrZ4reIcY04ZTUYuRc/DkU6cChmDOGquU=;
+	s=k20260515; t=1797011993;
+	bh=ZVjh3kCHvVyrFL0W13xXllYGDs4m0+j0DWJsgauTkW4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dIovINsDn6OVzm/JMVnu3vClKYRCa2LJ8u/GlwBwuwhpdmD0lg7Vh0NNKukXQTnz7
-	 +/ejUpj+LdzJ6Y9ZZA+i2U2+fDA4NimWZlTg+lH4qODfuvHfd/HiPZRO8hsA9NKCEH
-	 RJ2/qFndlOiPtcxTNPZ3E+u07xKP/0lPpWldr7emVxjx4dafZxLgjRWtIiin3I6mJG
-	 a4llrahvGRje3omftCT+Bbn4A4scsTzgBcecezvVrXAd7FBuqwifG7TzJA0lQwy1Cm
-	 QUWAH/XXjC/J0Kw2a8Ob9QpSBYct0bhyHjHbiutNjNguUnp54qSEeiyamOVwhdRFVM
-	 8GH3uds5A2aYw==
+	b=XZbBss8RLO+KlkKZaJT7+Sk+3phjbzZSaDXh2CIAODTpE3WNdTqyxrvmn0OyvOnGS
+	 Uki2AXsQLvZBiBSlTcHh/a5U+IRE8CCL2+Tvk/ILbWgyKPcxLjL+uat5HSFiK1iUeW
+	 s+BmtdwVO5nDwgm4hPLiXbBW6M6b7VoH2FsBp19jKIrAuCNdAr1hmBO29XlCciudeh
+	 fXtVue584obrqjFG0NHnTH6O1Wr9P9TcDNCXPkZqhxXhB5zH/IP/nfLSmx9XkyyO1j
+	 vzCDzU0d01bMAA4FzcbOd+NEnRga3PNDvJMWaOK0NBtIbQsTotISO+oih2l/ObhGVO
+	 1ZbgT/kQtC/FA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A13252981;
+	by lkml.kernel.org (Postfix) with ESMTP id C89E05297D;
 	Fri, 11 Dec 2026 17:59:51 +0000 (UTC)
 From: Carroll Guertin via B4 Relay <devnull+cguertin.lattice-sys.com@kernel.org>
-Date: Fri, 11 Dec 2026 09:59:47 -0800
-Subject: [PATCH 1/2] um: remove the mm from mm_list when init_new_context()
- fails
+Date: Fri, 11 Dec 2026 09:59:48 -0800
+Subject: [PATCH 2/2] um: fail start_userspace() when the stub dies in
+ seccomp mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-uml-seccomp-dead-stub-v1-1-2e4f85966eb1@lattice-sys.com>
+Message-Id: <20261211-uml-seccomp-dead-stub-v1-2-2e4f85966eb1@lattice-sys.com>
 References: <20261211-uml-seccomp-dead-stub-v1-0-2e4f85966eb1@lattice-sys.com>
 In-Reply-To: <20261211-uml-seccomp-dead-stub-v1-0-2e4f85966eb1@lattice-sys.com>
 To: Richard Weinberger <richard@nod.at>, 
@@ -90,11 +90,11 @@ Cc: Benjamin Berg <benjamin@sipsolutions.net>,
  Cong Wang <xiyou.wangcong@gmail.com>, linux-um@lists.infradead.org, 
  Carroll Guertin <cguertin@lattice-sys.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011990; l=1126;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011990; l=3740;
  i=cguertin@lattice-sys.com; s=20261210; h=from:subject:message-id;
- bh=MguGnMC3DMbNYa7pH8gZ4pbksINOt/kqot/dl2NMDvQ=;
- b=HoeA0CRBpoEpa/wu0PBnN7z3V7r2I99HJo5b/j6rwCQUOSwf0Z0Qyt8IqbTc2KDbtp2QZDH+t
- uEiwmt8IcmwC2CcpukuADhdmlrAB63vly9PYNcSJKRM+gNiBLhKe3+T
+ bh=AjoqFZGbr520mdawd2OhXHqqBfNoUn9CaILeP3cx3y0=;
+ b=Qft/BQrWAl6ZYDmNwqQzUj6JcjVcWvY2E9nAmXC+VEaExk3Y0TQLZrw3stDfAq6umR/lgvewv
+ Ba1B8uCYstlDXWGIc4qCEJY6rCPYGNfdNn6NgGiMwt3ynzdcytTnCce
 X-Developer-Key: i=cguertin@lattice-sys.com; a=ed25519;
  pk=zuUN1EfRdGOhT9NGmmbpOspQGBTp0U4FuqDSCp7rU68=
 X-Endpoint-Received: by B4 Relay for cguertin@lattice-sys.com/20261210 with
@@ -122,35 +122,104 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Carroll Guertin <cguertin@lattice-sys.com>
 
-init_new_context() adds the new mm to mm_list before it calls
-start_userspace(), so that the SIGCHLD handler can find the mm if its
-stub dies. If start_userspace() fails, the error path frees the stub
-data pages and returns the error, but leaves the mm on the list. The
-caller then frees the mm, and the next list_add() to mm_list or the
-next walk of it in mm_sigchld_irq() touches freed memory.
+In seccomp mode, a stub that exits before it stops makes UML wait on
+the futex forever, where ptrace mode fails the new mm with -EINVAL
+("Could not create userspace mm"). There are two causes.
 
-Take the mm off the list on the error path.
+First, the stub is started with CLONE_VFORK, so clone() returns only
+after the child has called execveat() or exited. If it exited, SIGCHLD
+arrives before start_userspace() has stored the PID in mm_id->pid, so
+mm_sigchld_irq() reaps the child without finding its mm, and nothing
+wakes the futex. Pass CLONE_PARENT_SETTID so that the kernel stores the
+PID before the child runs.
 
-Fixes: 8420e08fe3a5 ("um: Track userspace children dying in SECCOMP mode")
+Second, when the death is noticed, wait_stub_done_seccomp() prints an
+error and returns, but start_userspace() ignores it and returns 0 for
+an mm that has no process. Return an error from
+wait_stub_done_seccomp() and fail start_userspace() with it.
+
+Fixes: 406d17c6c370 ("um: Implement kernel side of SECCOMP based process handling")
 Signed-off-by: Carroll Guertin <cguertin@lattice-sys.com>
 ---
- arch/um/kernel/skas/mmu.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/um/os-Linux/internal.h     |  2 +-
+ arch/um/os-Linux/skas/process.c | 23 ++++++++++++++++-------
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/arch/um/kernel/skas/mmu.c b/arch/um/kernel/skas/mmu.c
-index facb88d1e..f540c4bd7 100644
---- a/arch/um/kernel/skas/mmu.c
-+++ b/arch/um/kernel/skas/mmu.c
-@@ -97,6 +97,9 @@ int init_new_context(struct task_struct *task, struct mm_struct *mm)
- 	return 0;
+diff --git a/arch/um/os-Linux/internal.h b/arch/um/os-Linux/internal.h
+index bac9fcc8c..b06223707 100644
+--- a/arch/um/os-Linux/internal.h
++++ b/arch/um/os-Linux/internal.h
+@@ -26,7 +26,7 @@ int timer_alarm_pending(void);
+  * skas/process.c
+  */
+ void wait_stub_done(int pid);
+-void wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys);
++int wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys);
  
-  out_free:
-+	scoped_guard(spinlock_irqsave, &mm_list_lock)
-+		list_del(&mm->context.list);
+ /*
+  * smp.c
+diff --git a/arch/um/os-Linux/skas/process.c b/arch/um/os-Linux/skas/process.c
+index bca05a5a7..28ec7bdd2 100644
+--- a/arch/um/os-Linux/skas/process.c
++++ b/arch/um/os-Linux/skas/process.c
+@@ -147,7 +147,7 @@ void wait_stub_done(int pid)
+ 	fatal_sigsegv();
+ }
+ 
+-void wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys)
++int wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys)
+ {
+ 	struct stub_data *data = (void *)mm_idp->stack;
+ 	int ret;
+@@ -236,7 +236,7 @@ void wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys)
+ 		goto out_kill;
+ 	}
+ 
+-	return;
++	return 0;
+ 
+ out_kill:
+ 	printk(UM_KERN_ERR "%s : failed to wait for stub, pid = %d, errno = %d\n",
+@@ -244,6 +244,8 @@ void wait_stub_done_seccomp(struct mm_id *mm_idp, int running, int wait_sigsys)
+ 	/* This is not true inside start_userspace */
+ 	if (current_mm_id() == mm_idp)
+ 		fatal_sigsegv();
 +
- 	free_pages(new_id->stack, ilog2(STUB_DATA_PAGES));
-  out:
- 	return ret;
++	return -EINVAL;
+ }
+ 
+ extern unsigned long current_stub_stack(void);
+@@ -474,10 +476,15 @@ int start_userspace(struct mm_id *mm_id)
+ 	if (using_seccomp)
+ 		proc_data->futex = FUTEX_IN_CHILD;
+ 
+-	mm_id->pid = clone(userspace_tramp, (void *) sp,
+-		    CLONE_VFORK | CLONE_VM | SIGCHLD,
+-		    (void *)&tramp_data);
+-	if (mm_id->pid < 0) {
++	/*
++	 * With CLONE_VFORK, clone() only returns after the child has called
++	 * execveat() or exited. Use CLONE_PARENT_SETTID so that the PID is
++	 * stored before the child runs and the SIGCHLD handler can find the
++	 * mm if the child dies early.
++	 */
++	if (clone(userspace_tramp, (void *)sp,
++		  CLONE_VFORK | CLONE_VM | CLONE_PARENT_SETTID | SIGCHLD,
++		  (void *)&tramp_data, &mm_id->pid) < 0) {
+ 		err = -errno;
+ 		printk(UM_KERN_ERR "%s : clone failed, errno = %d\n",
+ 		       __func__, errno);
+@@ -485,7 +492,9 @@ int start_userspace(struct mm_id *mm_id)
+ 	}
+ 
+ 	if (using_seccomp) {
+-		wait_stub_done_seccomp(mm_id, 1, 1);
++		err = wait_stub_done_seccomp(mm_id, 1, 1);
++		if (err)
++			goto out_kill;
+ 	} else {
+ 		do {
+ 			CATCH_EINTR(n = waitpid(mm_id->pid, &status,
 
 -- 
 2.43.0
