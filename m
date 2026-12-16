@@ -2,156 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95F7606A327
-	for <linux-um@archiver.kernel.org>; Sun, 13 Dec 2026 14:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0056F606A33D
+	for <linux-um@archiver.kernel.org>; Wed, 16 Dec 2026 01:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LlMcgUfA;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Gg/vOiQ3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0F/t3wC3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Gg/vOiQ3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0F/t3wC3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nks/gUFh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPA/JZ/Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=; b=LlMcgUfAYQsIzR
-	hupNWT2jpvJLhkzpbZgDAq51DYNmeerwZVaVJDIMaYslmE510br4CPvjw8ryVvQ+IG1jUhMSEDtCO
-	JFeEEGUWe+zk3kb1KMM26eQOkamhSrKf4qa3pdGNpZWqL71dz80mSY01nCb4usFJLKxaB+RHI8OkI
-	Ov3RVdFDGam231UmMoRGbG8PgG+yUt12lEenX/7ZoHxoZRZTj2WvTRXKlVB/XnKaquxQ7AKT/52iG
-	W8Qx4qrO5molyFAVRQraSC4Q87j5//OZKwfL0ZdxiJXCm64ut1WTDTlgvyN3vdUiH+4D8UpJailjY
-	F1Hej5fWn61MqWp3AFFQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NjOir0ZWzks2Ph7LdmrnLTh8oyFYRydjip/2qgXoDWk=; b=Nks/gUFhlAy20igL5UXNiGDzKE
+	SuWgDXW3RSa3J3Ul7Z6pGGqNJeG+x8jNr6H1ZqKF9enU17kWhISkwuTRCDjKW0CZWPr1bXwTLrMqH
+	lzWjlfUvA+1jX4kYOv2TOMonT+zD90ZWHlh5fUey7dOG6UuY8EAXJ9moERyrr+0lm9yqG4hHkM3Ql
+	2ENtgueaeYDgEBPSg7e8zUej4UHR6RPSsx9SAhpsPwtVGW0TC7cW9+FV+E0iTG5ajKTl3kC2EYH7e
+	oaz5/TSy1TG4lghKhBZojoWlj5XRmWylIQJToTZglt8w4rYZ6uNcmKdc1YroJmxwX1IDPzfFFKyz6
+	hx5r0NXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckWx-000000057G1-3l01;
-	Sun, 13 Dec 2026 14:26:27 +0000
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
+	id 1xddqJ-0000000C2oj-0jLx;
+	Wed, 16 Dec 2026 01:30:07 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckWv-000000057DP-1aLZ
+	id 1xddqI-0000000C2oS-2zDP
 	for linux-um@lists.infradead.org;
-	Sun, 13 Dec 2026 14:26:27 +0000
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 3AF041F388;
-	Sun, 13 Dec 2026 14:26:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171983; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=Gg/vOiQ3PEBYQveUJn1BNWF4VyyAO8aImtFgMdEJ73+8SxFmAolXVsmfK26VmpzzSiE+6A
-	RkXf6yXHbYD+rrB669Xru9bZSv5oj1I47raOI8kWIVYcm1FYCXcT4PMdn8OE7+N3ZCG62v
-	tCvAPhgSlpmAePDkWIuDK6TXh1M7ytE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171983;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=0F/t3wC3qSK7dTx5g+sDBHA1AfKa2OgFx4VF33UpZgf8kz0BTUW7bJD3PB1ObScpEMOliY
-	6h6i2x29SqzPBWDQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="Gg/vOiQ3";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="0F/t3wC3"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171983; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=Gg/vOiQ3PEBYQveUJn1BNWF4VyyAO8aImtFgMdEJ73+8SxFmAolXVsmfK26VmpzzSiE+6A
-	RkXf6yXHbYD+rrB669Xru9bZSv5oj1I47raOI8kWIVYcm1FYCXcT4PMdn8OE7+N3ZCG62v
-	tCvAPhgSlpmAePDkWIuDK6TXh1M7ytE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171983;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=0F/t3wC3qSK7dTx5g+sDBHA1AfKa2OgFx4VF33UpZgf8kz0BTUW7bJD3PB1ObScpEMOliY
-	6h6i2x29SqzPBWDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 230AC13353;
-	Sun, 13 Dec 2026 14:26:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Df81GruqHmumKwAAD6G6ig:T15
-	(envelope-from <fmancera@suse.de>); Sun, 13 Dec 2026 14:26:22 +0000
-From: Fernando Fernandez Mancera <fmancera@suse.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Tiwei Bie <tiwei.btw@antgroup.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Henry Barreto <me@henrybarreto.dev>,
+	Wed, 16 Dec 2026 01:30:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8FB3443F87;
+	Wed, 16 Dec 2026 01:30:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE0C1F01565;
+	Wed, 16 Dec 2026 01:30:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797384604;
+	bh=NjOir0ZWzks2Ph7LdmrnLTh8oyFYRydjip/2qgXoDWk=;
+	h=From:To:Cc:Subject:Date;
+	b=BPA/JZ/Y/Q1AN5Hu8HqE99YvDtMxI8Z2P8LVPzdXlriiW7I23efSLafACkHwqy0HU
+	 8zk/mXW+wP1ILCzObBhXwzrX7+E7LF2id/ZrtIcLZFPxPHjrLFofH4ku6WqcQcbxol
+	 vbtInKiuafDPDMW52DFlaKG/3OBfS0Li8UGaO7C8g3yxSqBzeSK17yTvkpKHyt0rku
+	 xUp9f4nB4UPTmHnhOe7ZW1gldE+Ip2BGa1Ff7ih+JSMsmipKqzuWv9xz14A9fJoWjg
+	 mDtaXS7/vc42vQnlbrOe10mP0ave5avpErwYK5rHolkHlmwd0EJep7CiiWPc4qA/HG
+	 iA54aUalAamvw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: arnd@arndb.de,
+	gregkh@linuxfoundation.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	graf@amazon.com,
+	aliceryhl@google.com
+Cc: linux-kernel@vger.kernel.org,
 	linux-um@lists.infradead.org,
-	linux-wireless@vger.kernel.org
-Subject: [PATCH net-next v5 14/16] net: replace CONFIG_INET with CONFIG_IPV4 guards for inetaddr notifiers
-Date: Sun, 13 Dec 2026 15:24:19 +0100
-Message-ID: <20261213142444.4623-15-fmancera@suse.de>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261213142444.4623-1-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
+	aws-nitro-enclaves-devel@amazon.com,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH 0/8] char: misc: synchronize file operations with misc_deregister()
+Date: Wed, 16 Dec 2026 02:29:41 +0100
+Message-ID: <20261216012953.2904373-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[davemloft.net,kernel.org,redhat.com,suse.de,nod.at,cambridgegreys.com,sipsolutions.net,linux.intel.com,antgroup.com,linux-foundation.org,gmail.com,infradead.org,henrybarreto.dev,lists.infradead.org,vger.kernel.org];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -10.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3AF041F388
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_062625_610679_FF5185DF 
-X-CRM114-Status: GOOD (  11.49  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,89 +73,103 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Historically, the mac80211 subsystem and the UML vector driver used
-CONFIG_INET to guard IPv4-specific address notifiers, assuming that if
-IP networking was enabled, IPv4 was guaranteed to be present. As part of
-the effort to make CONFIG_IPV4 optional, this assumption is no longer
-valid.
+Currently, users of miscdevice can still receive file operations callbacks
+after misc_deregister() has returned.
 
-Update the conditional compilation guards around the IPv4 address change
-notifier and its associated registration routines to explicitly check
-for IS_ENABLED(CONFIG_IPV4). This ensures both compile successfully
-without undefined references when building an IPv6-only kernel.
+Consider a driver registering a misc device in probe() and deregistering
+it in remove(). Userspace can still issue ioctls on an open file
+descriptor after the underlying bus device has been unbound from the
+driver. At this point device resources (e.g. those managed by devres) may
+already have been released.
 
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
----
- arch/um/drivers/vector_kern.c |  2 +-
- net/mac80211/main.c           | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Today, miscdevice is pretty much a thin wrapper around a character device.
+Once misc_open() has installed the driver's file operations, it's up to
+each individual driver to take care of this synchronization.
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index 021f14780b45..32c724ba9640 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -1760,7 +1760,7 @@ static struct mc_device vector_mc = {
- 	.remove		= vector_remove,
- };
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- static int vector_inetaddr_event(
- 	struct notifier_block *this,
- 	unsigned long event,
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index e03c2dbf4fb8..5e10ea3c7601 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -559,7 +559,7 @@ void ieee80211_restart_hw(struct ieee80211_hw *hw)
- }
- EXPORT_SYMBOL(ieee80211_restart_hw);
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- static int ieee80211_ifa_changed(struct notifier_block *nb,
- 				 unsigned long data, void *arg)
- {
-@@ -1660,7 +1660,7 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
- 	wiphy_unlock(hw->wiphy);
- 	rtnl_unlock();
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	local->ifa_notifier.notifier_call = ieee80211_ifa_changed;
- 	result = register_inetaddr_notifier(&local->ifa_notifier);
- 	if (result)
-@@ -1678,11 +1678,11 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
- 
- #if IS_ENABLED(CONFIG_IPV6)
-  fail_ifa6:
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	unregister_inetaddr_notifier(&local->ifa_notifier);
- #endif
- #endif
--#if defined(CONFIG_INET) || defined(CONFIG_IPV6)
-+#if IS_ENABLED(CONFIG_IPV4)
-  fail_ifa:
- #endif
- 	rtnl_lock();
-@@ -1710,7 +1710,7 @@ void ieee80211_unregister_hw(struct ieee80211_hw *hw)
- 	tasklet_kill(&local->tx_pending_tasklet);
- 	tasklet_kill(&local->tasklet);
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	unregister_inetaddr_notifier(&local->ifa_notifier);
- #endif
- #if IS_ENABLED(CONFIG_IPV6)
+This patch series extends miscdevice to provide the corresponding
+synchronization. For this, drivers can opt into using struct misc_ops
+instead of using struct file_operations.
+
+For drivers making use of struct misc_ops, misc_deregister() guarantees
+that no further file operations callbacks will be invoked and that all
+ongoing callbacks have completed by the time it returns.
+
+This includes ->close(), which is called on final file release or
+deregistration, whichever happens first. Thus, drivers can release their
+device resources irrespective of when userspace closes the corresponding
+files.
+
+Drivers using struct file_operations directly retain the existing
+semantics.
+
+As an example, I've converted the Nitro Secure Module (NSM) driver to make
+use of struct misc_ops.
+
+With the current driver, it's sufficient to open /dev/nsm, unbind the
+virtio device and issue NSM_IOCTL_RAW on the open file descriptor to
+trigger a use-after-free in nsm_dev_ioctl() when acquiring nsm->lock.
+
+(I reproduced this with KASAN in QEMU both with PCI hot-unplug and sysfs
+unbind.)
+
+There are a couple more drivers on hot-pluggable buses that suffer from
+similar issues and can be converted subsequently.
+
+Something to bikeshed is the naming of the following structures.
+
+  * struct miscdevice - misc device registration descriptor
+  * struct misc_device - misc class device structure
+  * struct misc_file - representation of an open misc file
+  * struct misc_ops - driver callbacks for misc file operations
+
+The name of the existing struct miscdevice is somewhat misleading. The
+actual class device, pointed to by misc->this_device, is reference counted
+independently of the driver-owned struct miscdevice and can therefore
+outlive struct miscdevice.
+
+It is technically more of a registration descriptor that a driver keeps
+alive from misc_register() to misc_deregister(). Thus, a better name would
+be struct misc_reg_desc, or just struct misc_registration.
+
+I've kept its name as-is to avoid unnecessary churn, but I'm happy to do a
+treewide rename if that is preferred.
+
+This series is also a prerequisite for extending the Rust miscdevice
+abstraction to support parent (bus) devices.
+
+The series is based on the latest revocable patches [1].
+
+[1] https://lore.kernel.org/driver-core/20261207033612.161242-1-tzungbi@kernel.org/
+
+Danilo Krummrich (8):
+  char: misc: factor out device lookup
+  char: misc: introduce a core-owned misc_device
+  char: misc: factor out minor cleanup
+  um: harddog: preserve errors from run_helper()
+  char: misc: synchronize file operations with misc_deregister()
+  char: misc: add ioctl support to struct misc_ops
+  misc: nsm: synchronize ioctls with driver unbind
+  misc: nsm: reset the virtio device on removal
+
+ Documentation/driver-api/misc_devices.rst |   3 +
+ arch/um/drivers/harddog_user.c            |   2 +-
+ drivers/char/misc.c                       | 438 ++++++++++++++++++----
+ drivers/misc/nsm.c                        |  25 +-
+ include/linux/miscdevice.h                |  68 ++++
+ 5 files changed, 444 insertions(+), 92 deletions(-)
+
+
+base-commit: 5d06c4fafb59def5ebb3bea6fb90d19a1840c9ca
+prerequisite-patch-id: d84325fe6f00b895449e910202c3fc70fe081d5e
+prerequisite-patch-id: 0a55357debbcbd1406e6d1e933ed0ca8e816f761
 -- 
 2.56.1
 
