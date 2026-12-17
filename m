@@ -2,33 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BCA606A32F
-	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC491606A6B5
+	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UphsvZM1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SqUqhDAQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LqzlTcyHKO0htQRJc/y4hTiwxMAc9T6XZMgH9gQFLsg=; b=UphsvZM1nroj+l
-	rDIP+B63/qkr9t/Hfuqe3CfH1EkK8+Qacn1F2p/jDVZ8wsCP/0nDOk+BrO6n/ck90rr5HXfP6Hy7B
-	d9uXGszEoO6qrT5uq/guEL2EMKV+OwrMUz7kM4EmUxCcqg2F3XmIB0Ulm0PsTZ14PERoXgj0zG8Ht
-	px3D9iZlhxHwolY58vmkIDYMnrblU7d2ka+Pf7OpCjh/TWVUrQqSc7F/TyT106a7WsXqhv4ctgtWb
-	TQwMLIdOZehTftN3pPWYiQWWHV2Qgw4IdWIagytkNqbAJKVoVfpj6ujbqHVQssJpEHRzQFs9PPk77
-	/Q2phsjL3fCEHk+FGwsw==;
+	List-Owner; bh=KtLgOpbls2aj0AOu3cd3CaZ5syK5XKvgSrVx9YKyzAQ=; b=SqUqhDAQdxCKAy
+	0iXwTO43XPqyVRS3IbpuBpQXlW5epL042jqLGmNtN3FLm93KM9bc1hAirnMinT40vwRktgVwIu1xb
+	CRRfuP5/0GaGE8KIbNgBmYH3QFf9ddVlPhKeOgb6eP3R7o7wEwwFpJYUz36cHK7qCRwPk9Pi8Mnhx
+	aHuxNxOQzc55X99nUB1/s2uhq5jc6z+Phtgk3+KTq/KSu3J45Lm6hStffYRgwWIOS9UsnC12iSTlM
+	smkxH4VShOu1pCh/Xk12THXyW5SF3aeuacKCyg2jd+EgHY8JamyuoE7Xq5wg1k2oRwS1kpwl5WjI2
+	GHvsYo2mk4s8DM2w76VQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkR-0000000HSoZ-0E05;
-	Thu, 17 Dec 2026 16:54:31 +0000
+	id 1xeEkT-0000000HSrl-1bnL;
+	Thu, 17 Dec 2026 16:54:33 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkF-0000000HSfR-0qpM
+	id 1xeEkI-0000000HShu-1fry
 	for linux-um@lists.infradead.org;
-	Thu, 17 Dec 2026 16:54:29 +0000
+	Thu, 17 Dec 2026 16:54:30 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 4CB7FC9335; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 77D2AC9357; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -58,9 +58,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 02/15] net: account for ingress-resolved virtio net hdr state
-Date: Fri, 18 Dec 2026 01:54:02 +0900
-Message-ID: <20261217165415.20980-3-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 06/15] team: flush senders when a port changes how frames start
+Date: Fri, 18 Dec 2026 01:54:06 +0900
+Message-ID: <20261217165415.20980-7-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -68,8 +68,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085419_576957_159EB52F 
-X-CRM114-Status: GOOD (  24.12  )
+X-CRM114-CacheID: sfid-20261217_085422_804391_5D73A7D2 
+X-CRM114-Status: GOOD (  25.96  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,278 +88,182 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Michael S. Tsirkin" <mst@redhat.com>
+A team device takes the type, header_ops and hard_header_len of the
+first port added to it, while it stays up.  The next patches make
+af_packet decide from them how to validate the virtio net header of a
+frame, without RTNL, and for a bond or team also from whether every
+port builds an Ethernet header: an IFF_TUN device that TUNSETLINK made
+ARPHRD_ETHER has the type and builds none.  af_packet holds the RCU
+read lock from there until the frame is queued.  A frame validated as
+Ethernet could then be sent through a port that was just added and
+carries something else, with its checksum offsets never checked against
+what that port parses.
 
-A later patch will add ingress resolution of uncommon virtio net
-hdr checksum metadata (software checksum completion at ingress) which
-adds performance overhead to the packet processing.
+dev_has_eth_header() is the question af_packet asks of a device.
 
-We should make it visible, so a hypothetical workload relying on
-uncommon metadata can be distinguished from none at all. This way issues
-in the parsing will be reported and not quietly pay the host-CPU
-checksum overhead instead of offload.
+netdev_flush_senders() is for the master, between making the change
+visible and letting the port transmit; bonding uses it next.  It waits
+for the senders that looked before, and drops what they left in a qdisc
+of the master or of a device stacked on it, where the same frames can
+sit: the master is not deactivated across the change.  Whatever else
+those qdiscs hold goes with them.  A frame taken out of a qdisc just
+before the reset is in the next device down when the wait ends, so
+there is one pass for each level of devices.
 
-Flip every call to virtio_net_hdr_to_skb to test for negative errno
-only.  The um vector raw transport even ignored the return value
-altogether: rejected packets went on into the stack with their
-metadata unvalidated, so check it there as well.
+Write the team's fields with WRITE_ONCE() for the lockless readers, and
+flush when the type has changed, or when a port of the same type that
+builds no Ethernet header has been linked, before the port is enabled.
+A port that leaves the answer as it was does not wait.
 
-Have tun count these events per device as rx_csum_sw, exposed via
-ethtool -S.
-
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[showta: rebased on the has_eth argument of virtio_net_hdr_tnl_to_skb();
- rx_csum_sw is a u64_stats_t per CPU: as a plain per-CPU long its load
- in tun_get_ethtool_stats() raced with the receive path under KCSAN, and
- it wrapped at 2^32 on a 32-bit kernel.  The counter is newer than
- Willem's review of this patch, so his tag is not carried over; the
- per-CPU pointer there is named pcpu_stats so that it does not shadow
- the unused stats argument]
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- arch/um/drivers/vector_transports.c |  4 +-
- drivers/net/tap.c                   |  4 +-
- drivers/net/tun.c                   | 89 +++++++++++++++++++++++++++--
- drivers/net/virtio_net.c            |  2 +-
- net/packet/af_packet.c              |  4 +-
- 5 files changed, 93 insertions(+), 10 deletions(-)
+ drivers/net/team/team_core.c | 28 ++++++++++++++++++-----
+ include/linux/netdevice.h    | 14 ++++++++++++
+ net/core/dev.c               | 43 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 79 insertions(+), 6 deletions(-)
 
-diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
-index 786f6badc52d..6cab3485d82c 100644
---- a/arch/um/drivers/vector_transports.c
-+++ b/arch/um/drivers/vector_transports.c
-@@ -207,7 +207,9 @@ static int raw_verify_header(
- 		);
- 	}
- 	skb_set_network_header(skb, ETH_HLEN);
--	virtio_net_hdr_to_skb(skb, vheader, virtio_legacy_is_little_endian());
-+	if (virtio_net_hdr_to_skb(skb, vheader,
-+			virtio_legacy_is_little_endian()) < 0)
-+		return -1;
+diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
+index 65ac25e97ae3..65bcc8461caa 100644
+--- a/drivers/net/team/team_core.c
++++ b/drivers/net/team/team_core.c
+@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
+ {
+ 	struct team *team = netdev_priv(dev);
+ 
++	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
+ 	if (port_dev->type == ARPHRD_ETHER)
+-		dev->header_ops	= team->header_ops_cache;
++		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
+ 	else
+-		dev->header_ops	= port_dev->header_ops ?
+-				  &team_header_ops : NULL;
+-	dev->type = port_dev->type;
+-	dev->hard_header_len = port_dev->hard_header_len;
++		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
++					    &team_header_ops : NULL);
++	WRITE_ONCE(dev->type, port_dev->type);
++	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
+ 	dev->needed_headroom = port_dev->needed_headroom;
+ 	dev->addr_len = port_dev->addr_len;
+ 	dev->mtu = port_dev->mtu;
+@@ -2349,8 +2350,17 @@ static int team_dev_type_check_change(struct net_device *dev,
+ 	char *portname = port_dev->name;
+ 	int err;
+ 
+-	if (dev->type == port_dev->type)
++	if (dev->type == port_dev->type) {
++		/* A port of the team's type that builds no Ethernet
++		 * header, an IFF_TUN device that TUNSETLINK made
++		 * ARPHRD_ETHER: the type does not change, what af_packet
++		 * takes the team for does.  The port is linked and not
++		 * yet enabled.
++		 */
++		if (dev_has_eth_header(dev) && !dev_has_eth_header(port_dev))
++			netdev_flush_senders(dev);
+ 		return 0;
++	}
+ 	if (!list_empty(&team->port_list)) {
+ 		netdev_err(dev, "Device %s is of different type\n", portname);
+ 		return -EBUSY;
+@@ -2364,6 +2374,12 @@ static int team_dev_type_check_change(struct net_device *dev,
+ 	dev_uc_flush(dev);
+ 	dev_mc_flush(dev);
+ 	team_setup_by_port(dev, port_dev);
++	/* af_packet decides how to validate a frame from the device type
++	 * and keeps the RCU read lock until the frame is queued.  The
++	 * device stays up across the change, unlike a bond, which closes
++	 * it: leave no frame from before it for the port.
++	 */
++	netdev_flush_senders(dev);
+ 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
  	return 0;
  }
- 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index 81dd616909d5..e37d09a17a78 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -654,7 +654,7 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
- 
- 	if (vnet_hdr_len) {
- 		err = tun_vnet_hdr_to_skb(q->flags, skb, &vnet_hdr);
--		if (err) {
-+		if (err < 0) {
- 			rcu_read_unlock();
- 			drop_reason = SKB_DROP_REASON_DEV_HDR;
- 			goto err_kfree;
-@@ -1094,7 +1094,7 @@ static int tap_get_user_xdp(struct tap_queue *q, struct xdp_buff *xdp)
- 
- 	if (vnet_hdr_len) {
- 		err = tun_vnet_hdr_to_skb(q->flags, skb, gso);
--		if (err) {
-+		if (err < 0) {
- 			rcu_read_unlock();
- 			goto err_kfree;
- 		}
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index ae05b1e58aba..ea7461f85470 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -180,6 +180,12 @@ struct tun_prog {
-  * device, socket filter, sndbuf and vnet header size were restore when the
-  * file were attached to a persist device.
-  */
-+/* What ethtool -S reports and dev->tstats has no field for. */
-+struct tun_pcpu_stats {
-+	u64_stats_t rx_csum_sw;
-+	struct u64_stats_sync syncp;
-+};
-+
- struct tun_struct {
- 	struct tun_file __rcu	*tfiles[MAX_TAP_QUEUES];
- 	unsigned int            numqueues;
-@@ -211,6 +217,8 @@ struct tun_struct {
- 	u32 flow_count;
- 	u32 rx_batched;
- 	atomic_long_t rx_frame_errors;
-+	/* Per CPU: bumped on the receive path of every queue. */
-+	struct tun_pcpu_stats __percpu *pcpu_stats;
- 	struct bpf_prog __rcu *xdp_prog;
- 	struct tun_prog __rcu *steering_prog;
- 	struct tun_prog __rcu *filter_prog;
-@@ -978,6 +986,12 @@ static int tun_net_init(struct net_device *dev)
- 	if (err < 0)
- 		return err;
- 
-+	tun->pcpu_stats = netdev_alloc_pcpu_stats(struct tun_pcpu_stats);
-+	if (!tun->pcpu_stats) {
-+		security_tun_dev_free_security(tun->security);
-+		return -ENOMEM;
-+	}
-+
- 	tun_flow_init(tun);
- 
- 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
-@@ -999,6 +1013,7 @@ static int tun_net_init(struct net_device *dev)
- 			 ifr->ifr_flags & IFF_NAPI_FRAGS, false);
- 	if (err < 0) {
- 		tun_flow_uninit(tun);
-+		free_percpu(tun->pcpu_stats);
- 		security_tun_dev_free_security(tun->security);
- 		return err;
- 	}
-@@ -1801,6 +1816,22 @@ static struct sk_buff *tun_build_skb(struct tun_struct *tun,
- 	return NULL;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 6c0c38d8884a..0ef84dbbd825 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3600,6 +3600,19 @@ static inline bool dev_has_header(const struct net_device *dev)
+ 	return dev->header_ops && dev->header_ops->create;
  }
  
-+/* Called from process context only, like dev_sw_netstats_rx_add() in
-+ * tun_get_user(): disabling preemption is enough to keep the writers
-+ * of one CPU apart.
++/* Does the device build a link layer header with room for an Ethernet
++ * one?  Its type does not tell: TUNSETLINK can make an IFF_TUN device
++ * ARPHRD_ETHER, and its frames still start with the L3 header.  For
++ * readers without RTNL.
 + */
-+static void tun_rx_csum_sw_inc(struct tun_struct *tun)
++static inline bool dev_has_eth_header(const struct net_device *dev)
 +{
-+	struct tun_pcpu_stats *stats;
++	const struct header_ops *ops = READ_ONCE(dev->header_ops);
 +
-+	preempt_disable();
-+	stats = this_cpu_ptr(tun->pcpu_stats);
-+	u64_stats_update_begin(&stats->syncp);
-+	u64_stats_inc(&stats->rx_csum_sw);
-+	u64_stats_update_end(&stats->syncp);
-+	preempt_enable();
++	return ops && ops->create &&
++	       READ_ONCE(dev->hard_header_len) >= ETH_HLEN;
 +}
 +
- /* Get packet from user space buffer */
- static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
- 			    void *msg_control, struct iov_iter *from,
-@@ -1969,11 +2000,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
- 		break;
- 	}
+ struct numa_drop_counters {
+ 	atomic_t	drops0 ____cacheline_aligned_in_smp;
+ 	atomic_t	drops1 ____cacheline_aligned_in_smp;
+@@ -5292,6 +5305,7 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
+ 				  int (*fn)(struct net_device *upper_dev,
+ 					    struct netdev_nested_priv *priv),
+ 				  struct netdev_nested_priv *priv);
++void netdev_flush_senders(struct net_device *dev);
  
--	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
--				    (tun->flags & TUN_TYPE_MASK) == IFF_TAP)) {
-+	err = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
-+				      (tun->flags & TUN_TYPE_MASK) == IFF_TAP);
-+	if (err < 0) {
- 		atomic_long_inc(&tun->rx_frame_errors);
- 		err = -EINVAL;
- 		goto free_skb;
-+	} else if (err > 0) {
-+		tun_rx_csum_sw_inc(tun);
-+		err = 0;
- 	}
- 
- 	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP)
-@@ -2446,6 +2481,7 @@ static void tun_free_netdev(struct net_device *dev)
- 	BUG_ON(!(list_empty(&tun->disabled)));
- 
- 	tun_flow_uninit(tun);
-+	free_percpu(tun->pcpu_stats);
- 	security_tun_dev_free_security(tun->security);
- 	__tun_set_ebpf(tun, &tun->steering_prog, NULL);
- 	__tun_set_ebpf(tun, &tun->filter_prog, NULL);
-@@ -2663,12 +2699,15 @@ static int tun_xdp_one(struct tun_struct *tun,
- 	/* Frames always start with an Ethernet header here, as the
- 	 * eth_type_trans() call below expects.
- 	 */
--	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr,
--				    true)) {
-+	ret = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr, true);
-+	if (ret < 0) {
- 		atomic_long_inc(&tun->rx_frame_errors);
- 		kfree_skb(skb);
- 		ret = -EINVAL;
- 		goto out;
-+	} else if (ret > 0) {
-+		tun_rx_csum_sw_inc(tun);
-+		ret = 0;
- 	}
- 
- 	skb->protocol = eth_type_trans(skb, tun->dev);
-@@ -3821,7 +3860,49 @@ static void tun_get_channels(struct net_device *dev,
- 	channels->max_combined = tun->flags & IFF_MULTI_QUEUE ? MAX_TAP_QUEUES : 1;
+ bool netdev_has_upper_dev_all_rcu(struct net_device *dev,
+ 				  struct net_device *upper_dev);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c39a588d9c0a..d45658b90077 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -8585,6 +8585,49 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
  }
+ EXPORT_SYMBOL_GPL(netdev_walk_all_upper_dev_rcu);
  
-+#define TUN_STATS_LEN	1
-+static const char tun_ethtool_strings[TUN_STATS_LEN][ETH_GSTRING_LEN] = {
-+	"rx_csum_sw",
-+};
-+
-+static int tun_get_sset_count(struct net_device *dev, int sset)
++static int __netdev_reset_qdiscs(struct net_device *dev,
++				 struct netdev_nested_priv *priv)
 +{
-+	return sset == ETH_SS_STATS ? TUN_STATS_LEN : -EOPNOTSUPP;
++	qdisc_reset_all_tx_gt(dev, 0);
++	return 0;
 +}
 +
-+static void tun_get_strings(struct net_device *dev, u32 stringset, u8 *data)
++/**
++ * netdev_flush_senders - wait out the frames sent to a master before a change
++ * @dev: master device
++ *
++ * For a master that stays up while its lower devices change what a sender
++ * takes it for; af_packet reads from them whether its frames start with an
++ * Ethernet header.  A sender decides and transmits in one RCU read side
++ * section, to @dev or to a device stacked on it.  On return the senders
++ * that decided before the call are done, and what they left in a qdisc of
++ * @dev or of a device above it is dropped.  The caller keeps the change
++ * from taking effect on transmits until then.
++ */
++void netdev_flush_senders(struct net_device *dev)
 +{
-+	if (stringset == ETH_SS_STATS)
-+		memcpy(data, tun_ethtool_strings,
-+		       sizeof(tun_ethtool_strings));
-+}
++	struct netdev_nested_priv priv = {};
++	int i;
 +
-+static void tun_get_ethtool_stats(struct net_device *dev,
-+				  struct ethtool_stats *stats, u64 *data)
-+{
-+	struct tun_struct *tun = netdev_priv(dev);
-+	u64 sum = 0;
-+	int cpu;
++	ASSERT_RTNL();
 +
-+	for_each_possible_cpu(cpu) {
-+		const struct tun_pcpu_stats *pcpu_stats;
-+		unsigned int start;
-+		u64 val;
-+
-+		pcpu_stats = per_cpu_ptr(tun->pcpu_stats, cpu);
-+		do {
-+			start = u64_stats_fetch_begin(&pcpu_stats->syncp);
-+			val = u64_stats_read(&pcpu_stats->rx_csum_sw);
-+		} while (u64_stats_fetch_retry(&pcpu_stats->syncp, start));
-+		sum += val;
++	synchronize_net();
++	/* A frame that was dequeued just before its qdisc was reset has
++	 * reached the next device down by the end of the wait.  One pass
++	 * for each level of devices, @dev included, leaves it nowhere
++	 * to be.
++	 */
++	for (i = dev->upper_level; i > 0; i--) {
++		rcu_read_lock();
++		netdev_walk_all_upper_dev_rcu(dev, __netdev_reset_qdiscs,
++					      &priv);
++		rcu_read_unlock();
++		qdisc_reset_all_tx_gt(dev, 0);
++		synchronize_net();
 +	}
-+	data[0] = sum;
 +}
++EXPORT_SYMBOL_GPL(netdev_flush_senders);
 +
- static const struct ethtool_ops tun_ethtool_ops = {
-+	.get_sset_count		= tun_get_sset_count,
-+	.get_strings		= tun_get_strings,
-+	.get_ethtool_stats	= tun_get_ethtool_stats,
- 	.supported_coalesce_params = ETHTOOL_COALESCE_RX_MAX_FRAMES,
- 	.get_drvinfo	= tun_get_drvinfo,
- 	.get_msglevel	= tun_get_msglevel,
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1cd64f9e12e7..fb9359ef48ab 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -2548,7 +2548,7 @@ static void virtnet_receive_done(struct virtnet_info *vi, struct receive_queue *
- 	skb_set_network_header(skb, ETH_HLEN);
- 	if (virtio_net_hdr_tnl_to_skb(skb, &hdr->tnl_hdr, true, vi->rx_tnl,
- 				      vi->rx_tnl_csum,
--				      virtio_is_little_endian(vi->vdev))) {
-+				      virtio_is_little_endian(vi->vdev)) < 0) {
- 		net_warn_ratelimited("%s: bad gso: type: %x, size: %u, flags %x tunnel %d tnl csum %d\n",
- 				     dev->name, hdr->hdr.gso_type,
- 				     hdr->hdr.gso_size, hdr->hdr.flags,
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index e0ebd0627509..930e85e4bf73 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -2941,7 +2941,7 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
- 		}
- 
- 		if (has_vnet_hdr) {
--			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le())) {
-+			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
- 				tp_len = -EINVAL;
- 				goto tpacket_error;
- 			}
-@@ -3164,7 +3164,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
- 
- 	if (vnet_hdr_sz) {
- 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
--		if (err)
-+		if (err < 0)
- 			goto out_free;
- 		len += vnet_hdr_sz;
- 	}
+ static bool __netdev_has_upper_dev(struct net_device *dev,
+ 				   struct net_device *upper_dev)
+ {
 -- 
 2.54.0 (Apple Git-157)
 
