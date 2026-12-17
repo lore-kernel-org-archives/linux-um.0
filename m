@@ -2,33 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8656606A681
-	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11254606A6A0
+	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dIZNsmG5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZubweAjm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9cuoAEDhygEGQXkTSmgTtBJoZt1k+/ZGVpjYZZ3Yo68=; b=dIZNsmG5IW/jN1
-	ZaGj2HcPPPavvsbxM6gTUtmCVBN6XmiLEfaorFOlq7CY+5K1ADSutHhwLe1TcdHKKgG6SCSXr6n/u
-	6WuIE5LZdR95Udynt3SGdqMcvs45vYElwDv+ikbSgCpik1mfns56r4rHA3RgUkEVOcak3J4V0dQ2T
-	iPuflD61+VhGprkbMr/FLcIfBiaiAcx3OZlEqYI2uyC9m9q9v+YxHdE3E8ibwA+pZsGPxlxhLHvJU
-	Rcu8gw/XP92aOdRo4+vtnWC32Yt5tyAIqTTdeZz18jqdEaRU0Nu0kL0iXiILx9sbLI5ESvyFIPSOU
-	K680yaNihKG5emvf56iA==;
+	List-Owner; bh=APShTB3f7Fj7ZjQnX8aCbRpTcRifKSKrVqJvcgz2u4A=; b=ZubweAjmuUSmJV
+	gqxZt6q4sb+oiTBgmtMiI4plk+TP4dZNEg7suD8J7nuQY6hKyjMqJkSd+3n5rmJSckci9KWuEG/Yr
+	2SGxgguUglXVd0SLj3j1Yqn22lR5d/cYMkEKyyIOcurNSR/4/+IsBDLALqXUHnyWjSZ0Uf8LXKOwq
+	r788JYIXN/+BP1/jD9cv2iYeBv+XwrBy15gds/bfdNEUSp+klrUStYdxzQkdlMIY5LIecKcTtt6c1
+	2p+yxa1qmkEtC5U1fQqw5x4xgZJfDNX2ZXqOngb7KpO5dxCZ26y1oKQO4bNS/JukzYcaE7dEg4fVq
+	iotEoPk2vAooigCCg4OA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkT-0000000HStG-3x24;
-	Thu, 17 Dec 2026 16:54:33 +0000
+	id 1xeEka-0000000HSxZ-2pEH;
+	Thu, 17 Dec 2026 16:54:40 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkI-0000000HShw-1ygH
+	id 1xeEkI-0000000HShv-1thr
 	for linux-um@lists.infradead.org;
 	Thu, 17 Dec 2026 16:54:32 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B04E0C935C; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 9F261C935B; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -58,19 +58,18 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 10/15] net: add a sysctl to opt out of virtio net hdr checksum validation
-Date: Fri, 18 Dec 2026 01:54:10 +0900
-Message-ID: <20261217165415.20980-11-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 09/15] net: virtio: compute the outer checksum of non-GSO tunnel packets
+Date: Fri, 18 Dec 2026 01:54:09 +0900
+Message-ID: <20261217165415.20980-10-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085422_888226_00BF11F0 
-X-CRM114-Status: GOOD (  27.99  )
+X-CRM114-CacheID: sfid-20261217_085422_889912_2D31DEE9 
+X-CRM114-Status: GOOD (  30.60  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,284 +88,322 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Michael S. Tsirkin" <mst@redhat.com>
+A packet may be tagged as UDP tunnel GSO and still be too small to
+segment.  The GSO layer is not run then, transmit checksum offload
+completes only the inner checksum, and the pseudo-header seed the
+sender left in the outer UDP checksum goes out as it is.  Zeroing it is
+no way out: IPv6 receivers drop a zero UDP checksum unless the tunnel
+opted in (RFC 6935, RFC 6936).
 
-The ingress validation as implemented earlier in this
-series is stricter than what it replaced: GSO
-packets whose checksum metadata matches no transport header are
-dropped, and non-GSO ones get their checksum completed in place.
-Such packets used to pass with the metadata unvalidated,
-and with no overhead.
+Compute the outer checksum when VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM asks
+for one: by local checksum offload while the inner checksum is still
+partial, or by a full sum once the inner one was completed in software
+because its metadata did not match the packet.  Local checksum offload
+needs an even number of bytes between the outer UDP header and the
+inner transport header, and the datagram to end where the frame ends;
+otherwise the inner checksum is completed first.
 
-I judge that this should not affect any deployments, but there is still
-some risk that it does.  In case a deployment depends on them anyway,
-provide a per-netns switch to get the old behavior back:
+The addresses come from the outer header in the frame, the destination
+from an IPv6 type 2 or segment routing header when one has segments
+left (RFC 8200 8.1), and the length from the UDP header.
 
-echo 0 > /proc/sys/net/core/virtio_net_hdr_validate
-
-The default is validating.
-
-Cc: Björn Töpel <bjorn@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[showta: rebased; virtio_net_tnl_offsets_ok() is not subject to the
- knob, the tree checks the outer headers unconditionally; the netns is
- read under RCU, as not every caller is in an RCU section; the knob
- also covers the frames af_packet does not validate]
+Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Suggested-by: Chris Arges <carges@cloudflare.com>
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- Documentation/admin-guide/sysctl/net.rst | 19 ++++++++
- include/linux/virtio_net.h               | 33 ++++++++++++-
- include/net/netns/core.h                 |  1 +
- net/core/dev.c                           |  7 +++
- net/core/net_namespace.c                 |  1 +
- net/core/sysctl_net_core.c               | 60 ++++++++++++++++++++++++
- 6 files changed, 120 insertions(+), 1 deletion(-)
+ include/linux/virtio_net.h | 227 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 218 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index fe43e8595958..22faaebfcf09 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -246,6 +246,25 @@ processes are dropped unless socket option SOF_TIMESTAMPING_OPT_TSONLY is set.
- Default: 1 (on)
- 
- 
-+virtio_net_hdr_validate
-+-----------------------
-+
-+When processing packets with a virtio net header (through tun, tap, a
-+packet socket or a virtio network device) that request checksum offload
-+(VIRTIO_NET_HDR_F_NEEDS_CSUM), validate the packet: complete the checksum
-+in software, or drop the packet where the header does not match it.
-+
-+When disabled, the header is trusted not to corrupt the packet, and the
-+checksum is offloaded to hardware (or not verified if it never reaches
-+hardware). This is only safe if no protocol is processing the packets.
-+
-+The setting is per network namespace, but only writable by the host
-+root: it is read-only in a network namespace owned by a user namespace
-+other than the initial one, so root there cannot disable the validation.
-+
-+Default: 1 (on)
-+
-+
- wmem_default
- ------------
- 
 diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index c77aaec34d29..f002c556004c 100644
+index 5ffb7075e8ea..c77aaec34d29 100644
 --- a/include/linux/virtio_net.h
 +++ b/include/linux/virtio_net.h
-@@ -5,6 +5,7 @@
- #include <linux/if_vlan.h>
+@@ -6,10 +6,13 @@
  #include <linux/ip.h>
  #include <linux/ipv6.h>
-+#include <linux/jump_label.h>
  #include <linux/netdevice.h>
- #include <linux/seg6.h>
++#include <linux/seg6.h>
  #include <linux/udp.h>
-@@ -89,6 +90,30 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
- 	return (struct iphdr *)(skb->data + nhoff);
+ #include <net/ip.h>
++#include <net/ip6_checksum.h>
+ #include <net/ipv6.h>
+ #include <net/tcp.h>
++#include <net/udp.h>
+ #include <uapi/linux/tcp.h>
+ #include <uapi/linux/virtio_net.h>
+ 
+@@ -561,7 +564,7 @@ static inline unsigned int virtio_l3min(bool is_ipv6)
+  */
+ static inline bool
+ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
+-			  unsigned int outer_th)
++			  unsigned int outer_th, int *outer_nh)
+ {
+ 	int nhoff;
+ 	__be16 proto;
+@@ -575,9 +578,175 @@ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
+ 	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
+ 		return false;
+ 
++	*outer_nh = nhoff;
+ 	return ip_proto == IPPROTO_UDP && outer_th == thoff;
  }
  
-+/* Defined in net/core/dev.c, enabled while any network namespace
-+ * has net.core.virtio_net_hdr_validate set to 0.
++/* RFC 8200 8.1: with a Routing header the pseudo-header carries the
++ * final destination, which at the sender is the last element of that
++ * header.  A type 2 header has one address (RFC 6275 6.4.1) and the
++ * segment routing header lists the last segment first (RFC 8754 2), so
++ * for both it is the address behind the fixed part.  Other types are
++ * not followed.
 + */
-+DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+
-+static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
++static inline int
++virtio_net_ip6_final_dst(struct sk_buff *skb, unsigned int nhoff,
++			 struct in6_addr *dst)
 +{
-+	const struct net *net;
-+	bool disabled;
++	unsigned int start = nhoff + sizeof(struct ipv6hdr);
++	unsigned int off = nhoff;
++	const struct ipv6hdr *ip6h;
++	struct ipv6_opt_hdr _hp;
++	struct ipv6hdr _ip6h;
++	bool found = false;
++	int cnt = 0;
++	u8 nexthdr;
 +
-+	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
-+		return false;
++	BUILD_BUG_ON(offsetof(struct rt2_hdr, addr) !=
++		     offsetof(struct ipv6_sr_hdr, segments));
 +
-+	/* Not every caller is in an RCU section, and the device can
-+	 * change netns while tun_get_user() or packet_snd() run.
++	ip6h = skb_header_pointer(skb, nhoff, sizeof(_ip6h), &_ip6h);
++	if (!ip6h)
++		return -EINVAL;
++	nexthdr = ip6h->nexthdr;
++
++	/* Walk every extension header, not to the first Routing header
++	 * as ipv6_find_hdr() would: with two that both have segments
++	 * left there is no one final destination to take, and RFC 8200
++	 * 4.1 has a Routing header occur once at most, so drop it.  One
++	 * with no segments left names no other destination than the
++	 * IPv6 header does.
 +	 */
-+	rcu_read_lock();
-+	net = dev_net_rcu(skb->dev);
-+	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
-+	rcu_read_unlock();
++	while (ipv6_ext_hdr(nexthdr) && nexthdr != NEXTHDR_NONE) {
++		const struct ipv6_opt_hdr *hp;
++		unsigned int len;
 +
-+	return disabled;
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -448,7 +473,12 @@ virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
- 		return ret;
- 
- 	old_protocol = skb->protocol;
-+	/* Failsafe: a namespace opted out of the validation, trust the
-+	 * checksum metadata as before.  Checked here, once per packet, and
-+	 * in virtio_net_hdr_tnl_to_skb(); the helpers below do not.
-+	 */
- 	if (likely(skb->ip_summed != CHECKSUM_PARTIAL ||
-+		   virtio_net_hdr_validate_disabled(skb) ||
- 		   (can_validate &&
- 		    virtio_net_csum_partial_ok(skb, has_eth, hdr->gso_type))))
- 		return 0;
-@@ -836,7 +866,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
- 
- 	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
--	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
-+	if (unlikely(!virtio_net_hdr_validate_disabled(skb) &&
-+		     !virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
- 							   inner_nh,
- 							   inner_proto))) {
- 		/* __virtio_net_hdr_to_skb set the transport header to
-diff --git a/include/net/netns/core.h b/include/net/netns/core.h
-index 9ef3d70e5e9c..02ce232fe9a9 100644
---- a/include/net/netns/core.h
-+++ b/include/net/netns/core.h
-@@ -18,6 +18,7 @@ struct netns_core {
- 	u8	sysctl_txrehash;
- 	u8	sysctl_tstamp_allow_data;
- 	u8	sysctl_bypass_prot_mem;
-+	u8	sysctl_virtio_net_hdr_validate;
- 
- #ifdef CONFIG_PROC_FS
- 	struct prot_inuse __percpu *prot_inuse;
-diff --git a/net/core/dev.c b/net/core/dev.c
-index d45658b90077..cbf013c35497 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -128,6 +128,7 @@
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <net/ip.h>
-+#include <linux/virtio_net.h>
- #include <net/mpls.h>
- #include <net/route.h>
- #include <linux/ipv6.h>
-@@ -2429,6 +2430,12 @@ EXPORT_SYMBOL(tcf_sw_enabled_key);
- 
- DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
- EXPORT_SYMBOL(netstamp_needed_key);
-+
-+/* Enabled while any network namespace has net.core.virtio_net_hdr_validate
-+ * set to 0.
-+ */
-+DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
- #ifdef CONFIG_JUMP_LABEL
- static atomic_t netstamp_needed_deferred;
- static atomic_t netstamp_wanted;
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021eeab13..8c61892d94c6 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -401,6 +401,7 @@ static __net_init void preinit_net_sysctl(struct net *net)
- 	net->core.sysctl_optmem_max = 128 * 1024;
- 	net->core.sysctl_txrehash = SOCK_TXREHASH_ENABLED;
- 	net->core.sysctl_tstamp_allow_data = 1;
-+	net->core.sysctl_virtio_net_hdr_validate = 1;
- 	net->core.sysctl_txq_reselection = msecs_to_jiffies(1000);
- }
- 
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index 473c162736d6..fc4e0e9e865d 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -18,6 +18,8 @@
- #include <linux/slab.h>
- #include <linux/sched/isolation.h>
- #include <linux/hex.h>
-+#include <linux/virtio_net.h>
-+#include <linux/jump_label.h>
- 
- #include <net/ip.h>
- #include <net/sock.h>
-@@ -693,6 +695,43 @@ static struct ctl_table net_core_table[] = {
- 	},
- };
- 
-+/* Protects changes to virtio_net_hdr_validate_disabled_key and each
-+ * net->core.sysctl_virtio_net_hdr_validate.  The packet path reads
-+ * the value without a lock.
-+ */
-+static DEFINE_MUTEX(virtio_net_hdr_validate_mutex);
-+
-+static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
-+					  int write, void *buffer,
-+					  size_t *lenp, loff_t *ppos)
-+{
-+	u8 *value = table->data;
-+	u8 old, new;
-+	int ret;
-+
-+	/* Root in a user namespace must not be able to weaken the
-+	 * validation for the network namespace it controls.
-+	 */
-+	if (write && !capable(CAP_NET_ADMIN))
-+		return -EPERM;
-+
-+	mutex_lock(&virtio_net_hdr_validate_mutex);
-+
-+	old = READ_ONCE(*value);
-+	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
-+	new = READ_ONCE(*value);
-+	if (write && !ret && old != new) {
-+		if (new)
-+			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
++		if (++cnt > IP6_MAX_EXT_HDRS_CNT)
++			return -EINVAL;
++		hp = skb_header_pointer(skb, start, sizeof(_hp), &_hp);
++		if (!hp)
++			return -EINVAL;
++		if (nexthdr == NEXTHDR_FRAGMENT)
++			len = sizeof(struct frag_hdr);
++		else if (nexthdr == NEXTHDR_AUTH)
++			len = ipv6_authlen(hp);
 +		else
-+			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
++			len = ipv6_optlen(hp);
++
++		if (nexthdr == NEXTHDR_ROUTING) {
++			const struct ipv6_rt_hdr *rh;
++			struct ipv6_rt_hdr _rh;
++
++			rh = skb_header_pointer(skb, start, sizeof(_rh), &_rh);
++			if (!rh)
++				return -EINVAL;
++			if (rh->segments_left) {
++				if (found)
++					return -EINVAL;
++				if (rh->type != IPV6_SRCRT_TYPE_2 &&
++				    rh->type != IPV6_SRCRT_TYPE_4)
++					return -EINVAL;
++				if (len < sizeof(struct rt2_hdr))
++					return -EINVAL;
++				found = true;
++				off = start;
++			}
++		}
++		nexthdr = hp->nexthdr;
++		start += len;
 +	}
 +
-+	mutex_unlock(&virtio_net_hdr_validate_mutex);
++	if (!found)
++		return skb_copy_bits(skb, nhoff +
++				     offsetof(struct ipv6hdr, daddr),
++				     dst, sizeof(*dst));
++	return skb_copy_bits(skb, off + offsetof(struct rt2_hdr, addr),
++			     dst, sizeof(*dst));
++}
++
++/* Fill in the outer UDP checksum of a tunnel packet that is not GSO.
++ * While the inner checksum is still CHECKSUM_PARTIAL this is local
++ * checksum offload, as udp_set_csum() does for udp_tunnel_xmit_skb(),
++ * and needs the transport header at @outer_th; @nhoff is the outer
++ * network header virtio_net_tnl_offsets_ok() found.  Once the inner
++ * checksum has been completed the datagram is summed in full.
++ *
++ * The pseudo-header comes from the frame, not from the seed the sender
++ * put in uh->check: the addresses of the outer IP header, or the final
++ * destination in an IPv6 Routing header, and the length of the UDP
++ * header, which skb->len exceeds when the frame is padded.
++ *
++ * udp_set_csum() itself is not used: it is built with CONFIG_INET,
++ * which virtio_net does not depend on.
++ *
++ * Returns 1 if the inner checksum had to be completed in software, as
++ * virtio_net_hdr_tnl_to_skb() does, 0 otherwise, <0 on failure.
++ */
++static inline int
++virtio_net_tnl_set_outer_csum(struct sk_buff *skb, bool outer_isv6,
++			      int nhoff, unsigned int outer_th)
++{
++	struct in6_addr daddr6;
++	struct udphdr *uh;
++	__wsum csum;
++	int len, err;
++	int ret = 0;
++
++	if (outer_isv6 && virtio_net_ip6_final_dst(skb, nhoff, &daddr6))
++		return -EINVAL;
++
++	err = skb_ensure_writable(skb, outer_th + sizeof(*uh));
++	if (err)
++		return err;
++
++	/* len is from the frame: bound it before it is used. */
++	uh = (struct udphdr *)(skb->data + outer_th);
++	len = ntohs(uh->len);
++	if (len < sizeof(*uh) || len > skb->len - outer_th)
++		return -EINVAL;
++
++	/* lco_csum() takes the inner checksum, once completed, to cancel
++	 * out of the outer sum.  That holds when the inner sum ends where
++	 * the datagram ends, and an even number of bytes after the UDP
++	 * header.  The offsets are the sender's and the frame can be
++	 * padded: if either fails, complete the inner checksum first.
++	 */
++	if (skb->ip_summed == CHECKSUM_PARTIAL &&
++	    ((skb_checksum_start_offset(skb) - outer_th) & 1 ||
++	     outer_th + len != skb->len)) {
++		err = skb_checksum_help(skb);
++		if (err)
++			return err;
++		uh = (struct udphdr *)(skb->data + outer_th);
++		ret = 1;
++	}
++
++	uh->check = 0;
++	if (skb->ip_summed == CHECKSUM_PARTIAL) {
++		csum = lco_csum(skb);
++	} else {
++		/* Sum the datagram alone: uh->len, not skb->len - outer_th,
++		 * which also counts non-zero Ethernet padding and so
++		 * miscomputes the outer checksum.
++		 */
++		csum = skb_checksum(skb, outer_th, len, 0);
++	}
++
++	if (outer_isv6) {
++		const struct ipv6hdr *ip6h = (void *)(skb->data + nhoff);
++
++		uh->check = udp_v6_check(len, &ip6h->saddr, &daddr6, csum);
++	} else {
++		const struct iphdr *iph = (void *)(skb->data + nhoff);
++
++		uh->check = udp_v4_check(len, iph->saddr, iph->daddr, csum);
++	}
++	if (uh->check == 0)
++		uh->check = CSUM_MANGLED_0;
 +
 +	return ret;
 +}
 +
- static const struct ctl_table netns_core_table[] = {
- #if IS_ENABLED(CONFIG_RPS)
- 	{
-@@ -752,6 +791,15 @@ static const struct ctl_table netns_core_table[] = {
- 		.extra1		= SYSCTL_ZERO,
- 		.extra2		= SYSCTL_ONE
- 	},
-+	{
-+		.procname	= "virtio_net_hdr_validate",
-+		.data		= &init_net.core.sysctl_virtio_net_hdr_validate,
-+		.maxlen		= sizeof(u8),
-+		.mode		= 0644,
-+		.proc_handler	= virtio_net_hdr_validate_sysctl,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE
-+	},
- 	/* sysctl_core_net_init() will set the values after this
- 	 * to readonly in network namespaces
- 	 */
-@@ -816,6 +864,16 @@ static const struct ctl_table *netns_core_table_dup(struct net *net)
- 		if (tbl[i].data == &sysctl_wmem_max)
- 			break;
+ /*
+  * Return value:
+  * 0 - success
+@@ -598,6 +767,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	u8 gso_inner_type, gso_tunnel_type;
+ 	__be16 inner_proto;
+ 	bool outer_isv6, inner_isv6;
++	int outer_nh;
+ 	int ret;
  
-+		/* Only CAP_NET_ADMIN in the initial user namespace may
-+		 * turn the validation off.  The write check in the handler
-+		 * sees the writer, not the opener: a user namespace root
-+		 * could open it and pass the fd on.  So it cannot be
-+		 * opened for writing in a namespace that root owns.
+ 	gso_tunnel_type = hdr->gso_type & VIRTIO_NET_HDR_GSO_UDP_TUNNEL;
+@@ -645,7 +815,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!virtio_net_tnl_offsets_ok(skb, has_eth, outer_isv6, outer_th))
++	if (!virtio_net_tnl_offsets_ok(skb, has_eth, outer_isv6, outer_th,
++				       &outer_nh))
+ 		return -EINVAL;
+ 
+ 	/* In case of USO, the inner protocol is still unknown and
+@@ -664,15 +835,27 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 
+ 	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
+ 
+-	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL.  A packet whose
+-	 * inner metadata does not match cannot be segmented, and completing
+-	 * the inner checksum alone would leave the outer one to the seed
+-	 * the sender put there.
+-	 */
++	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
+ 	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
+ 							   inner_nh,
+-							   inner_proto)))
+-		return -EINVAL;
++							   inner_proto))) {
++		/* __virtio_net_hdr_to_skb set the transport header to
++		 * csum_start: unset it, as virtio_net_hdr_to_skb_checked()
++		 * does.
 +		 */
-+		if (tbl[i].data == &init_net.core.sysctl_virtio_net_hdr_validate &&
-+		    net->user_ns != &init_user_ns)
-+			tbl[i].mode &= ~0222;
++		skb_unset_transport_header(skb);
 +
- 		tbl[i].data += (char *)net - (char *)&init_net;
- 	}
- 	for (; i < table_size; ++i)
-@@ -856,6 +914,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
- 	tbl = net->core.sysctl_hdr->ctl_table_arg;
- 	unregister_net_sysctl_table(net->core.sysctl_hdr);
- 	BUG_ON(tbl == netns_core_table);
-+	if (!net->core.sysctl_virtio_net_hdr_validate)
-+		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- #if IS_ENABLED(CONFIG_RPS)
- 	kfree(net->core.rps_default_mask);
- #endif
++		ret = __virtio_net_resolve_csum_partial_mismatch(skb);
++		if (ret > 0 && hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
++			int err = virtio_net_tnl_set_outer_csum(skb, outer_isv6,
++								outer_nh,
++								outer_th);
++
++			if (err < 0)
++				return err;
++		}
++		return ret;
++	}
+ 
+ 	skb_set_inner_protocol(skb, inner_proto);
+ 	if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
+@@ -686,6 +869,32 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	skb->inner_mac_header = inner_nh + skb_headroom(skb);
+ 	skb->transport_header = outer_th + skb_headroom(skb);
+ 	skb->encapsulation = 1;
++
++	if (!skb_is_gso(skb)) {
++		/* Too small to segment.  Senders do tag small packets with
++		 * GSO headers, e.g. packetdrill sets gso_type and gso_size
++		 * with --mss, whatever the packet size.  Nothing consumes
++		 * the seed the sender left in the outer uh->check without
++		 * GSO, so compute the outer checksum if one was asked for.
++		 */
++		skb_shinfo(skb)->gso_type &= ~(SKB_GSO_UDP_TUNNEL_CSUM |
++					       SKB_GSO_UDP_TUNNEL);
++		if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
++			ret = virtio_net_tnl_set_outer_csum(skb, outer_isv6,
++							    outer_nh,
++							    outer_th);
++			if (ret < 0)
++				return ret;
++			/* The inner checksum was completed in software:
++			 * nothing is left to offload in the inner packet,
++			 * as on the mismatch path above.
++			 */
++			if (ret)
++				skb->encapsulation = 0;
++			return ret;
++		}
++	}
++
+ 	return 0;
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 
