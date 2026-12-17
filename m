@@ -2,34 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E04606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BCA606A32F
 	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NAsLRwRW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UphsvZM1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=TLEyliKoVcck5ixjRcs3z8bMULiYU05ZQ8Xuh+Bf4q4=; b=NAsLRwRW1wEZNjrpc/8aieaZXo
-	n5N+lNb5W6jJXhY0SxkXtSZ1ecA7gxJKt8FEtYBLPlFrFJzXFL2tpboYExRwzCaL7Qq9mW+rHRfw8
-	QqR43CiXAUzyISwxVf4lPYV4QVNnSDKt7mv+KsphgxLmJZByohKGqqMcXAzOz0lSFMJvJypjpv9zf
-	NkEwtUVZfB2as6/5MapOn8ckFJS3CKjIB0CYBvWX8StJeCI15ujhDxUjftb5RmYxJ8WTKBxiVt7i0
-	XXwAEooN4hWPtXcfS9ljBnIAnJQWqznNB7mSOcWu/vK8j2Feqm14/099/AlFksCwN+Mx2cgSKYqoN
-	KvmRX2Ew==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=LqzlTcyHKO0htQRJc/y4hTiwxMAc9T6XZMgH9gQFLsg=; b=UphsvZM1nroj+l
+	rDIP+B63/qkr9t/Hfuqe3CfH1EkK8+Qacn1F2p/jDVZ8wsCP/0nDOk+BrO6n/ck90rr5HXfP6Hy7B
+	d9uXGszEoO6qrT5uq/guEL2EMKV+OwrMUz7kM4EmUxCcqg2F3XmIB0Ulm0PsTZ14PERoXgj0zG8Ht
+	px3D9iZlhxHwolY58vmkIDYMnrblU7d2ka+Pf7OpCjh/TWVUrQqSc7F/TyT106a7WsXqhv4ctgtWb
+	TQwMLIdOZehTftN3pPWYiQWWHV2Qgw4IdWIagytkNqbAJKVoVfpj6ujbqHVQssJpEHRzQFs9PPk77
+	/Q2phsjL3fCEHk+FGwsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkQ-0000000HSnw-3peN;
-	Thu, 17 Dec 2026 16:54:30 +0000
+	id 1xeEkR-0000000HSoZ-0E05;
+	Thu, 17 Dec 2026 16:54:31 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkF-0000000HSfN-0lP5
+	id 1xeEkF-0000000HSfR-0qpM
 	for linux-um@lists.infradead.org;
-	Thu, 17 Dec 2026 16:54:28 +0000
+	Thu, 17 Dec 2026 16:54:29 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 35456C92FA; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 4CB7FC9335; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -59,17 +58,18 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 00/15] more virtio-net csum hardening
-Date: Fri, 18 Dec 2026 01:54:00 +0900
-Message-ID: <20261217165415.20980-1-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 02/15] net: account for ingress-resolved virtio net hdr state
+Date: Fri, 18 Dec 2026 01:54:02 +0900
+Message-ID: <20261217165415.20980-3-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
+References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085419_558451_3F1AF290 
-X-CRM114-Status: GOOD (  34.00  )
+X-CRM114-CacheID: sfid-20261217_085419_576957_159EB52F 
+X-CRM114-Status: GOOD (  24.12  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,218 +81,285 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Michael's series again, now v14. Patches 2-4, 8 and 10 are his; the others
-are mine. The changes come from Sashiko's review of v13, from Michael's
-question about the second open issue, and from the tun selftest, which
-I had not run on v13.
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-Changes since v13:
-- Patch 1 is new. v13 stopped vector_legacy_rx() from freeing the skb
-  twice inside patch 1 and said so only in the cover letter. It is a
-  patch of its own now, with a Fixes tag.
-- Patch 2: tun keeps rx_csum_sw in a u64_stats_t per CPU. As an
-  unsigned long it was read while it was written, and it wrapped at
-  2^32 on 32 bit. Willem's Reviewed-by on that patch is from before
-  this change, so I have not carried it over.
-- Patches 6 and 7, for team and bonding, now come before patch 8,
-  whose af_packet change relies on them.
-- Patch 6 adds netdev_flush_senders() and has team call it where v13
-  called synchronize_net(). It waits for the senders that validated
-  before the change and drops what they left in a qdisc of the team, or
-  of a device stacked on it, so that a frame queued under the old type
-  does not leave under the new one. The team flushes in one more case:
-  when it is given a port of its own type that builds no Ethernet
-  header, an IFF_TUN device made ARPHRD_ETHER. No type changes then,
-  but af_packet reads the team differently from there on.
-- Patch 7 is new: bond_enslave() flushes after a type change, as team
-  does. A slave of the bond's type that builds no Ethernet header can
-  be picked to transmit from the moment it is linked, in balance-tlb,
-  and af_packet sees it from the same moment. Such a slave is linked in
-  the backup state, which no mode transmits on, and gets the state its
-  mode set after the flush.
-- Patch 8: af_packet validates a frame by the hard_header_len it was
-  laid out with and does not read the field again. A bond or team is
-  taken for Ethernet only if every port builds an Ethernet header, and
-  a device without header_ops is validated only if its hard_header_len
-  is 0. The checks v13 had for these did not catch a bond or team over
-  an IFF_TUN device made ARPHRD_ETHER, short frames on teql, or a team
-  given an NBMA GRE port after a point-to-point one.
-- Patch 11: on a device without an Ethernet header NSH is told by
-  skb->protocol. v13 dropped an NSH GSO packet written to an IFF_TUN
-  device.
-- Patch 12 no longer goes by the UDP port. v13 took 4789 for VXLAN and
-  6081 for GENEVE, and dropped the tunnel GSO packets of every other
-  pairing, GENEVE on 4789 among them. inner_nh_offset is now checked
-  against the header that follows the outer UDP header, on any port:
-  VXLAN, VXLAN-GBP, VXLAN-GPE, GENEVE, or an IP header right behind
-  UDP. A packet with a tunnel GSO type that is too small to segment is
-  checked the same way, and has its checksum completed where v13 let it
-  through on the ports it did not know.
-- Patch 13: a VXLAN header is followed only if the I flag is the one
-  flag set, GENEVE OAM packets are not followed, and the checksum field
-  has to lie within the UDP datagram. The outer headers are walked
-  once. Two encapsulations are followed where v13 followed one; with
-  one, VXLAN in GENEVE had every checksum completed at ingress and the
-  GENEVE GRO hint no longer did anything.
-- Patch 14 is new, for the second open issue. More below.
-- Patches 5 and 15 are for the tun selftest. Its *_nogsosz_* cases
-  set NEEDS_CSUM without leaving the pseudo-header sum in the checksum
-  field, which went unnoticed as long as nothing completed the
-  checksum; patch 5 corrects that. Patch 15 adds cases for what the
-  series does with a checksum request.
+A later patch will add ingress resolution of uncommon virtio net
+hdr checksum metadata (software checksum completion at ingress) which
+adds performance overhead to the packet processing.
 
-What Michael asked about on v13, validating only while something on
-the host can look at packets, is not in the series. My reply to him on
-v13 has it as a patch on top of this one, a third value for the sysctl,
-with what I measured.
+We should make it visible, so a hypothetical workload relying on
+uncommon metadata can be distinguished from none at all. This way issues
+in the parsing will be reported and not quietly pay the host-CPU
+checksum overhead instead of offload.
 
-The first open issue was that the inner_nh_offset of a tunnel GSO
-packet is the sender's word. With patch 12 it is checked wherever the
-header behind UDP is one of the five above. Two things are left.
+Flip every call to virtio_net_hdr_to_skb to test for negative errno
+only.  The um vector raw transport even ignored the return value
+altogether: rejected packets went on into the stack with their
+metadata unvalidated, so check it there as well.
 
-Behind any other header, such as GUE, an MPLS label, or whatever a BPF
-program puts there with bpf_skb_adjust_room(), nothing says where the
-inner packet starts. Such a GSO packet is taken if the virtio header
-agrees with the frame: an IP header of the stated version at
-inner_nh_offset whose length is within the frame, csum_start at the
-transport header behind it, and an outer UDP length the frame can
-hold. Between those limits inner_nh_offset is still the sender's word:
-behind GUE, a packet with a second IP header in its inner UDP payload
-and inner_nh_offset at that header is taken. I did not want to drop
-these packets, since a BPF encapsulation between two guests sends
-them.
+Have tun count these events per device as rx_csum_sw, exposed via
+ethtool -S.
 
-A GSO packet with a second UDP tunnel inside the first, and
-inner_nh_offset at the innermost header, is dropped. Sashiko asked on
-v13 not to drop these. I looked at what the base does with one:
-__skb_udp_tunnel_segment() copies everything between the outer UDP
-header and the inner network header in front of every segment and
-sets the length in the outer UDP header only, so the IP header of the
-tunnel in between keeps the total length of the unsegmented packet.
-For VXLAN in VXLAN, VXLAN in GENEVE, GENEVE in VXLAN and IP in UDP in
-VXLAN, with and without the outer checksum, all 24 segments left that
-way and none would be taken by a receiver. With TCP through one tunnel
-in another between two namespaces, the tap was handed frames of MTU
-size and no tunnel GSO frame, so I did not see Linux send one.
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on the has_eth argument of virtio_net_hdr_tnl_to_skb();
+ rx_csum_sw is a u64_stats_t per CPU: as a plain per-CPU long its load
+ in tun_get_ethtool_stats() raced with the receive path under KCSAN, and
+ it wrapped at 2^32 on a 32-bit kernel.  The counter is newer than
+ Willem's review of this patch, so his tag is not carried over; the
+ per-CPU pointer there is named pcpu_stats so that it does not shadow
+ the unused stats argument]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_transports.c |  4 +-
+ drivers/net/tap.c                   |  4 +-
+ drivers/net/tun.c                   | 89 +++++++++++++++++++++++++++--
+ drivers/net/virtio_net.c            |  2 +-
+ net/packet/af_packet.c              |  4 +-
+ 5 files changed, 93 insertions(+), 10 deletions(-)
 
-The second open issue was that a checksum completed at ingress goes
-stale when a program on the way writes to the packet and relies on
-CHECKSUM_PARTIAL. Patch 14 still completes the checksum at ingress, so
-that a hook sees the bytes that leave, and notes in an skb extension
-where the checksum was stored, what was stored and what the field held
-before. Where the packet leaves the stack, in validate_xmit_skb(), for
-the reader of a tap and in generic XDP_TX, the sum is taken again from
-the note. If nothing wrote to the packet it comes out the same and the
-packet is left alone; otherwise the checksum is stored anew. With a tc
-pedit that sets one payload byte and has no csum action, on the egress
-of a tap bridged to the one the packet came in by, the inner TCP
-checksum behind VXLAN on 8472 and behind GUE leaves wrong without patch
-14 and right with it.
-
-It has three costs, and I would like to hear whether they are
-acceptable.
-
-- What a hook saw is what leaves only as long as nothing behind the
-  hook writes to the bytes the request sums. I sent a request that
-  names the inner TCP destination port as its checksum field, with a
-  payload chosen for it. With nothing editing, an nft egress hook sees
-  port 80 and port 80 leaves. With a tc pedit behind the hook that sets
-  one payload byte, the hook sees 80 and 22 leaves. The base does the
-  same; v13 lets 80 leave in both cases.
-- It takes the last skb extension id: there were seven and
-  active_extensions has eight bits.
-- A packet that is noted and never reaches one of the three exits pays
-  for the note and gets nothing for it. On a host that only terminates
-  FOU or GUE that is every packet of the tunnel: adding the note took
-  about 30 ns per packet in an arm64 VM.
-
-Two cases it does not reach. An edit behind a veth pair still leaves
-the checksum stale, as skb_scrub_packet() drops the note with the other
-extensions. And a packet edited at ingress and delivered to the host
-itself passes no exit: an ICMP echo request edited that way is not
-answered. Both are fine on the base. I left them out of this round.
-
-Patch 14 does not change which requests are verified. A plain checksum
-request for the inner packet of VXLAN or GENEVE is followed on the IANA
-ports, as in v13; on 8472, say, the checksum is still completed at
-ingress, one software checksum per packet, and patch 14 only keeps it
-right if the packet is edited afterwards.
-
-For patches 6 and 7 I would like to ask Jay and Jiri which way they
-prefer. A port of the bond's or team's own type that builds no Ethernet
-header, an IFF_TUN device made ARPHRD_ETHER, is accepted today, and
-these patches keep it that way at the cost of the flush, a helper in
-the core, and af_packet walking the ports. Refusing such a port in
-bond_enslave() and team_port_add() would make all of that unnecessary,
-but would break a setup that works now. I went with keeping it, and I
-am happy to change to refusing if that is preferred.
-
-The checks from v9 to v13 and the 54 findings Sashiko made on those
-rounds are one suite now, run in an arm64 VM. On v14 its 27485 cases
-pass and none fails; with KASAN and UBSAN the same, and no report from
-either. A fuzzer that mutates the virtio header and the frame wrote
-3.5 million frames into four entry points without breaking an
-invariant, and under KCSAN it and the statistics test gave no report
-in code the series touches. The tun selftest has 113 cases with
-patches 5 and 15 and all are ok. The um patches I ran this time, in
-UML with a GRE vector device in legacy receive mode.
-
-Michael S. Tsirkin (5):
-  net: account for ingress-resolved virtio net hdr state
-  um: vector: trim skbs before verifying the header
-  virtio_net: parse tunnel csum_start little-endian
-  net: resolve uncommon partial checksums at ingress
-  net: add a sysctl to opt out of virtio net hdr checksum validation
-
-Showta Ishizaki (10):
-  um: vector: free the skb once when the header check fails
-  selftests: net: tun: send the pseudo-header sum with NEEDS_CSUM
-  team: flush senders when a port changes how frames start
-  bonding: flush senders when a slave changes how frames start
-  net: virtio: compute the outer checksum of non-GSO tunnel packets
-  virtio_net: validate checksum metadata behind NSH headers
-  virtio_net: check inner_nh_offset against the tunnel header
-  virtio_net: accept the inner checksum of plain encapsulated packets
-  net: complete an unverified virtio checksum again when the packet
-    leaves
-  selftests: net: tun: check what becomes of a virtio checksum request
-
- Documentation/admin-guide/sysctl/net.rst     |  19 +
- arch/um/drivers/vector_kern.c                |   7 +-
- arch/um/drivers/vector_transports.c          |   4 +-
- drivers/net/Kconfig                          |   3 +
- drivers/net/bonding/bond_main.c              |  31 +
- drivers/net/tap.c                            |  10 +-
- drivers/net/team/team_core.c                 |  28 +-
- drivers/net/tun.c                            |  89 +-
- drivers/net/tun_vnet.h                       |   4 +-
- drivers/net/virtio_net.c                     |   2 +-
- include/linux/netdevice.h                    |  36 +
- include/linux/skbuff.h                       |  31 +
- include/linux/virtio_net.h                   | 918 ++++++++++++++++++-
- include/net/netns/core.h                     |   1 +
- net/Kconfig                                  |   4 +
- net/core/dev.c                               | 170 ++++
- net/core/net_namespace.c                     |   1 +
- net/core/skbuff.c                            |   5 +
- net/core/sysctl_net_core.c                   |  60 ++
- net/packet/Kconfig                           |   1 +
- net/packet/af_packet.c                       | 104 ++-
- tools/testing/selftests/net/Makefile         |   1 +
- tools/testing/selftests/net/config           |   1 +
- tools/testing/selftests/net/tun.c            | 695 +++++++++++++-
- tools/testing/selftests/net/tuntap_helpers.h | 121 ++-
- 25 files changed, 2301 insertions(+), 45 deletions(-)
-
-
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
+index 786f6badc52d..6cab3485d82c 100644
+--- a/arch/um/drivers/vector_transports.c
++++ b/arch/um/drivers/vector_transports.c
+@@ -207,7 +207,9 @@ static int raw_verify_header(
+ 		);
+ 	}
+ 	skb_set_network_header(skb, ETH_HLEN);
+-	virtio_net_hdr_to_skb(skb, vheader, virtio_legacy_is_little_endian());
++	if (virtio_net_hdr_to_skb(skb, vheader,
++			virtio_legacy_is_little_endian()) < 0)
++		return -1;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 81dd616909d5..e37d09a17a78 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -654,7 +654,7 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, &vnet_hdr);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			drop_reason = SKB_DROP_REASON_DEV_HDR;
+ 			goto err_kfree;
+@@ -1094,7 +1094,7 @@ static int tap_get_user_xdp(struct tap_queue *q, struct xdp_buff *xdp)
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, gso);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			goto err_kfree;
+ 		}
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..ea7461f85470 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -180,6 +180,12 @@ struct tun_prog {
+  * device, socket filter, sndbuf and vnet header size were restore when the
+  * file were attached to a persist device.
+  */
++/* What ethtool -S reports and dev->tstats has no field for. */
++struct tun_pcpu_stats {
++	u64_stats_t rx_csum_sw;
++	struct u64_stats_sync syncp;
++};
++
+ struct tun_struct {
+ 	struct tun_file __rcu	*tfiles[MAX_TAP_QUEUES];
+ 	unsigned int            numqueues;
+@@ -211,6 +217,8 @@ struct tun_struct {
+ 	u32 flow_count;
+ 	u32 rx_batched;
+ 	atomic_long_t rx_frame_errors;
++	/* Per CPU: bumped on the receive path of every queue. */
++	struct tun_pcpu_stats __percpu *pcpu_stats;
+ 	struct bpf_prog __rcu *xdp_prog;
+ 	struct tun_prog __rcu *steering_prog;
+ 	struct tun_prog __rcu *filter_prog;
+@@ -978,6 +986,12 @@ static int tun_net_init(struct net_device *dev)
+ 	if (err < 0)
+ 		return err;
+ 
++	tun->pcpu_stats = netdev_alloc_pcpu_stats(struct tun_pcpu_stats);
++	if (!tun->pcpu_stats) {
++		security_tun_dev_free_security(tun->security);
++		return -ENOMEM;
++	}
++
+ 	tun_flow_init(tun);
+ 
+ 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
+@@ -999,6 +1013,7 @@ static int tun_net_init(struct net_device *dev)
+ 			 ifr->ifr_flags & IFF_NAPI_FRAGS, false);
+ 	if (err < 0) {
+ 		tun_flow_uninit(tun);
++		free_percpu(tun->pcpu_stats);
+ 		security_tun_dev_free_security(tun->security);
+ 		return err;
+ 	}
+@@ -1801,6 +1816,22 @@ static struct sk_buff *tun_build_skb(struct tun_struct *tun,
+ 	return NULL;
+ }
+ 
++/* Called from process context only, like dev_sw_netstats_rx_add() in
++ * tun_get_user(): disabling preemption is enough to keep the writers
++ * of one CPU apart.
++ */
++static void tun_rx_csum_sw_inc(struct tun_struct *tun)
++{
++	struct tun_pcpu_stats *stats;
++
++	preempt_disable();
++	stats = this_cpu_ptr(tun->pcpu_stats);
++	u64_stats_update_begin(&stats->syncp);
++	u64_stats_inc(&stats->rx_csum_sw);
++	u64_stats_update_end(&stats->syncp);
++	preempt_enable();
++}
++
+ /* Get packet from user space buffer */
+ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 			    void *msg_control, struct iov_iter *from,
+@@ -1969,11 +2000,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		break;
+ 	}
+ 
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
+-				    (tun->flags & TUN_TYPE_MASK) == IFF_TAP)) {
++	err = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
++				      (tun->flags & TUN_TYPE_MASK) == IFF_TAP);
++	if (err < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		err = -EINVAL;
+ 		goto free_skb;
++	} else if (err > 0) {
++		tun_rx_csum_sw_inc(tun);
++		err = 0;
+ 	}
+ 
+ 	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP)
+@@ -2446,6 +2481,7 @@ static void tun_free_netdev(struct net_device *dev)
+ 	BUG_ON(!(list_empty(&tun->disabled)));
+ 
+ 	tun_flow_uninit(tun);
++	free_percpu(tun->pcpu_stats);
+ 	security_tun_dev_free_security(tun->security);
+ 	__tun_set_ebpf(tun, &tun->steering_prog, NULL);
+ 	__tun_set_ebpf(tun, &tun->filter_prog, NULL);
+@@ -2663,12 +2699,15 @@ static int tun_xdp_one(struct tun_struct *tun,
+ 	/* Frames always start with an Ethernet header here, as the
+ 	 * eth_type_trans() call below expects.
+ 	 */
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr,
+-				    true)) {
++	ret = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr, true);
++	if (ret < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		kfree_skb(skb);
+ 		ret = -EINVAL;
+ 		goto out;
++	} else if (ret > 0) {
++		tun_rx_csum_sw_inc(tun);
++		ret = 0;
+ 	}
+ 
+ 	skb->protocol = eth_type_trans(skb, tun->dev);
+@@ -3821,7 +3860,49 @@ static void tun_get_channels(struct net_device *dev,
+ 	channels->max_combined = tun->flags & IFF_MULTI_QUEUE ? MAX_TAP_QUEUES : 1;
+ }
+ 
++#define TUN_STATS_LEN	1
++static const char tun_ethtool_strings[TUN_STATS_LEN][ETH_GSTRING_LEN] = {
++	"rx_csum_sw",
++};
++
++static int tun_get_sset_count(struct net_device *dev, int sset)
++{
++	return sset == ETH_SS_STATS ? TUN_STATS_LEN : -EOPNOTSUPP;
++}
++
++static void tun_get_strings(struct net_device *dev, u32 stringset, u8 *data)
++{
++	if (stringset == ETH_SS_STATS)
++		memcpy(data, tun_ethtool_strings,
++		       sizeof(tun_ethtool_strings));
++}
++
++static void tun_get_ethtool_stats(struct net_device *dev,
++				  struct ethtool_stats *stats, u64 *data)
++{
++	struct tun_struct *tun = netdev_priv(dev);
++	u64 sum = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		const struct tun_pcpu_stats *pcpu_stats;
++		unsigned int start;
++		u64 val;
++
++		pcpu_stats = per_cpu_ptr(tun->pcpu_stats, cpu);
++		do {
++			start = u64_stats_fetch_begin(&pcpu_stats->syncp);
++			val = u64_stats_read(&pcpu_stats->rx_csum_sw);
++		} while (u64_stats_fetch_retry(&pcpu_stats->syncp, start));
++		sum += val;
++	}
++	data[0] = sum;
++}
++
+ static const struct ethtool_ops tun_ethtool_ops = {
++	.get_sset_count		= tun_get_sset_count,
++	.get_strings		= tun_get_strings,
++	.get_ethtool_stats	= tun_get_ethtool_stats,
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_RX_MAX_FRAMES,
+ 	.get_drvinfo	= tun_get_drvinfo,
+ 	.get_msglevel	= tun_get_msglevel,
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..fb9359ef48ab 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -2548,7 +2548,7 @@ static void virtnet_receive_done(struct virtnet_info *vi, struct receive_queue *
+ 	skb_set_network_header(skb, ETH_HLEN);
+ 	if (virtio_net_hdr_tnl_to_skb(skb, &hdr->tnl_hdr, true, vi->rx_tnl,
+ 				      vi->rx_tnl_csum,
+-				      virtio_is_little_endian(vi->vdev))) {
++				      virtio_is_little_endian(vi->vdev)) < 0) {
+ 		net_warn_ratelimited("%s: bad gso: type: %x, size: %u, flags %x tunnel %d tnl csum %d\n",
+ 				     dev->name, hdr->hdr.gso_type,
+ 				     hdr->hdr.gso_size, hdr->hdr.flags,
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index e0ebd0627509..930e85e4bf73 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2941,7 +2941,7 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 		}
+ 
+ 		if (has_vnet_hdr) {
+-			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le())) {
++			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
+ 				tp_len = -EINVAL;
+ 				goto tpacket_error;
+ 			}
+@@ -3164,7 +3164,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 	if (vnet_hdr_sz) {
+ 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
+-		if (err)
++		if (err < 0)
+ 			goto out_free;
+ 		len += vnet_hdr_sz;
+ 	}
 -- 
 2.54.0 (Apple Git-157)
 
