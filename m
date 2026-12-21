@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBBD606A697
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A30960A5BCF
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fwornWeE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LxAXn/iN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=; b=fwornWeEo/xi6l
-	y/QY75ZwzW287kPbXUV/V4Wy5uUla979FtLR2to1l8psQmv37VdRfahkJfLH+mvmoBI6dAHtwpbcL
-	e72zlZMtNVYGlAUmJae66dRQk7BTgPSe4YpJwUAWIp6KomAvZIHAMuTgeB4Ga5Vmdwy0aKs3fOgvX
-	c7HjY6lT+/rqmjdq2repZ3Gkym3EQMBrxN5wdZ3EwJZIGU9fQYCBC1h85OfeLYbOOFQIaklgIEelT
-	znhpJUJ3wXv6H74qPCq6kdh7H9Oc43Riik6ok+XngE2Z1m0MIdG6si1ZEgcK4g/q0R8LtxuKETZkq
-	J1plDE+OZJUKCK8Vt9zw==;
+	List-Owner; bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=; b=LxAXn/iN8/SCSz
+	mcp1GzCjLe343mM8PVyHuViVBY668sBvsqG7xmBOq2ij0vXdH0NLV3BVBykBFybWO0pKc+mdcsCNB
+	o5gsCM7rzgQDkn24yEBFKt/oyQPUiBtx1iC5OpM+B6mQ7WKZmGFN6tut5R3cT+6YEdb15Va1EwKyw
+	31F8CdnzS+K8CWQTAIVc9EOnOps7vkcZMHexc3gLphs4eTII6WQA8JSgugiv2GWmuzpp47lMIrvyX
+	+Sf3WNCtKSI0Bc50K9Ib6xcN5TDiOHlyr4FmYbmmYsnZWwB2L74ho8RSZLsKJ13EsFJMeEj+529f8
+	T8FRL98jDIKXIXpS6RtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxT-00000008ddX-1fQ4;
-	Mon, 21 Dec 2026 17:13:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfgy0-00000008dvW-42hJ;
+	Mon, 21 Dec 2026 17:14:32 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxR-00000008dc6-2KXa
+	id 1xfgxy-00000008du3-2bqN
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:13:57 +0000
+	Mon, 21 Dec 2026 17:14:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0144842452;
-	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EAE1F000D9;
-	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6287A451D6;
+	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308DD1F00AC4;
+	Mon, 21 Dec 2026 17:14:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873236;
-	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
+	s=k20260515; t=1797873270;
+	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lczgNs1WZuCpD1TGTbHfksE4wEd/qcKTNO/qLGsShkoDrODSje3Tu3LC347AzL2y1
-	 xLsdaH3fiW/mxxCoAbVgV0nIME61+PwWnt+j8C8OIQ7BTASQv17yTxrq75ffh5DYS+
-	 5XLYBissxZny3g52xcOh06P4T8GOYNocZNqrofdkjdjMYJTdAgpa2oMeG3qUsEQQwW
-	 NYVC3ah0ba3FhZSrjMhYVFPey35Zlcc8whTBf0X1m19FgrOYYfhaB0AIl5qIi7KIRP
-	 dm/2fJF7TnCJTPwENYT6wfwnC74wiWEMeWlNSbEa3HdzEqSvmQx/qAidb+ql/gnBof
-	 BoIHzx5YMcJHA==
+	b=fM6jv1h2204qmZ9vyDZ8Jd4JsedDr/V1aQsBWkHp38dJM5zla+x2zVU7qw0eBghVJ
+	 2M+/NzcuJFs9DC4PZeEN7y5Rs52h7+l/B+Q+5Ui0KUaFF/K95+EyiksXwC//NgL4Ck
+	 QGG+f3VktNLDrV5WZEzypdKhoFhUXcb7t10hig/5TVWDXiq7pCX6X/G2CJOD5w3dsF
+	 DQC5ZV3Meu+yUrhTBZLNPnylhLZoSkm0Z+mchTsikBV3UINIg6UBWoLdfDHb15JvU1
+	 iUo8EyJhrSDtJ1SzuiyBHikVE5oip8YrwfMN5bjqetgC4cueKk09JGTrW22hdd3SGS
+	 x6/slXZRQtmEQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Suyuan Wang <stevewong@hust.edu.cn>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+	Richard Weinberger <richard@nod.at>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: Don't clean up NAPI that was never set up
-Date: Mon, 21 Dec 2026 11:48:57 -0500
-Message-ID: <20261221171316.1184659-22-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: virtio_uml: fix heap overflow in vhost_user_get_config()
+Date: Mon, 21 Dec 2026 11:49:14 -0500
+Message-ID: <20261221171316.1184659-39-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,363 +85,288 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Michael Bommarito <michael.bommarito@gmail.com>
 
-[ Upstream commit 1d7d3e3129ac959233b7832f9374140752afa551 ]
+[ Upstream commit e6d11b42861a469a66b1576f7dade053343cfd03 ]
 
-vector_net_open() calls vector_net_close() on any failure once
-vp->fds is set, and vector_net_close() then runs napi_disable() and
-netif_napi_del() unconditionally. But the NAPI context is only added
-and enabled after build_transport_data() and the header buffer
-allocations, so a failure in any of those disables a NAPI context that
-was never added. napi_disable() locks n->dev, which is still NULL:
+vhost_user_get_config() sizes its reply buffer from header + payload:
 
-  ip link set vec0 up   (vec0:transport=gre,...,rx_key=1, no tx_key)
-  Kernel panic - not syncing: Kernel mode fault at addr 0x910
-   napi_disable+0x4e/0x9e
-   vector_net_close+0x2b9/0x87d
-   vector_net_open+0x105d/0x106f
-   __dev_open+0x244/0x334
+	size_t payload_size = sizeof(msg->payload.config) + cfg_size;
+	size_t msg_size = sizeof(msg->header) + payload_size;
+	...
+	msg = kzalloc(msg_size, GFP_KERNEL);
 
-Record in vp->napi_enabled whether vector_net_open() got as far as
-enabling NAPI, and only disable and delete it in vector_net_close()
-when it did. NAPI is still enabled only after the queues and buffers
-that vector_poll() uses are set up.
+but then receives the response with msg_size as the payload cap:
 
-Found with a static analysis tool and checked by hand.
+	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
 
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20261119-uml-vector-napi-v1-1-b3751cf4fa60@gmail.com
+vhost_user_recv() reads the header, then full_read()s header.size bytes
+into &msg->payload after checking only "size > max_payload_size". The
+payload area is msg_size - sizeof(msg->header) == payload_size bytes, so
+passing msg_size as the cap lets a peer set header.size up to msg_size
+and write sizeof(struct vhost_user_msg_header) (12) bytes past the end
+of the kzalloc(msg_size) buffer -- a slab out-of-bounds write of
+peer-controlled content.
+
+Pass payload_size, which is the size the payload area was allocated for.
+
+A malicious or compromised vhost-user backend triggers this during
+device probe (vu_get -> vhost_user_get_config) with no guest action,
+which matters in the confidential-computing model where the guest does
+not trust the device backend.
+
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
+Reviewed-by: Richard Weinberger <richard@nod.at>
+Link: https://patch.msgid.link/20260622124750.1694957-1-michael.bommarito@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree still panics if a UML vector device is brought up and
-`vector_net_open()` fails before NAPI is registered. The fix is a small,
-tested guard around that cleanup and should be backported here.
+**Backport `e6d11b42861a` to the checked-out Linux v7.3.6 tree.** Its
+UML virtio driver allows a backend reply to write up to 12 bytes past
+the requested heap allocation. The patch corrects one receive limit,
+applies cleanly, and preserves valid configuration reads. I tested the
+fixed functions with mocked transport I/O. [Local receive
+check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:156) ·
+[Affected call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571)
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1:** Record: [um: vector] [Don't] [clean up NAPI that was never
-set up]. The subject is a bug fix: `vector_net_close()` tears down a
-NAPI context `vector_net_open()` never registered.
+### Phase 1 — Commit message
 
-**Step 1.2:** The committed message carries Co-developed-by and Signed-
-off-by Kaixuan Li, Signed-off-by Suyuan Wang, Acked-by Anton Ivanov,
-Link to the lore thread, and Signed-off-by Johannes Berg. The pipeline
-Signed-off-by was ignored.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `git log` on the named upstream ref identified
+`e6d11b42861a`. Subsystem `um: virtio_uml`, verb `fix`, intent to
+correct a heap overflow in `vhost_user_get_config()`. |
+| 1.2 Tags | The Git message contains `Assisted-by: Claude:claude-
+opus-4-8`, `Signed-off-by: Michael Bommarito
+<michael.bommarito@gmail.com>`, `Reviewed-by: Richard Weinberger
+<richard@nod.at>`, the `Link` below, and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. It contains no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission linked by
+the commit](https://patch.msgid.link/20260622124750.1694957-1-
+michael.bommarito@gmail.com) |
+| 1.3 Body | The author describes a backend-controlled out-of-bounds
+write during a configuration read and identifies device probe as a
+reachable path. The body gives the size arithmetic. It names no affected
+release and includes no crash trace or observed deployment incident. |
+| 1.4 Hidden fix | The subject explicitly identifies the bug. The
+implementation confirms a memory-safety correction. |
 
-The original submission, recovered with `b4`, also had `Fixes:
-b35507a4cfb2 ("um: Migrate vector drivers to NAPI")` and `Cc:
-stable@vger.kernel.org`. Those lines are not in the committed message.
-Below the patch delimiter the author reported a UML test.
+### Phase 2 — Diff and correctness
 
-**Step 1.3:** Record: Once `vp->fds` is set, any later failure in
-`vector_net_open()` calls `vector_net_close()`. Close always runs
-`napi_disable()` and `netif_napi_del()`, but NAPI is added only after
-`build_transport_data()` and the header-buffer allocations.
-`napi_disable()` then locks `n->dev`, which is still NULL. Symptom: `ip
-link set vec0 up` on a GRE vector device with `rx_key` and no `tx_key`
-panics: `Kernel mode fault at addr 0x910` in `napi_disable`, called from
-`vector_net_close` from `vector_net_open` from `__dev_open`. Root cause
-is cleanup of a NAPI context that was never added.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the full diff show one file,
+`arch/um/drivers/virtio_uml.c`, one function, one hunk, **+1/−1**. |
+| 2.2 Before and after | On the normal `GET_CONFIG` reply path, the
+caller changes the receive cap from `msg_size` to `payload_size`. The
+allocation includes the header and payload. The receiver consumes the
+header separately, checks the advertised length, then reads into
+`&msg->payload`. [Allocation and call](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:548) · [Receiver](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:151) |
+| 2.3 Mechanism | The packed header has three `u32` fields and occupies
+12 bytes. The old limit therefore exceeds the destination capacity by 12
+bytes. The caller’s subsequent exact-size check runs **after** the
+payload read, too late to protect the allocation. [Wire
+layout](/home/sasha/linux-cve/arch/um/drivers/vhost_user.h:71) · [Post-
+read check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:579) |
+| 2.4 Fix quality | The new cap equals the allocated space starting at
+the payload. I compiled the candidate’s getter and receive functions
+against the local wire header with mock I/O. Across three offsets and
+four widths, all **12 exact-size replies** returned the expected data.
+All **12 oversized header-only cases** took the `-EPROTO` path before a
+body read and left the caller’s output untouched. |
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. The new flag exists only so close can skip teardown that never
-happened.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `git blame` attributes the current call
+spelling to `2cd097ba8c05`, which introduced the response wrapper.
+Reading that diff and its predecessor shows that **`5d38f324993f`
+introduced the bug** with the original driver: it passed `msg_size` to
+the earlier receiver, which also read into the payload. Ancestry checks
+place the introduction after v5.3 and in v5.4-rc1 and v5.4. Both commits
+are ancestors of local `HEAD`. |
+| 3.2 `Fixes` target | There is no `Fixes` trailer to follow. The
+original driver diff independently establishes the introduction. |
+| 3.3 File history | The latest 20 local file commits include mconsole
+device addition, probe lifetime handling, locking changes, and a
+`SET_MEM_TABLE` send-size fix. Inspection of the current getter confirms
+the incorrect receive cap survived them. |
+| 3.4 Author | The path-limited author log shows other UML contributions
+by Michael Bommarito, including `af421e9aed392` and `91e901c65b4da`. The
+local UML maintainer entry lists Richard Weinberger, Anton Ivanov, and
+Johannes Berg. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | The patch references no prerequisite commit. The
+local function already computes `payload_size` and the receiver already
+accepts a payload cap. The candidate is an ancestor of the named
+mainline ref `origin/master`. |
 
-**Step 2.1:** Record: `arch/um/drivers/vector_kern.c` and
-`arch/um/drivers/vector_kern.h`, +8/−2 in the submitted patch.
-Functions: `vector_net_close()`, `vector_net_open()`, and `struct
-vector_private`. Single-driver surgical fix.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Record:
-- Close used to call `napi_disable()` and `netif_napi_del()` whenever
-  `vp->fds` was non-NULL. It now does that only when `vp->napi_enabled`
-  is set, then clears the flag.
-- Open sets `vp->napi_enabled = true` immediately after `napi_enable()`.
-- The header gains a `bool napi_enabled` next to `opened`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig -c e6d11b42861a` matched the
+submission by patch ID. `-a` found one revision, v1, dated June 22,
+2026. The `-m` thread contained the submission and Weinberger’s July 22
+`Reviewed-by` reply. That reply raised no objection, requested no
+change, and made no stable nomination. [Review thread](https://lore.kern
+el.org/all/20260622124750.1694957-1-michael.bommarito@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` listed all three UML maintainers, Kees
+Cook, Tiwei Bie, Michael Bommarito, `linux-um`, and `linux-kernel`.
+Weinberger is the reviewer evidenced by the thread. |
+| 4.3 Bug report | The commit link resolves through `b4` to the patch
+submission. The retrieved thread contains no separate user report,
+sanitizer result, or affected-user count. |
+| 4.4 Series | `b4 -a` and the author/subject archive searches found a
+standalone `[PATCH]` and its review. No companion patch or later
+revision surfaced. |
+| 4.5 Stable discussion | **Unverified beyond the original thread.**
+Direct lore requests returned HTTP 403, the web search returned no
+result, and the stable-list-specific `b4` query returned a server error
+after retrying with the client initialized. The broader subject query
+returned the submission and review. The verdict does not rely on stable-
+list history. |
 
-**Step 2.3:** Record: Logic / memory-safety fix. `napi_disable()` does
-`netdev_lock(n->dev)`, which is `mutex_lock(&dev->lock)`.
-`netif_napi_del()` does the same through `__netif_napi_del()`.
-`napi->dev` is assigned only in `netif_napi_add_weight_locked()`. A NAPI
-struct that was never added still has a NULL `dev`, so both calls fault.
-The flag records that `napi_enable()` ran.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: The change is obviously correct and minimal.
-`alloc_netdev_mqs()` uses `kvzalloc_flex()`, and `kvzalloc()` sets
-`__GFP_ZERO`, so the new bool starts false. There is one `napi_enable()`
-site, and it is immediately followed by the flag set, before the IRQ
-requests that can still `goto out_close`. A later successful close
-clears the flag, so a repeated open starts clean. No new API, no locking
-change, no public struct.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | The diff changes only
+`vhost_user_get_config()`. Semcode was unavailable, so I traced
+references with `git grep`, `rg`, and direct source inspection. |
+| 5.2 Caller | `vu_get()` is the sole direct caller. It is registered as
+the UML transport’s `virtio_config_ops.get` callback.
+[Caller](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:835) ·
+[Callback table](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:1116) |
+| 5.3 Callees | The getter allocates with `kzalloc()`, sends the
+request, receives through `vhost_user_recv_resp()` and
+`vhost_user_recv()`, then validates and copies the configuration.
+Receive errors go to `kfree(msg)`. [Getter](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:543) |
+| 5.4 Probe path | `virtio_uml_probe()` connects the backend socket and
+registers the virtio device. One concrete consumer is virtio-blk:
+`virtio_dev_probe()` dispatches to `virtblk_probe()`, which calls
+`virtblk_update_capacity()`. Its `virtio_cread()` reaches the
+transport’s `.get`. This configuration read can therefore occur during
+probe without a guest application issuing I/O. [UML
+registration](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:1227) ·
+[Virtio probe dispatch](/home/sasha/linux-
+cve/drivers/virtio/virtio.c:349) · [Block probe](/home/sasha/linux-
+cve/drivers/block/virtio_blk.c:1530) · [Capacity
+read](/home/sasha/linux-cve/drivers/block/virtio_blk.c:925) ·
+[Accessor](/home/sasha/linux-cve/include/linux/virtio_config.h:574) |
+| 5.5 Sibling paths | The other direct response-helper caller,
+`vhost_user_recv_u64()`, already passes the integer payload size. The
+separate request receiver counts its payload storage plus its explicit
+extension. Both corroborate the helper’s payload-only contract. [Integer
+reply](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:199) ·
+[Request buffer](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:386)
+|
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1:** Record: In v7.3.6, `napi_disable(&vp->napi)` /
-`netif_napi_del(&vp->napi)` come from `b35507a4cfb26` (`um: Migrate
-vector drivers to NAPI`, 2022-03-11, `v5.17-rc6-7`). That commit is an
-ancestor of v7.3.6. The NULL-pointer fault specifically needs
-`413f0271f3966` (`net: protect NAPI enablement with netdev_lock()`,
-2025-01-15, `v6.13-rc6-1128`), which is also an ancestor of v7.3.6.
-v7.3.6's `napi_disable()` is `netdev_lock(n->dev)`.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile reports `7.3.6`. The incorrect argument is
+present at line 571. Initial sandbox startup failed because `/tmp` had
+exhausted its inodes. The read-only checkout checks succeeded on retry.
+The matching project directory had no `memory` subdirectory. [Local
+call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571) |
+| 6.2 Clean application | `git apply --check --verbose` succeeded. Local
+`HEAD`, the working file, and the candidate’s parent all have the same
+driver blob, `7425a8548141a`. **No adjustment is needed.** |
+| 6.3 Equivalent fix | The candidate is outside local `HEAD`’s ancestry.
+A file-scoped history search found no matching corrective change. More
+decisively, the local source still performs the payload read with the
+excessive cap. |
 
-**Step 3.2:** Record: The committed message has no `Fixes:` tag. The
-mailing-list copy fixes `b35507a4cfb26`, which is in this tree. The
-early `goto out_close` after `vp->fds` is assigned is also in v7.3.6.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Standalone. Recent vector commits after the v7.3.6
-tag touch the same file, including `6d5e2ea6f6384`, which rewrote the
-`netif_napi_add_weight()` call. That rewrite is context only. This fix
-does not depend on it.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL by reach**: this is the architecture-
+specific User-Mode Linux virtio transport. Its Kconfig entry identifies
+it as the driver for virtio devices over vhost-user sockets.
+[Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:142) |
+| 7.2 Activity | The 20-entry `arch/um` history shows active
+maintenance, including time-travel scheduling and host compatibility
+fixes. Driver-specific blame dates this particular defect to the
+original implementation. |
 
-**Step 3.4:** Record: Suyuan Wang has this one vector change. Anton
-Ivanov, author of the NAPI migration, Acked it. Johannes Berg committed
-it upstream as `1d7d3e3129ac` on 2026-12-02. That upstream commit is not
-an ancestor of v7.3.6 (tag date 2026-11-23).
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No functional prerequisite.
-`napi_enable(&vp->napi)` already exists in v7.3.6, and the bool is
-private to this driver.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | UML instances using `CONFIG_VIRTIO_UML`, a
+configured vhost-user backend, and negotiated
+`VHOST_USER_PROTOCOL_F_CONFIG`. The getter returns early when that
+protocol feature is absent. [Feature negotiation](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:510) · [Getter
+guard](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:552) |
+| 8.2 Trigger | A configuration read must receive a malformed backend
+reply. Probe supplies an ordinary opportunity for the read. The failure
+depends on reply length and requires no timing race. A standalone
+trigger by an unprivileged guest process and real-world occurrence rates
+are unverified. |
+| 8.3 Severity | **HIGH** for the affected instance: backend-controlled
+data can be written beyond a kernel heap allocation. The code
+establishes the overwrite. A resulting panic, privilege escalation, or
+deployment incident was not demonstrated. |
+| 8.4 Risk–benefit | **High benefit for affected users, low regression
+risk.** The one-argument change rejects oversized replies before
+copying. Valid replies retain their expected size and passed the focused
+test. Live UML/backend integration remains untested here. |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 dig` found a single v1:
-https://patch.msgid.link/20261119-uml-vector-
-napi-v1-1-b3751cf4fa60@gmail.com (Suyuan Wang, 2026-11-19). Lore HTML
-returned 403; the full thread was read from the `b4` mbox. No NAK and no
-later revision. Anton Ivanov replied the next day with `Acked-By`. The
-author tested UML with `seccomp=on`: a GRE device missing `tx_key`
-panics without the patch and returns `-EINVAL` with it, including a
-repeated attempt. A raw vector device on the host's `lo` still goes up
-and down twice.
-
-**Step 4.2:** Record: To Anton Ivanov, Johannes Berg, and Richard
-Weinberger; Cc `linux-um` and `linux-kernel`. The vector author Acked,
-and the UML maintainer applied it.
-
-**Step 4.3:** Record: The bug report is the patch itself, with a
-concrete `ip link set` command and a panic trace. One reporter,
-reproduced by the author. Trigger is an administrator configuration
-error, not an unprivileged syscall.
-
-**Step 4.4:** Record: Single patch, not a series.
-
-**Step 4.5:** Record: A stable-list search returned 403, so a separate
-stable-list thread was not verified. The submission itself is a stable
-nomination via `Cc: stable@vger.kernel.org`.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `vector_net_close`, `vector_net_open`, and `struct
-vector_private`.
-
-**Step 5.2:** Record: `vector_netdev_ops.ndo_open` is `vector_net_open`;
-`ndo_stop` is `vector_net_close`. `__dev_open()` calls `ndo_open`. The
-IFF_UP change path calls `__dev_open()`, which is `ip link set up`. The
-only other caller of close is the `out_close` label in open.
-
-**Step 5.3:** Record: Close calls `napi_disable()` and
-`netif_napi_del()`, both of which take `netdev_lock()` on `napi->dev`.
-Open calls `build_transport_data()`, then queue or header allocation,
-then `netif_napi_add_weight()` and `napi_enable()`.
-
-**Step 5.4:** Record: Reachable from `ip link set vec0 up` as
-root/CAP_NET_ADMIN inside a UML guest built with
-`CONFIG_UML_NET_VECTOR`. `build_gre_transport_data()` returns `-EINVAL`
-when `rx_key` is set and `tx_key` is not, after `vp->fds` is already set
-and before NAPI setup. Header `kmalloc` failure takes the same
-`out_close` path. If `vp->fds` itself is NULL, close returns before the
-NAPI calls, so that particular failure does not panic.
-
-**Step 5.5:** Record: One `napi_enable()` site and one teardown site. No
-sibling copy of this bug in the driver.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
-is `v7.3.6-9106-gd1461b6bd0c5b`; Makefile `VERSION/PATCHLEVEL/SUBLEVEL`
-is 7.3.6). v7.3.6's `vector_net_close()` still calls `napi_disable()`
-and `netif_napi_del()` unconditionally after the `vp->fds` check.
-v7.3.6's `vector_net_open()` still `goto out_close` on
-`build_transport_data()` failure and on header-buffer allocation failure
-before `napi_enable()`. The bug is in this tree. Upstream `1d7d3e3129ac`
-is not an ancestor of v7.3.6.
-
-**Step 6.2:** Record: Minor context adjustment. Against the v7.3.6
-files, the close hunk applies at an offset and the header hunk applies.
-The open hunk does not apply as a blob because its context includes the
-`NAPI_POLL_WEIGHT` branch added by `6d5e2ea6f6384`, which is not in
-v7.3.6. The resolution is to set `vp->napi_enabled = true` on the
-existing line after `napi_enable(&vp->napi)`. No other edit is required.
-
-**Step 6.3:** Record: v7.3.6 has no `napi_enabled` field and no other
-guard on this teardown.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `arch/um` vector network driver,
-`CONFIG_UML_NET_VECTOR`. Criticality: PERIPHERAL. It affects UML guests
-that use the vector tap/raw/GRE/L2TPv3 transports, not every Linux
-system.
-
-**Step 7.2:** Record: The driver has been in tree since 2017 and is
-still receiving fixes. The faulty teardown has been there since the 2022
-NAPI conversion; the NULL-lock panic has been there since
-`netdev_lock()` was added in the 6.14 cycle. Both are in 7.3.6.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Platform-specific and config-specific. UML guests
-with `CONFIG_UML_NET_VECTOR`.
-
-**Step 8.2:** Record: Trigger is bringing the device up when open fails
-after the file descriptors exist and before NAPI is enabled. The
-practical case is GRE with `rx_key` and no `tx_key`. Header allocation
-failure is the same path under memory pressure. An administrator runs
-the command. It is not an unprivileged userspace trigger.
-
-**Step 8.3:** Record: Kernel panic of the UML guest. Severity: CRITICAL
-for that guest. Without the fix, the error path never reaches the later
-`kfree`s; the fault happens first.
-
-**Step 8.4:** Record: Benefit is high for the users who hit it: a one-
-command panic becomes `-EINVAL`, and a normal raw device still opens and
-closes. Risk is very low: two files, a zeroed private bool, and no
-behavior change on the successful open/stop path. The author tested both
-the failing GRE case (including a repeat) and a working raw device
-up/down twice.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For backporting: reproduced UML panic, code path confirmed
-in 7.3.6, `napi_disable()` and `netif_napi_del()` both lock `napi->dev`,
-that pointer is NULL until `netif_napi_add_weight_locked()`, the private
-struct is zeroed, the fix is eight lines, the vector author Acked it,
-the UML maintainer applied it, and the author nominated it for stable
-against a commit that is in this tree.
-
-Against: UML-only, and the usual trigger is an administrator
-configuration error rather than an unprivileged attack. The open hunk
-needs a one-line context adjustment because of an unrelated NAPI-weight
-change that is not in v7.3.6.
-
-Unresolved: the stable-list archive search returned 403, and the exact
-fault address `0x910` was not recomputed as an offset of `struct
-net_device`. The NULL `mutex_lock` is verified.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Author UML test plus Ack from the
-   driver author. The flag is set only after `napi_enable()` and cleared
-   on teardown.
-2. Fixes a real bug that affects users? PASS. `ip link set vec0 up`
-   panics a UML guest.
-3. Important issue? PASS. Kernel panic. CRITICAL for
-   `CONFIG_UML_NET_VECTOR` guests.
-4. Small and contained? PASS. Two files, one driver, about eight lines.
-5. No new features or APIs? PASS. Internal bool only.
-6. Can apply to this tree? PASS. Close and header hunks apply to v7.3.6.
-   The open hunk is the same one-line assignment after the existing
-   `napi_enable()`.
-
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as an ordinary crash fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The guest panics on a
-normal device-up error path, the repair is local and already tested, and
-it does not need any other commit that is absent here.
-
-Verification:
-- [Phase 1] Commit message and diff match upstream `1d7d3e3129ac`;
-  pipeline tags ignored.
-- [Phase 1] `b4` mbox shows `Fixes: b35507a4cfb2`, `Cc:
-  stable@vger.kernel.org`, and the UML test note.
-- [Phase 2] v7.3.6 close calls `napi_disable`/`netif_napi_del`
-  unconditionally; open `goto out_close` happens before `napi_enable` on
-  transport and header-buffer failure.
-- [Phase 2] `napi_disable()` and `__netif_napi_del()` in v7.3.6 both
-  call `netdev_lock(n->dev)`; `napi->dev` is set in
-  `netif_napi_add_weight_locked()`.
-- [Phase 2] `alloc_netdev_mqs()` uses `kvzalloc_flex()` → `kvzalloc()`
-  with `__GFP_ZERO`.
-- [Phase 3] `git blame v7.3.6`: NAPI teardown from `b35507a4cfb26`
-  (v5.17); `netdev_lock` in `napi_disable` from `413f0271f3966` (v6.14).
-  Both `merge-base --is-ancestor` of v7.3.6.
-- [Phase 3] `git log -S napi_disable -- arch/um/drivers/vector_kern.c`
-  shows only the NAPI migration.
-- [Phase 3] Upstream `1d7d3e3129ac` is not an ancestor of v7.3.6 or of
-  this branch; local cherry-pick is `20d921ac13a8f`.
-- [Phase 4] `b4 dig -c 1d7d3e3129ac` and `-a`/`-w`: v1 only; To Anton
-  Ivanov, Johannes Berg, Richard Weinberger; Cc linux-um. Anton Acked.
-  Lore WebFetch and stable-list curl returned 403.
-- [Phase 5] `ndo_open`/`ndo_stop` wired to these functions; `__dev_open`
-  called from the IFF_UP path. GRE `rx_key` without `tx_key` returns
-  `-EINVAL` from `build_gre_transport_data()`.
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  7.3.6. `git apply --check` of the commit onto v7.3.6 files: close and
-  header hunks apply; open hunk fails on `NAPI_POLL_WEIGHT` context from
-  `6d5e2ea6f6384`, which `git log v7.3.6..HEAD` shows is not in v7.3.6.
-- [Phase 7] `CONFIG_UML_NET_VECTOR` in `arch/um/drivers/Kconfig`, built
-  from `vector_kern.o`.
-- [Phase 8] Failure mode is a UML kernel fault in `napi_disable` during
-  device open. Exact address `0x910` is the author's report; the NULL
-  lock is verified in this tree.
-- UNVERIFIED: separate stable-list discussion (HTTP 403). UNVERIFIED:
-  numeric fault address `0x910` as `offsetof(struct net_device, lock)`.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | In favor: a demonstrable heap bound violation,
+a verified probe caller, maintainer review, focused test coverage, and
+an exact local preimage. The exposure is limited to the configured UML
+transport. Remaining uncertainties are live integration, observed
+incidents, and wider stable-list discussion. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**, from the size
+invariant and 24 mock-I/O cases. **2. Real bug — PASS**, the local
+receiver accepts more bytes than its destination holds. **3. Important —
+PASS**, kernel heap overwrite. **4. Contained — PASS**, one argument in
+one function. **5. No new feature or API — PASS**, the existing helper
+receives its intended bound. **6. Applies locally — PASS**, verified by
+blob identity and dry-run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | None needed. The patch qualifies directly as a memory-
+safety fix. |
+| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
+|
 
 **YES**
 
- arch/um/drivers/vector_kern.c | 9 +++++++--
- arch/um/drivers/vector_kern.h | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ arch/um/drivers/virtio_uml.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index c36858dac417a..b0f452bcfeaa5 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -1137,8 +1137,12 @@ static int vector_net_close(struct net_device *dev)
- 		um_free_irq(vp->tx_irq, dev);
- 		vp->tx_irq = 0;
+diff --git a/arch/um/drivers/virtio_uml.c b/arch/um/drivers/virtio_uml.c
+index 7425a8548141a..38e960bec9e65 100644
+--- a/arch/um/drivers/virtio_uml.c
++++ b/arch/um/drivers/virtio_uml.c
+@@ -568,7 +568,7 @@ static void vhost_user_get_config(struct virtio_uml_device *vu_dev,
+ 		goto free;
  	}
--	napi_disable(&vp->napi);
--	netif_napi_del(&vp->napi);
-+	/* vector_net_open() may fail before setting up NAPI */
-+	if (vp->napi_enabled) {
-+		napi_disable(&vp->napi);
-+		netif_napi_del(&vp->napi);
-+		vp->napi_enabled = false;
-+	}
- 	if (vp->fds->rx_fd > 0) {
- 		if (vp->bpf)
- 			uml_vector_detach_bpf(vp->fds->rx_fd, vp->bpf);
-@@ -1256,6 +1260,7 @@ static int vector_net_open(struct net_device *dev)
- 	netif_napi_add_weight(vp->dev, &vp->napi, vector_poll,
- 			      get_depth(vp->parsed));
- 	napi_enable(&vp->napi);
-+	vp->napi_enabled = true;
  
- 	/* READ IRQ */
- 	err = um_request_irq(
-diff --git a/arch/um/drivers/vector_kern.h b/arch/um/drivers/vector_kern.h
-index 417834793658f..bdbaeb86817db 100644
---- a/arch/um/drivers/vector_kern.h
-+++ b/arch/um/drivers/vector_kern.h
-@@ -120,6 +120,7 @@ struct vector_private {
- 
- 	bool rexmit_scheduled;
- 	bool opened;
-+	bool napi_enabled;
- 	bool in_write_poll;
- 	bool in_error;
- 
+-	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
++	rc = vhost_user_recv_resp(vu_dev, msg, payload_size);
+ 	if (rc) {
+ 		vu_err(vu_dev,
+ 		       "receiving VHOST_USER_GET_CONFIG response failed: %d\n",
 -- 
 2.53.0
 
