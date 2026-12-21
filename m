@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5E6606F160
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D8260AE6FA
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EsEqgeD1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdpODW0Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YObe3urs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ru6LalIzj2fmr37c0ioZOYggYmiJMIMgtoqLp9bLE/o=; b=EsEqgeD1nc62af
-	aK3FDiRNzcnG1ypVIg012uxeBH+5W+NvQGZ7Y/dfdB1/Rgj3UIMZNDRpanfZF4IxB/fIV9v/3f3TC
-	izsZrI6ChpxKzmWnsiB0RwviBcfq1rKmlB+pFAlWpk+uL63sNXHRRNcFHQj/PpRbx7pXYsf6aY+Mf
-	DwyEjI3zleWyR8ThxFJQ84fR7CMgKoSXENO6S2pdSccV1ZwtTTJAcIc/Etmjz8BuBeXOQ5BEAevIX
-	MA7TNkK8bIRG5cGVDG1cNjs4vbBpmWT2cfrwuZS5y2zlM22tCceFaVF5fFKraEs25QfOai7uluyib
-	qno8EM8GSFRCvATMebgg==;
+	List-Owner; bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=; b=YObe3urs/Wyw6+
+	JDuyIyoA0vBImVGCaugX5nZOk1uM+oJeJNV7X+kR39Ldq8XBpULX/V8gbxNQfpEPb0Imcck1F+ar6
+	CYSaNdxub1V2NGHYgQ8U0dQqZb93twqdhkJ7LXR0p1vPMSSpvZAevYr0PK5nkOX6eLlxYwtGW4MVb
+	wjL1fgs91ELhJn9KErbGVPSLZHcApmZPPCngXeTkwjyW+CLtAiFz2IY7hIIBMvLbN/mvxH4ih2Qpq
+	rDsA/d8RaKdu1ktVqdIf20cQPHhe3w9JpF/g/qxk3FSc73gQR8Mc2xLBXQXQwHgrCp+kdYR1imHnl
+	QpTrFm6xWcsdmR1XF3Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGw-00000008kM3-43jp;
-	Mon, 21 Dec 2026 17:34:06 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfhJP-00000008l0O-2FF7;
+	Mon, 21 Dec 2026 17:36:39 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGv-00000008kLX-0H2J
+	id 1xfhJO-00000008kzr-0bNz
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:34:05 +0000
+	Mon, 21 Dec 2026 17:36:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5CF29624A7;
-	Mon, 21 Dec 2026 17:34:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07BAD1F000DB;
-	Mon, 21 Dec 2026 17:34:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AEE2640AD7;
+	Mon, 21 Dec 2026 17:36:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CF41F000E8;
+	Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874444;
-	bh=ru6LalIzj2fmr37c0ioZOYggYmiJMIMgtoqLp9bLE/o=;
+	s=k20260515; t=1797874597;
+	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EdpODW0Q3kJ2L9LZzV4d4yse2mOE/bC56iQjvnD5UA5quwLeqg19rxNqEinco2g4N
-	 qKIINpbqAlWME5N79JlrzbiNh0l3yzSslnea0Fu58XA2uYTGCnie5LC/7aXvgEd2RI
-	 XJum4P93xGLdAXNnw2OcRFwKXyX8W4AVkx41ctM6gbenxVNMwSytL72yRSfOt+W6Gu
-	 rgn+M3Tey7ub366z4KpPIkWFoCPr0oxqB4OdEAcNYq1KmZSYb91Wufh2cIo2JPF6Pf
-	 DGBDFuSzlMeLYsCm4eNvq1GGSJXcNVyU/lyAgEtWXKfQJzIzWelStSffj26mJjJJ9W
-	 ITTo1x3eQWMmA==
+	b=WBhn1wfCnqFlzklhBewK/c3Y88ea3/40iyEP3reWxIz4gJlvj8xLF8X3Uz9yqWxf6
+	 GjYlboE17o4Pnd5s96RtlP4SEtwZJAExKnQfdREG44BDK9GIoZ+BL4JL/+7FtgYc3w
+	 yUDQGoKfT6HeHyFNQSC8KybyIlmP2k8ZcZ8MlBqXIPgYOyxqF+NC3Ts5CyZOjtPsdY
+	 MACHuNUlGHwM4U6DssJx9UA5XURbQtcFYi5S1Oukn+1xhHaEBnYRLk8kzQK6mGh3ch
+	 vtSWBJ790/r93rBiqRupIBuk419FPGPGizjtBdQFmAHMWqNdAHaz/fBsFmnGjkQy6I
+	 IXc/aMQVKTt0A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+Cc: Henry Barreto <me@henrybarreto.dev>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: account for the separator in add_arg() bounds checking
-Date: Mon, 21 Dec 2026 11:59:41 -0500
-Message-ID: <20261221171316.1184659-666-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] um: vector: avoid NULL queue dereference in legacy RX mode
+Date: Mon, 21 Dec 2026 12:01:11 -0500
+Message-ID: <20261221171316.1184659-756-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,266 +85,350 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Henry Barreto <me@henrybarreto.dev>
 
-[ Upstream commit 2f897199494f8532245e3066af07d8e0fd75efc4 ]
+[ Upstream commit 0630560dd79f1a37158f9cd5bc70607044b8438a ]
 
-add_arg() checks whether command_line and arg fit in the fixed
-COMMAND_LINE_SIZE buffer, but when command_line is non-empty it inserts
-an additional space before appending arg. The current guard does not
-account for that separator, so a non-empty command line can pass the
-check and still overflow by one byte.
+Bringing a UML vector netdev up can panic in vector_net_open() with a
+fault in _raw_spin_lock().
 
-Count the separator when command_line already contains data.
+vector_net_open() calls vector_reset_stats(), which takes the RX and TX
+queue locks. However, queue allocation depends on runtime transport
+options. With tap transport, vector RX/TX queues are not created and the
+legacy header buffers are used instead. Taking a queue lock then
+dereferences a NULL queue pointer.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260330062921.40824-1-pengpeng@iscas.ac.cn
+Take the queue locks in vector_reset_stats() only when the corresponding
+queue exists. Also move the RX queue lock in vector_poll() into the
+VECTOR_RX path, so legacy RX does not touch rx_queue.
+
+Signed-off-by: Henry Barreto <me@henrybarreto.dev>
+Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
+Link: https://patch.msgid.link/20260527213524.45903-1-contato@henrybarreto.dev
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2f897199494f` to the checked-out v7.3.6 tree.** Its UML boot
-code still omits the separating space when deciding whether another
-argument fits. That lets the terminating NUL fall one byte beyond the
-4096-byte buffer. The upstream patch applies cleanly, and the corrected
-helper passed all 46 focused tests.
+**Backport `0630560dd79f` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** Its UML vector driver can panic during ordinary
+interface bring-up because it takes a lock through a queue pointer that
+the selected transport deliberately leaves NULL. The patch applies
+without edits, preserves locking for allocated queues, and passed 24
+focused test cases. [Local queue allocation and interface bring-
+up](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1217)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | `um` is User-Mode Linux. The action is “account for” the
-separator in `add_arg()`’s capacity check. |
-| 1.2 | The complete trailers are `Signed-off-by: Pengpeng Hou
-<pengpeng@iscas.ac.cn>`, `Link:
-https://patch.msgid.link/20260330062921.40824-1-pengpeng@iscas.ac.cn`,
-and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There are
-no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-trailers. |
-| 1.3 | The author describes a one-byte overflow when appending to a
-non-empty command line. The guard counts the strings and terminating NUL
-but omits the space the function inserts. The message gives no crash
-trace, affected release, or observed downstream symptom. |
-| 1.4 | This is an explicit bounds fix. Both the message and the changed
-expression identify the missing byte. |
+- **1.1 Record:** Subsystem `um: vector`. Action `avoid`. The stated
+  intent is to prevent a NULL queue dereference when UML uses legacy
+  receive.
+- **1.2 Record:** The commit has four trailers, in order: `Signed-off-
+  by: Henry Barreto <me@henrybarreto.dev>`, `Acked-By: Anton Ivanov
+  <anton.ivanov@cambridgegreys.com>`, `Link: https://patch.msgid.link/20
+  260527213524.45903-1-contato@henrybarreto.dev`, and `Signed-off-by:
+  Johannes Berg <johannes.berg@intel.com>`. The original email also had
+  a `Fixes:` trailer naming `612a8c8e0b43`. The committed message has no
+  `Reported-by:` or `Tested-by:` trailer. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.3 Record:** The author reports a panic in `_raw_spin_lock()`
+  during `vector_net_open()`. TAP uses legacy buffers, but stats reset
+  assumes both queue objects exist. Polling makes the same assumption
+  about RX. The message names the faulting function and gives no full
+  trace or affected release. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.4 Record:** This is an explicit crash fix. Both the message and
+  the changed expressions identify the invalid access.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one function, one hunk. `arch/um/kernel/um_arch.c`
-gains six lines and loses one, all in `add_arg()`. |
-| 2.2 | Before the patch, the guard reserved one byte beyond the
-combined string lengths for the NUL. Afterward, it reserves one
-additional byte whenever `command_line[0]` is nonzero. An oversized
-append takes the existing warning and `exit(1)` path before either
-`strcat()`. |
-| 2.3 | This is an off-by-one write. On a non-empty line, the space,
-argument, and NUL must all fit. At the boundary the old guard accepts,
-the NUL is the first byte outside the array. |
-| 2.4 | The new condition matches the append logic exactly. It preserves
-exact fits, including a first argument that needs no separator. In an
-isolated test of the corrected function, all 28 valid appends produced
-the expected string and all 18 oversized appends produced the expected
-warning and exit status. |
-
-The buffer size and the append logic are directly visible in the
-checkout. [UML buffer size](/home/sasha/linux-
-cve/arch/um/include/asm/setup.h:9) · [Local
-`add_arg()`](/home/sasha/linux-cve/arch/um/kernel/um_arch.c:45)
+- **2.1 Record:** One file, `arch/um/drivers/vector_kern.c`, with 18
+  insertions and 8 deletions across two existing functions.
+- **2.2 Record:** In `vector_reset_stats()`, the first diff hunk guards
+  RX lock/unlock and TX lock acquisition. The second guards TX unlock.
+  All counter resets still execute. The third hunk moves the RX lock
+  pair inside the vector branch of `vector_poll()`, leaving legacy RX
+  free to run without a queue. [Stats reset](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:106) · [Poll](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1160)
+- **2.3 Record:** The bug is a NULL-pointer dereference on a normal
+  path. Queue absence is intentional for some transports. Neither
+  allocation failure nor a timing race is required.
+- **2.4 Record:** The guards are independent, which matters for hybrid
+  transport: it can have an RX queue and no TX queue. Vector RX still
+  holds the same lock across `vector_mmsg_rx()`. The patch adds no lock
+  ordering or public interface. [Transport selection](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:207)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the guard and space append to `1da177e4c3f41`, the
-Linux 2.6.12-rc2 Git import. Reading that snapshot confirms both
-operations were present together. This is the earliest verified version.
-|
-| 3.2 | There is no `Fixes:` target. An ancestry check independently
-confirms the initial import is an ancestor of local `HEAD`. |
-| 3.3 | Later commits changed the separator condition’s formatting
-(`ba180fd43715`) and the warning function (`0936d4f3d5a3`). Neither
-corrected the arithmetic. Recent file history includes SMP and x86
-alternatives work. |
-| 3.4 | The path-limited author search found only this candidate by
-Pengpeng Hou through the candidate revision, and no earlier UML commit
-by that author in local `HEAD`. Johannes Berg, the committer and second
-signatory, is a listed UML maintainer. |
-| 3.5 | The fix introduces a local `size_t` and uses the existing buffer
-and limit. The candidate’s parent and local `HEAD` have identical blobs
-for the entire file. No prerequisite or adaptation is needed. |
+- **3.1 Record:** Line blame and the introducing diff identify
+  `612a8c8e0b43` (`um: vector: Replace locks guarding queue depth with
+  atomics`) as the source of all three unconditional lock acquisitions.
+  It is an ancestor of HEAD and v6.12-rc1, and absent from v6.11. The
+  regression first shipped in v6.12.
+- **3.2 Record:** The original email’s `Fixes:` target agrees with
+  blame. That commit reused queue head locks for statistics and put the
+  RX lock around both receive modes. The optional queue allocations
+  predate it.
+- **3.3 Record:** Local file history includes `671cd5eed9db3` for NAPI
+  budget accounting and `af421e9aed392` for a use-after-free inside
+  vector receive. Both leave the legacy-mode lock accesses in place.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Henry Barreto’s sole `arch/um` match through the candidate commit. The
+  local `MAINTAINERS` entry lists Ivanov and Berg as UML maintainers.
+  [UML maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite was identified. The functions, option
+  bits, queue members, and locks used by the patch all exist locally.
+  The submission was a standalone patch.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. It found one
-revision, v1, dated March 30, 2026. The retrieved thread contained only
-the submission, with no review objection, change request, or stable
-nomination. [Original submission](https://patch.msgid.link/2026033006292
-1.40824-1-pengpeng@iscas.ac.cn) |
-| 4.2 | The recipients included all three listed UML maintainers,
-Richard Weinberger, Anton Ivanov, and Johannes Berg, plus `linux-um` and
-`linux-kernel`. Berg’s sign-off is recorded in Git. [UML maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 4.3 | The commit link leads to the patch itself. The retrieved record
-contains the author’s bounds analysis and supplies no independent
-incident report, crash, or affected-user count. |
-| 4.4 | This was patch 4/4. Patches 1–3 addressed tracing probes, SPARC
-LED proc writes, and PowerPC pSeries bus attributes, respectively. None
-supplies code used by the UML change. [Same-day
-submissions](https://lists.openwall.net/linux-kernel/2026/03/30/) |
-| 4.5 | Stable-list searches by subject and by the underlying bounds
-terms found no matching discussion. A control query returned the v7.3.6
-announcement from the same archive. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1, posted May 27, 2026. Berg questioned whether TAP was
+  still used. Ivanov confirmed the regression, explained that disabling
+  vector I/O also reaches the code, and acked the fix. The seven-message
+  thread contained no NAK or reviewer request for stable. [Original
+  thread](https://lore.kernel.org/linux-
+  um/20260527213524.45903-1-contato@henrybarreto.dev/T/)
+- **4.2 Record:** `b4 dig -w` listed UML maintainers Richard Weinberger,
+  Anton Ivanov, and Johannes Berg, plus Tiwei Bie, `linux-um`, and
+  `linux-kernel`. Ivanov’s acknowledgement is recorded in the commit.
+  [Submission recipients](https://lists.openwall.net/linux-
+  kernel/2026/05/27/2105)
+- **4.3 Record:** In April, Michael Bommarito independently reported TAP
+  panics on UML with SMP or lock debugging and a successful boot with
+  his broader fix. That corroborates the failure. His boot test covered
+  a different patch. The number of affected installations is unknown.
+  [Independent report and test](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **4.4 Record:** The April proposal also changed two ethtool callbacks.
+  Berg asked about statistics consistency and allocation failures in
+  that discussion. Those additional changes are outside this candidate
+  and are unnecessary for its open and poll fixes. [April
+  review](https://lore.kernel.org/linux-
+  um/2fd57f98e3149ba56c83994a9181e92a0104cfe3.camel@sipsolutions.net/)
+- **4.5 Record:** The April proposal explicitly copied stable. I
+  verified its three-message thread. The exact-subject stable-archive
+  query for the May candidate returned a server error, so separate
+  stable discussion of this exact patch remains unverified. [April
+  stable thread](https://lore.kernel.org/stable/20260410203028.3717914-
+  1-michael.bommarito@gmail.com/T/)
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | `add_arg()` is the only modified function. It is private to this
-file and marked `__init`. |
-| 5.2 | `linux_main()` is its only direct caller. Its three call sites
-append a retained launch argument, the default root argument, or the
-default console argument. |
-| 5.3 | `add_arg()` measures with `strlen()`, rejects excessive lengths
-through `os_warn()` and `exit(1)`, and assembles the string with
-`strcat()`. |
-| 5.4 | The UML host executable’s `main()` passes `argc` and `argv` to
-`linux_main()`. That function calls `uml_checksetup()` before forwarding
-retained arguments to `add_arg()`. The path is reachable during ordinary
-UML startup, before guest userspace runs. |
-| 5.5 | A scoped search found both `strcat(command_line, …)` calls
-together in this helper. The later `setup_arch()` copy into
-`boot_command_line` uses bounded `strscpy()`. |
+- **5.1 Record:** The modified functions are `vector_reset_stats()` and
+  `vector_poll()`.
+- **5.2 Record:** `vector_net_open()` is the sole direct caller of stats
+  reset. It also registers `vector_poll()` as the NAPI callback. Open
+  schedules an initial poll, and the driver's RX interrupt handler also
+  schedules NAPI. [Open and registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1246) · [RX
+  interrupt](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1076)
+- **5.3 Record:** Stats reset takes the locks and writes counters. Poll
+  conditionally calls `vector_send()`, selects `vector_mmsg_rx()` or
+  `vector_legacy_rx()`, then accounts for work. Legacy RX uses
+  `uml_vector_recvmsg()` and its header buffer. [Legacy
+  RX](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:827)
+- **5.4 Record:** An administrative interface-up request reaches
+  `__dev_open()`, the driver’s `ndo_open`, and stats reset. The driver
+  then schedules NAPI itself, so the poll fix matters even before a
+  subsequent receive interrupt. [Network core](/home/sasha/linux-
+  cve/net/core/dev.c:9892) · [Driver open](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1290)
+- **5.5 Record:** Two sibling callbacks still assume queues exist.
+  `vector_get_ringparam()` reads queue depths, and
+  `vector_get_ethtool_stats()` takes both locks. These are separate
+  remaining defects. [Ring parameters](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1420) · [Ethtool
+  statistics](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1460)
 
-[Host entry point](/home/sasha/linux-cve/arch/um/os-Linux/main.c:153) ·
-[Three append sites](/home/sasha/linux-cve/arch/um/kernel/um_arch.c:315)
-· [Later bounded copy](/home/sasha/linux-
-cve/arch/um/kernel/um_arch.c:416)
+### Phase 6 — Checked-out tree
 
-### Phase 6 — Local applicability
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. The unconditional accesses are present at local lines
+  114, 126, and 1169. [Stats locks](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:114) · [Poll
+  lock](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1169)
+- **6.2 Record:** `git apply --check --verbose` passed. The poll hunk
+  had a two-line offset. Comparing the candidate’s parent with HEAD
+  showed differences only in queue destruction and MAC-address setup. No
+  backport adjustment is needed.
+- **6.3 Record:** Local history and direct inspection found no
+  equivalent fix. The earlier legacy-RX error-handling change
+  `d47761db97d35` deals with a closed connection.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
-checked-out source contains the faulty guard. |
-| 6.2 | `git apply --check --verbose` accepted the upstream diff
-directly. The matching preimage blob is `e4ee693961e4e`. |
-| 6.3 | The local source still performs the unchecked separator append,
-and the scoped history search found no equivalent local correction. |
+### Phase 7 — Subsystem
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL by reach.** This code implements architecture-
-specific UML startup. |
-| 7.2 | `arch/um` is actively maintained. Its latest 20 local history
-entries included time-travel scheduling, host compatibility, networking,
-and architecture integration changes. The age of this particular guard
-is established independently by blame. |
+- **7.1 Record:** **PERIPHERAL** in scope. This is the User-Mode Linux
+  vector network driver, built under `CONFIG_UML_NET_VECTOR`.
+  [Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** UML is actively maintained. Its local 20-commit
+  history includes scheduler-yield, host compatibility, and networking
+  fixes. The vector driver has also received NAPI and receive-buffer
+  fixes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users launching a UML kernel. The
-local UML guide confirms an unprivileged host user can run it. [UML user
-guide](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:35) |
-| 8.2 | The trigger is deterministic and confined to a non-empty command
-line at the capacity boundary. Either a retained launcher argument or an
-automatically appended default can reach the helper. Field frequency is
-unknown. |
-| 8.3 | **HIGH for memory safety, with narrow exposure.** The
-demonstrated defect is a bounds check that permits a one-byte out-of-
-bounds NUL write in UML initialization. A resulting crash or privilege
-escalation is unverified. |
-| 8.4 | **Benefit outweighs very low regression risk.** The fix prevents
-an invalid write while preserving valid command lines, the existing
-error handling, and the interface. |
+- **8.1 Record:** Affected users run UML guests with this driver and a
+  transport configuration that omits a queue. TAP omits both. Default
+  hybrid omits TX. Disabling vector I/O also reaches legacy handling.
+  [Option decoding](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:220)
+- **8.2 Record:** The bad access is on routine bring-up once transport
+  setup succeeds. An administrative link-state change requires
+  `CAP_NET_ADMIN` in the relevant namespace. No unprivileged trigger for
+  the reported bring-up panic was established. [Rtnetlink permission
+  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **CRITICAL for the affected guest.** The reported
+  outcome is a UML kernel panic during network setup. The April report
+  independently documents the panic under multiple locking
+  configurations. [Bug report](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **8.4 Record:** **High benefit for affected guests, low regression
+  risk.** The patch removes the invalid accesses while preserving queue-
+  backed RX locking. All 24 focused cases passed across four RX/TX queue
+  combinations. The tests used mocked locks, receive/send operations,
+  and NAPI. A full UML boot with this exact backport remains unverified.
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a reachable memory-safety defect in local `HEAD`, an
-exact arithmetic correction, passing boundary tests, and a clean apply.
-**Limitations:** the affected path is UML boot, exposure is confined to
-one boundary, and no independent field incident or full UML boot test
-was verified. |
-| 9.2 | **1. Correct and tested — PASS** (source inspection and 46
-helper tests). **2. Real user-reachable bug — PASS** (host launch path).
-**3. Important issue — PASS** (out-of-bounds write). **4. Small and
-contained — PASS** (one function, +6/−1). **5. No new feature or API —
-PASS** (private guard only). **6. Applies to this tree — PASS**
-(identical preimage and clean apply check). [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 | No exception category is needed. The ordinary bug-fix criteria
-apply. |
-| 9.4 | The technical evidence supports taking the upstream change
-unchanged for this checkout. |
+- **9.1 Record:** The local defect, independent panic report, maintainer
+  acknowledgement, clean application, and focused test support
+  backporting. The limits are the driver-specific population, the two
+  outstanding ethtool paths, and the absence of a verified guest boot
+  with this exact patch.
+- **9.2 Record:** The six requested checks are assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Guards match queue allocation.
+  All 24 focused cases passed. |
+  | Real user-visible bug | PASS | Independently reported failure during
+  interface bring-up. |
+  | Important issue | PASS | UML guest kernel panic. |
+  | Small and contained | PASS | One driver file, two functions, +18/−8.
+  |
+  | No new feature or API | PASS | Changes only the conditions for
+  taking existing locks. |
+  | Applies to this tree | PASS | Exact upstream diff passed `git apply
+  --check`. |
+
+- **9.3 Record:** No exception is needed. This qualifies as a crash fix.
+- **9.4 Record:** The candidate fixes two reachable panic sites in
+  v7.3.6 and can be backported unchanged.
 
 ### Verification
 
-- **Phase 1.** Read the full Git message and trailers, and matched the
-  supplied subject and description to `2f897199494f`.
-- **Phase 2.** Inspected the patch and `--numstat`. Compiled the
-  corrected helper against the checkout’s UML buffer size and checked
-  accepted strings, separators, diagnostics, and exit status. All 46
-  cases passed.
-- **Phase 3.** Ran line-limited blame, inspected the initial import and
-  subsequent edits, checked ancestry, and searched author, subject, and
-  recent history with path limits.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the retrieved
-  mailbox and cross-checked the four submissions in the LKML archive.
-  Direct web and feed requests failed, but b4’s archive client returned
-  the patch and completed the stable searches. Control queries verified
-  the search service was responding.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to verify the caller, all three call sites, the callees,
-  the buffer definition, and the later copy.
-- **Phase 6.** Verified the release from both Git and the Makefile,
-  compared the local and upstream-parent blobs, checked ancestry, and
-  ran `git apply --check`. The reviewed source matched `HEAD`.
-- **Phase 7.** Checked the UML `MAINTAINERS` entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8.** Checked unprivileged launch support against the UML guide
-  and assessed the write boundary from the actual buffer declaration and
-  append operations.
-- **Phase 9.** Compared the verified scope, behavior, tests, and
-  applicability with the local stable rules. Testing was limited to the
-  corrected helper. The pre-Git introduction date and real-world failure
-  frequency remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, HEAD, `git describe`, and Makefile. Read
+the upstream commit and compared its trailers with the original email.
+The project had no memory index. Initial sandbox reads failed because
+`/tmp` had exhausted its inodes. Retried successfully with approved
+commands. |
+| 2 | Compared the before/after blobs and commit diff. Confirmed the
+counts, three hunks, counter assignments, and lock placement. |
+| 3 | Used line-limited blame, `git show`, release-tag ancestry checks,
+and path-limited file, author, and subject history. Verified the
+introducing commit, first release, local ancestry, and unrelated
+intervening fixes. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the seven-
+message May thread and retrieved the three-message April thread with `b4
+mbox`. Direct Lore fetches failed. Archive mirrors corroborated the
+reports. The initialized b4 stable-list search found the April thread
+and returned an error for the May query. |
+| 5 | Traced callers and callbacks with `git grep`, `rg`, and source
+inspection. Checked transport flags, queue allocation, legacy receive,
+NAPI registration and scheduling, and both ethtool callbacks. |
+| 6 | Compared the worktree driver blob with HEAD and the candidate
+parent with HEAD. Checked ancestry, ran the clean-application check, and
+verified the tracked driver was unmodified after testing. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, the UML
+networking guide, and the path-limited UML history. |
+| 8 | Traced the interface-up permission check. Applied the exact diff
+to a temporary copy of the HEAD driver and compiled the two changed
+functions with UBSan. After redirecting temporary files away from the
+full `/tmp`, all 24 cases passed assertions for stats reset, lock
+balance, dispatch, and poll accounting. |
+| 9 | Checked the local stable rules against the verified scope,
+severity, test results, and applicability. Full-guest testing of this
+exact backport and deployment prevalence remain unverified. |
 
 **YES**
 
- arch/um/kernel/um_arch.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/um/drivers/vector_kern.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/arch/um/kernel/um_arch.c b/arch/um/kernel/um_arch.c
-index e4ee693961e4e..13e84e605630b 100644
---- a/arch/um/kernel/um_arch.c
-+++ b/arch/um/kernel/um_arch.c
-@@ -44,7 +44,12 @@ static char __initdata command_line[COMMAND_LINE_SIZE] = { 0 };
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 8a70b3a625537..c36858dac417a 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -111,19 +111,26 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	 * in vector_poll.
+ 	 */
  
- static void __init add_arg(char *arg)
- {
--	if (strlen(command_line) + strlen(arg) + 1 > COMMAND_LINE_SIZE) {
-+	size_t len = strlen(command_line) + strlen(arg) + 1;
+-	spin_lock(&vp->rx_queue->head_lock);
++	if (vp->rx_queue)
++		spin_lock(&vp->rx_queue->head_lock);
 +
-+	if (command_line[0])
-+		len++;
+ 	vp->estats.rx_queue_max = 0;
+ 	vp->estats.rx_queue_running_average = 0;
+ 	vp->estats.rx_encaps_errors = 0;
+ 	vp->estats.sg_ok = 0;
+ 	vp->estats.sg_linearized = 0;
+-	spin_unlock(&vp->rx_queue->head_lock);
 +
-+	if (len > COMMAND_LINE_SIZE) {
- 		os_warn("add_arg: Too many command line arguments!\n");
- 		exit(1);
++	if (vp->rx_queue)
++		spin_unlock(&vp->rx_queue->head_lock);
++
+ 
+ 	/* TX stats are modified with TX head_lock held
+ 	 * in vector_send.
+ 	 */
+ 
+-	spin_lock(&vp->tx_queue->head_lock);
++	if (vp->tx_queue)
++		spin_lock(&vp->tx_queue->head_lock);
++
+ 	vp->estats.tx_timeout_count = 0;
+ 	vp->estats.tx_restart_queue = 0;
+ 	vp->estats.tx_kicks = 0;
+@@ -131,7 +138,10 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	vp->estats.tx_flow_control_xoff = 0;
+ 	vp->estats.tx_queue_max = 0;
+ 	vp->estats.tx_queue_running_average = 0;
+-	spin_unlock(&vp->tx_queue->head_lock);
++
++	if (vp->tx_queue)
++		spin_unlock(&vp->tx_queue->head_lock);
++
+ }
+ 
+ static int get_mtu(struct arglist *def)
+@@ -1166,15 +1176,15 @@ static int vector_poll(struct napi_struct *napi, int budget)
+ 
+ 	if ((vp->options & VECTOR_TX) != 0)
+ 		tx_enqueued = (vector_send(vp->tx_queue) > 0);
+-	spin_lock(&vp->rx_queue->head_lock);
+-	if ((vp->options & VECTOR_RX) > 0)
++	if ((vp->options & VECTOR_RX) > 0) {
++		spin_lock(&vp->rx_queue->head_lock);
+ 		err = vector_mmsg_rx(vp, budget);
+-	else {
++		spin_unlock(&vp->rx_queue->head_lock);
++	} else {
+ 		err = vector_legacy_rx(vp);
+ 		if (err > 0)
+ 			err = 1;
  	}
+-	spin_unlock(&vp->rx_queue->head_lock);
+ 	if (err > 0)
+ 		work_done += err;
+ 
 -- 
 2.53.0
 
