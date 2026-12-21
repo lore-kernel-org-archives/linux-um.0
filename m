@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6185760A2BC5
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5E6606F160
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NCFfUDlI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dboDliIU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EsEqgeD1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdpODW0Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=; b=NCFfUDlIPvoPRT
-	F3JADu4FOfn2UVkHpDYt5ozjO8e16lkKYbKNzj+7NvJ70f5LRRILxKqODsiXSZAdDonHjIgKqX/i0
-	RCgiThiTwuib+vodx53wQUgk3/ru4tuPw1Pb9tSoArlxvBhgXyoIJuY4ROnj4KZb2qvsGkZY8vNs1
-	f3a4nMkp4DAkTREScUm745X8Jg3hGsKNuiHBqFewS2pXNi3mWX4OLK8/TNNj70qzJxt45F7t6N1kK
-	SHsAgzCbWGcrkaagqplLl0BmXb/n4zCwr5IYncwu4wOSGvLc34RgIZXZwANlV/SDNulNEjzDBDrSN
-	4sbLA3+ikvhymbxaq5ww==;
+	List-Owner; bh=ru6LalIzj2fmr37c0ioZOYggYmiJMIMgtoqLp9bLE/o=; b=EsEqgeD1nc62af
+	aK3FDiRNzcnG1ypVIg012uxeBH+5W+NvQGZ7Y/dfdB1/Rgj3UIMZNDRpanfZF4IxB/fIV9v/3f3TC
+	izsZrI6ChpxKzmWnsiB0RwviBcfq1rKmlB+pFAlWpk+uL63sNXHRRNcFHQj/PpRbx7pXYsf6aY+Mf
+	DwyEjI3zleWyR8ThxFJQ84fR7CMgKoSXENO6S2pdSccV1ZwtTTJAcIc/Etmjz8BuBeXOQ5BEAevIX
+	MA7TNkK8bIRG5cGVDG1cNjs4vbBpmWT2cfrwuZS5y2zlM22tCceFaVF5fFKraEs25QfOai7uluyib
+	qno8EM8GSFRCvATMebgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGh-00000008kEN-3b3A;
-	Mon, 21 Dec 2026 17:33:51 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhGw-00000008kM3-43jp;
+	Mon, 21 Dec 2026 17:34:06 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGg-00000008kDc-1sGW
+	id 1xfhGv-00000008kLX-0H2J
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:33:50 +0000
+	Mon, 21 Dec 2026 17:34:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 26C9840327;
-	Mon, 21 Dec 2026 17:33:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5B0F1F000DC;
-	Mon, 21 Dec 2026 17:33:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5CF29624A7;
+	Mon, 21 Dec 2026 17:34:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07BAD1F000DB;
+	Mon, 21 Dec 2026 17:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874430;
-	bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=;
+	s=k20260515; t=1797874444;
+	bh=ru6LalIzj2fmr37c0ioZOYggYmiJMIMgtoqLp9bLE/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dboDliIUbkHuKpwz/VK907CHydHHkLbYqhr8x3xXz3YuumSq4GndYHJcHv6UPCoSf
-	 3HXIbpbTjhEXlggxdn8jyECqRtNfXwMWJ1TfcLgS4SdoBGF92u3jF/g9LNYNWNpguL
-	 /6tzquNoOl6SWeS6k4D81WsjYa5Cl+bSvtw9A3S0pHsyTNsSUNHToLqPRNsx02SbYZ
-	 Jx3E83jMerouhva+gSCA1rWXPvkg1a4a4iHFQPoAxDQARlhZ1/dQZfHV/DOHJnWLtm
-	 G6G2FdOS3XJev3ks/qTL5LzphQRE8bzWrg/Ufe4nEgdWRnJkH2Gsr1PskgE4r+ZRup
-	 KpzwsSHYAh7Ig==
+	b=EdpODW0Q3kJ2L9LZzV4d4yse2mOE/bC56iQjvnD5UA5quwLeqg19rxNqEinco2g4N
+	 qKIINpbqAlWME5N79JlrzbiNh0l3yzSslnea0Fu58XA2uYTGCnie5LC/7aXvgEd2RI
+	 XJum4P93xGLdAXNnw2OcRFwKXyX8W4AVkx41ctM6gbenxVNMwSytL72yRSfOt+W6Gu
+	 rgn+M3Tey7ub366z4KpPIkWFoCPr0oxqB4OdEAcNYq1KmZSYb91Wufh2cIo2JPF6Pf
+	 DGBDFuSzlMeLYsCm4eNvq1GGSJXcNVyU/lyAgEtWXKfQJzIzWelStSffj26mJjJJ9W
+	 ITTo1x3eQWMmA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Alex Hung <alex.hung@amd.com>,
-	Mariia Nikitash <nikitash.mariiaw@gmail.com>,
-	Kees Cook <kees@kernel.org>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	richard@nod.at,
 	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: fix CONFIG_GCOV for built-in code
-Date: Mon, 21 Dec 2026 11:59:32 -0500
-Message-ID: <20261221171316.1184659-657-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: account for the separator in add_arg() bounds checking
+Date: Mon, 21 Dec 2026 11:59:41 -0500
+Message-ID: <20261221171316.1184659-666-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,298 +85,266 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Johannes Berg <johannes@sipsolutions.net>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 760f96b7f54beb8dc6f85d97ac7854fddba86835 ]
+[ Upstream commit 2f897199494f8532245e3066af07d8e0fd75efc4 ]
 
-With contemporary toolchains, CONFIG_GCOV doesn't work because
-gcov now relies on both init and exit handlers, but those are
-discarded from the binary. Fix the linker scripts to keep them
-instead, so that CONFIG_GCOV can work again.
+add_arg() checks whether command_line and arg fit in the fixed
+COMMAND_LINE_SIZE buffer, but when command_line is non-empty it inserts
+an additional space before appending arg. The current guard does not
+account for that separator, so a non-empty command line can pass the
+check and still overflow by one byte.
 
-Note that this does not make it work in modules yet, since we
-don't call their exit handlers.
+Count the separator when command_line already contains data.
 
-Note: the .init_array.* wildcard and the RUNTIME_DISCARD_EXIT
-define are already present in this tree; only the matching
-.fini_array.* wildcard remained to be added.
-
-Signed-off-by: Johannes Berg <johannes@sipsolutions.net>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Link: https://patch.msgid.link/20260727195515.2306731-1-alex.hung@amd.com
-Signed-off-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260330062921.40824-1-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `760f96b7f54be` to the checked-out **Linux v7.3.6** tree. Its
-UML linker script omits GCC’s coverage finalizer from the exit-handler
-array. The patch applies unchanged, and a local GCC 16.2 test with the
-checkout’s linker rules produced no `.gcda` file before the change and a
-valid coverage-data file afterward. An independent x86-64 UML KUnit test
-found the same failure with two GCC versions. [KUnit test
-report](https://lore.kernel.org/linux-
-um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/)
+**Backport `2f897199494f` to the checked-out v7.3.6 tree.** Its UML boot
+code still omits the separating space when deciding whether another
+argument fits. That lets the terminating NUL fall one byte beyond the
+4096-byte buffer. The upstream patch applies cleanly, and the corrected
+helper passed all 46 focused tests.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | `um` · `fix` · Restore `CONFIG_GCOV` coverage output for built-
-in User-Mode Linux code. |
-| 1.2 | `Signed-off-by` Johannes Berg `<johannes@sipsolutions.net>`,
-Alex Hung `<alex.hung@amd.com>`, and Kees Cook `<kees@kernel.org>`.
-`Tested-by` Mariia Nikitash `<nikitash.mariiaw@gmail.com>`. The `Link`
-trailer points to the [July submission](https://patch.msgid.link/2026072
-7195515.2306731-1-alex.hung@amd.com). These are all the trailers. |
-| 1.3 | The author attributes missing coverage to compiler-generated
-initialization and exit handlers being omitted. The commit narrows the
-outstanding defect to the exit array because this tree already has the
-initialization wildcard and `RUNTIME_DISCARD_EXIT`. The body gives no
-affected release or crash trace and limits the fix to built-in code. |
-| 1.4 | This is an explicit functional fix. The observable symptom is
-that a completed coverage run produces no execution-count files for LCOV
-to read. |
+| 1.1 | `um` is User-Mode Linux. The action is “account for” the
+separator in `add_arg()`’s capacity check. |
+| 1.2 | The complete trailers are `Signed-off-by: Pengpeng Hou
+<pengpeng@iscas.ac.cn>`, `Link:
+https://patch.msgid.link/20260330062921.40824-1-pengpeng@iscas.ac.cn`,
+and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There are
+no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+trailers. |
+| 1.3 | The author describes a one-byte overflow when appending to a
+non-empty command line. The guard counts the strings and terminating NUL
+but omits the space the function inserts. The message gives no crash
+trace, affected release, or observed downstream symptom. |
+| 1.4 | This is an explicit bounds fix. Both the message and the changed
+expression identify the missing byte. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, one insertion, zero deletions, zero functions changed.
-The only hunk is in the `.fini_array` output-section definition. [Local
-linker script](/home/sasha/linux-
-cve/arch/um/include/asm/common.lds.S:91) |
-| 2.2 | Before the change, the script collects only `*(.fini_array)`
-between `__fini_array_start` and `__fini_array_end`. The added
-`*(.fini_array.*)` collects priority-suffixed entries inside the same
-bounds. This affects final linking and normal process exit. |
-| 2.3 | The defect is linker-section placement. Local GCC 16.2 emitted a
-`.fini_array.00100` entry for a wrapper calling `__gcov_exit`. With the
-old rule, GNU ld retained that entry in a separate ELF section outside
-the finalizer array. This explains how the executable can link and run
-yet write no coverage data. |
-| 2.4 | The change directly matches the missing input-section family.
-Its scope extends to any UML input named `.fini_array.*`, so other
-priority-suffixed finalizers can also run. The static and dynamic link
-tests both produced the expected coverage output. |
+| 2.1 | One file, one function, one hunk. `arch/um/kernel/um_arch.c`
+gains six lines and loses one, all in `add_arg()`. |
+| 2.2 | Before the patch, the guard reserved one byte beyond the
+combined string lengths for the NUL. Afterward, it reserves one
+additional byte whenever `command_line[0]` is nonzero. An oversized
+append takes the existing warning and `exit(1)` path before either
+`strcat()`. |
+| 2.3 | This is an off-by-one write. On a non-empty line, the space,
+argument, and NUL must all fit. At the boundary the old guard accepts,
+the NUL is the first byte outside the array. |
+| 2.4 | The new condition matches the append logic exactly. It preserves
+exact fits, including a first argument that needs no separator. In an
+isolated test of the corrected function, all 28 valid appends produced
+the expected string and all 18 oversized appends produced the expected
+warning and exit status. |
+
+The buffer size and the append logic are directly visible in the
+checkout. [UML buffer size](/home/sasha/linux-
+cve/arch/um/include/asm/setup.h:9) · [Local
+`add_arg()`](/home/sasha/linux-cve/arch/um/kernel/um_arch.c:45)
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the current finalizer block to `c7ec16da5adc1`,
-present in v2.6.23. Its parent already matched only `.fini_array`, and
-the same rule is visible in the initial v2.6.12-rc2 Git import,
-`1da177e4c3f41`. That dates the rule. The first kernel/compiler
-combination to lose coverage is unverified. |
-| 3.2 | There is no `Fixes` trailer to follow. |
-| 3.3 | Relevant local history includes `5b301409e8bc5`, which added
-`*(.init_array.*)`, and `b99ddbe8336ee`, which defined
-`RUNTIME_DISCARD_EXIT`. Both are ancestors of this checkout. |
-| 3.4 | `MAINTAINERS` lists Johannes Berg as a UML maintainer. His local
-history includes `87c9366e17259`, concerning UML constructor handling,
-and `ad3d19911632d`, which disabled this GCOV mode with modules. [UML
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 | The older series also addressed a `mangle_path` symbol
-collision. This checkout already has the rename in `4902e56525076`. The
-candidate needs no companion patch for built-in coverage. |
+| 3.1 | Blame traces the guard and space append to `1da177e4c3f41`, the
+Linux 2.6.12-rc2 Git import. Reading that snapshot confirms both
+operations were present together. This is the earliest verified version.
+|
+| 3.2 | There is no `Fixes:` target. An ancestry check independently
+confirms the initial import is an ancestor of local `HEAD`. |
+| 3.3 | Later commits changed the separator condition’s formatting
+(`ba180fd43715`) and the warning function (`0936d4f3d5a3`). Neither
+corrected the arithmetic. Recent file history includes SMP and x86
+alternatives work. |
+| 3.4 | The path-limited author search found only this candidate by
+Pengpeng Hou through the candidate revision, and no earlier UML commit
+by that author in local `HEAD`. Johannes Berg, the committer and second
+signatory, is a listed UML maintainer. |
+| 3.5 | The fix introduces a local `size_t` and uses the existing buffer
+and limit. The candidate’s parent and local `HEAD` have identical blobs
+for the entire file. No prerequisite or adaptation is needed. |
 
-### Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched Alex Hung’s July 27 standalone submission. `-a`
-also found Johannes Berg’s March 2021 series. The six-message July
-thread contains testing, follow-up requests, and a question from Kees
-Cook about broader coverage. It contains no NAK, stable nomination, or
-request to change the one-line fix. No later revision turned up.
-[Submission and replies](https://lore.kernel.org/linux-
-um/20260727195515.2306731-1-alex.hung@amd.com/T/) |
-| 4.2 | `b4 dig -w` identified all three listed UML maintainers, Richard
-Weinberger, Anton Ivanov, and Johannes Berg, plus `linux-um`. Nikitash
-provided the independent test. The commit carries no `Reviewed-by` or
-`Acked-by` trailer. |
-| 4.3 | Hung reported missing `.gcda` files in a KUnit workflow in May.
-Nikitash later tested the one-line candidate on x86-64 UML
-`v7.3-rc3-61-gbc77531b2a6f`. With GCC 13.3.0 and 16.2.0, each unpatched
-run produced **731 `.gcno` and zero `.gcda`**. Each patched run produced
-**731 `.gcno` and 704 `.gcda`**, and LCOV succeeded. These are two named
-accounts of the symptom. [May report](https://lore.kernel.org/linux-
-um/20260512232640.1937941-1-alex.hung@amd.com/) · [September test
-results](https://lore.kernel.org/linux-
-um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/) |
-| 4.4 | The predecessor was patch 5/6 in 2021. Module destructor support
-was separate, and Berg’s later concerns concerned full module coverage.
-The July 2026 submission reduced the built-in fix to the missing
-wildcard. [Original series](https://lore.kernel.org/all/20210312095526.1
-97739-1-johannes@sipsolutions.net/) |
-| 4.5 | Hung asked about merging for the upcoming 7.3 release. I found
-no stable-specific technical objection or nomination. Direct stable-
-archive queries returned HTTP 403, and mirror and indexed searches did
-not establish the full stable-list history. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 | No C function changes. The affected construct is the UML ELF
-finalizer array. |
-| 5.2 | Both the static and dynamic UML linker scripts include the
-common definition. In the dynamic script it comes before the second,
-exact-name `.fini_array` rule, so editing the common definition covers
-both. [Static inclusion](/home/sasha/linux-
-cve/arch/um/kernel/uml.lds.S:71) · [Dynamic
-inclusion](/home/sasha/linux-cve/arch/um/kernel/dyn.lds.S:99) |
-| 5.3 | The relevant compiler-generated calls are `__gcov_init` and
-`__gcov_exit`. Object relocations verified both, along with their
-`.init_array.00100` and `.fini_array.00100` entries. |
-| 5.4 | UML’s `CONFIG_GCOV` supplies GCC coverage flags at compile and
-link time. On a normal halt, `main()` returns after `linux_main()`.
-Process finalization can then invoke the registered GCOV exit wrapper
-and write `.gcda` files. This is reachable by running a coverage-enabled
-UML executable as an ordinary host user. [Build
-flags](/home/sasha/linux-cve/arch/um/Makefile-skas:9) · [UML exit
-path](/home/sasha/linux-cve/arch/um/os-Linux/main.c:153) · [UML
-execution privileges](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:37) |
-| 5.5 | The adjacent initialization array already matches suffixed
-entries. The generic linker header also recognizes `.fini_array.*` in
-`EXIT_DATA`, but UML defines `RUNTIME_DISCARD_EXIT` and its own
-`.exit.data` rule collects only `.exit.data`. Neither places the missing
-entry in UML’s finalizer array. |
+| 4.1 | `b4 dig` matched the submission by patch ID. It found one
+revision, v1, dated March 30, 2026. The retrieved thread contained only
+the submission, with no review objection, change request, or stable
+nomination. [Original submission](https://patch.msgid.link/2026033006292
+1.40824-1-pengpeng@iscas.ac.cn) |
+| 4.2 | The recipients included all three listed UML maintainers,
+Richard Weinberger, Anton Ivanov, and Johannes Berg, plus `linux-um` and
+`linux-kernel`. Berg’s sign-off is recorded in Git. [UML maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 4.3 | The commit link leads to the patch itself. The retrieved record
+contains the author’s bounds analysis and supplies no independent
+incident report, crash, or affected-user count. |
+| 4.4 | This was patch 4/4. Patches 1–3 addressed tracing probes, SPARC
+LED proc writes, and PowerPC pSeries bus attributes, respectively. None
+supplies code used by the UML change. [Same-day
+submissions](https://lists.openwall.net/linux-kernel/2026/03/30/) |
+| 4.5 | Stable-list searches by subject and by the underlying bounds
+terms found no matching discussion. A control query returned the v7.3.6
+announcement from the same archive. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | `add_arg()` is the only modified function. It is private to this
+file and marked `__init`. |
+| 5.2 | `linux_main()` is its only direct caller. Its three call sites
+append a retained launch argument, the default root argument, or the
+default console argument. |
+| 5.3 | `add_arg()` measures with `strlen()`, rejects excessive lengths
+through `os_warn()` and `exit(1)`, and assembles the string with
+`strcat()`. |
+| 5.4 | The UML host executable’s `main()` passes `argc` and `argv` to
+`linux_main()`. That function calls `uml_checksetup()` before forwarding
+retained arguments to `add_arg()`. The path is reachable during ordinary
+UML startup, before guest userspace runs. |
+| 5.5 | A scoped search found both `strcat(command_line, …)` calls
+together in this helper. The later `setup_arch()` copy into
+`boot_command_line` uses bounded `strscpy()`. |
+
+[Host entry point](/home/sasha/linux-cve/arch/um/os-Linux/main.c:153) ·
+[Three append sites](/home/sasha/linux-cve/arch/um/kernel/um_arch.c:315)
+· [Later bounded copy](/home/sasha/linux-
+cve/arch/um/kernel/um_arch.c:416)
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`; the Makefile confirms
-7.3.6. HEAD is `1a0388846138`. The incomplete rule is present at
-[common.lds.S line 93](/home/sasha/linux-
-cve/arch/um/include/asm/common.lds.S:93). |
-| 6.2 | The target file matches the upstream patch’s parent blob
-exactly, `fd481ac371de0b5fd6b58f896dfeb6a3b2b17816`. `git apply --check
---verbose` succeeded. No adjustment is needed. |
-| 6.3 | File history and inspection of both UML link paths found no
-equivalent rule that collects the missing entries. The constructor and
-runtime-discard changes address different parts of the layout. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+checked-out source contains the faulty guard. |
+| 6.2 | `git apply --check --verbose` accepted the upstream diff
+directly. The matching preimage blob is `e4ee693961e4e`. |
+| 6.3 | The local source still performs the unchecked separator append,
+and the scoped history search found no equivalent local correction. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** under the requested classification. The change is
-architecture-specific to User-Mode Linux. |
-| 7.2 | The last 20 `arch/um` commits show active maintenance, including
-recent timing and host-compatibility fixes. The common linker script’s
-latest local change was the 2022 KASAN update. |
+| 7.1 | **PERIPHERAL by reach.** This code implements architecture-
+specific UML startup. |
+| 7.2 | `arch/um` is actively maintained. Its latest 20 local history
+entries included time-travel scheduling, host compatibility, networking,
+and architecture integration changes. The age of this particular guard
+is established independently by blame. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The demonstrated failure affects developers collecting built-in
-UML coverage with GCC, including KUnit users. Locally, `CONFIG_GCOV`
-requires `DEBUG_INFO`, `!KCOV`, and `!MODULES`.
-[Configuration](/home/sasha/linux-cve/arch/um/Kconfig.debug:16) |
-| 8.2 | The trigger is an ordinary completed run of an affected
-instrumented executable. It requires neither special host privileges nor
-a timing window. |
-| 8.3 | **MEDIUM severity.** The affected run loses its entire
-execution-count output. The reported tests completed, but LCOV could not
-generate coverage from the unpatched output. |
-| 8.4 | **High benefit for affected users, low regression risk.** One
-linker rule restores the purpose of a documented configuration. The
-residual risk is the inclusion of other matching UML finalizers. |
+| 8.1 | The affected population is users launching a UML kernel. The
+local UML guide confirms an unprivileged host user can run it. [UML user
+guide](/home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:35) |
+| 8.2 | The trigger is deterministic and confined to a non-empty command
+line at the capacity boundary. Either a retained launcher argument or an
+automatically appended default can reach the helper. Field frequency is
+unknown. |
+| 8.3 | **HIGH for memory safety, with narrow exposure.** The
+demonstrated defect is a bounds check that permits a one-byte out-of-
+bounds NUL write in UML initialization. A resulting crash or privilege
+escalation is unverified. |
+| 8.4 | **Benefit outweighs very low regression risk.** The fix prevents
+an invalid write while preserving valid command lines, the existing
+error handling, and the interface. |
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes a user report, full
-UML KUnit results on two GCC versions, a local before/after linker test,
-and an exact patch preimage. The limiting factors are the specialized
-configuration and the wildcard’s reach across UML finalizers. A full
-KUnit run on this exact checkout, the earliest affected toolchain, and
-exhaustive stable-list history remain unverified.
-
-**9.2 Record:** The six requested criteria give the following results.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The ELF entry moves into the
-finalizer array. Independent KUnit runs recover coverage. |
-| Real user-visible bug | PASS | Users obtained zero `.gcda` files from
-completed coverage runs. |
-| Important issue | PASS | Medium severity overall, with complete loss
-of the requested output for affected runs. |
-| Small and contained | PASS | One insertion in one UML linker script. |
-| No new feature or API | PASS | Restores the existing `CONFIG_GCOV`
-workflow. |
-| Applies to this tree | PASS | Identical parent blob and successful
-applicability check. |
-
-**9.3 Record:** No exception is needed. This is a functional linker fix
-for an executable that can build successfully and still lose its
-coverage output.
-
-**9.4 Record:** Backport the one-line change unchanged to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a reachable memory-safety defect in local `HEAD`, an
+exact arithmetic correction, passing boundary tests, and a clean apply.
+**Limitations:** the affected path is UML boot, exposure is confined to
+one boundary, and no independent field incident or full UML boot test
+was verified. |
+| 9.2 | **1. Correct and tested — PASS** (source inspection and 46
+helper tests). **2. Real user-reachable bug — PASS** (host launch path).
+**3. Important issue — PASS** (out-of-bounds write). **4. Small and
+contained — PASS** (one function, +6/−1). **5. No new feature or API —
+PASS** (private guard only). **6. Applies to this tree — PASS**
+(identical preimage and clean apply check). [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No exception category is needed. The ordinary bug-fix criteria
+apply. |
+| 9.4 | The technical evidence supports taking the upstream change
+unchanged for this checkout. |
 
 ### Verification
 
-- **Phase 1:** Compared the supplied message and trailers with `git show
-  760f96b7f54be`. The upstream object matched. Initial sandbox reads
-  failed because `/tmp` had exhausted its inodes. The retried checkout
-  reads succeeded.
-- **Phase 2:** Inspected the full diff and used `readelf` and `nm` on
-  GCC 16.2 executables linked with the exact before/after UML array
-  definitions in a host linker script. Before the fix, both static and
-  dynamic executables had a separate `.fini_array.00100` and wrote no
-  `.gcda`. Afterward, each wrote a 72-byte `.gcda`.
-- **Phase 3:** Ran line-limited blame, inspected the blamed commit’s
-  parent and the initial import, checked release and prerequisite
-  ancestry, and searched path-limited file and author history. These
-  distinguish the age of the rule from the unknown first failing
-  toolchain.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the July
-  thread and the earlier series and RFC via `b4 mbox`. The patch-ID
-  query returned a server error, but the author/subject fallback found
-  the matching message and diff. Direct web access to several archive
-  pages failed; the retrieved mailboxes supplied the discussion and test
-  counts. The separate stable-list search remained inconclusive.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, source
-  inspection, and object relocations to trace the linker-script
-  includes, instrumentation flags, callbacks, and normal UML exit path.
-- **Phase 6:** Checked `git describe HEAD`, the Makefile version, the
-  target blob, both linker scripts, scoped history, and `git apply
-  --check --verbose`. All local applicability checks passed.
-- **Phase 7:** Checked `MAINTAINERS` and the last 20 commits under
-  `arch/um` to establish ownership and activity.
-- **Phase 8:** Checked UML Kconfig, its KUnit coverage fragment, the
-  execution-privilege documentation, and the published before/after
-  counts to establish population, trigger, and severity.
-- **Phase 9:** Compared the findings with the checkout’s stable rules.
-  The local execution test was a focused linker test. The full UML KUnit
-  results came from Nikitash’s published report.
+- **Phase 1.** Read the full Git message and trailers, and matched the
+  supplied subject and description to `2f897199494f`.
+- **Phase 2.** Inspected the patch and `--numstat`. Compiled the
+  corrected helper against the checkout’s UML buffer size and checked
+  accepted strings, separators, diagnostics, and exit status. All 46
+  cases passed.
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  subsequent edits, checked ancestry, and searched author, subject, and
+  recent history with path limits.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the retrieved
+  mailbox and cross-checked the four submissions in the LKML archive.
+  Direct web and feed requests failed, but b4’s archive client returned
+  the patch and completed the stable searches. Control queries verified
+  the search service was responding.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to verify the caller, all three call sites, the callees,
+  the buffer definition, and the later copy.
+- **Phase 6.** Verified the release from both Git and the Makefile,
+  compared the local and upstream-parent blobs, checked ancestry, and
+  ran `git apply --check`. The reviewed source matched `HEAD`.
+- **Phase 7.** Checked the UML `MAINTAINERS` entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8.** Checked unprivileged launch support against the UML guide
+  and assessed the write boundary from the actual buffer declaration and
+  append operations.
+- **Phase 9.** Compared the verified scope, behavior, tests, and
+  applicability with the local stable rules. Testing was limited to the
+  corrected helper. The pre-Git introduction date and real-world failure
+  frequency remain unverified.
 
 **YES**
 
- arch/um/include/asm/common.lds.S | 1 +
- 1 file changed, 1 insertion(+)
+ arch/um/kernel/um_arch.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/um/include/asm/common.lds.S b/arch/um/include/asm/common.lds.S
-index fd481ac371de0..2ed213913afea 100644
---- a/arch/um/include/asm/common.lds.S
-+++ b/arch/um/include/asm/common.lds.S
-@@ -91,6 +91,7 @@
-   .fini_array : {
- 	__fini_array_start = .;
- 	*(.fini_array)
-+	*(.fini_array.*)
- 	__fini_array_end = .;
-   }
+diff --git a/arch/um/kernel/um_arch.c b/arch/um/kernel/um_arch.c
+index e4ee693961e4e..13e84e605630b 100644
+--- a/arch/um/kernel/um_arch.c
++++ b/arch/um/kernel/um_arch.c
+@@ -44,7 +44,12 @@ static char __initdata command_line[COMMAND_LINE_SIZE] = { 0 };
  
+ static void __init add_arg(char *arg)
+ {
+-	if (strlen(command_line) + strlen(arg) + 1 > COMMAND_LINE_SIZE) {
++	size_t len = strlen(command_line) + strlen(arg) + 1;
++
++	if (command_line[0])
++		len++;
++
++	if (len > COMMAND_LINE_SIZE) {
+ 		os_warn("add_arg: Too many command line arguments!\n");
+ 		exit(1);
+ 	}
 -- 
 2.53.0
 
