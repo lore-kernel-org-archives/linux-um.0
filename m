@@ -2,45 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C3F606A32D
-	for <linux-um@archiver.kernel.org>; Thu, 17 Dec 2026 16:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC5A606A680
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 11:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JrFT2EYW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3jX1FvdT;
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=218Uq5JPSF1VIgksvnGQAOiqByQ1uT+Uduv48R6/yds=; b=JrFT2EYWukIUIU
-	aTua0F1H2WbPW/Bki2WOpLF/wkRFuGDepDXhUCmO5FSUQRBF2M6z1oGkKTUKdCUHHn8o8t/ftVkkQ
-	T4jyCo6LHEYOpv1fi9MDByFfYbj0uNz0ymmrZwXQjTnOcY9ukoe4hReilLn0hXii8aFA201Mx8VIl
-	uGY0LTaROpbzpb4tM2Ie0NNH9tAJ2ly+gjEXrnwMXQFehcVszxn+grv05mpmZ6uIfKa4rKsWihVO9
-	1515CZcaZMElUVouPt1wrqk8UPRe1i5SyfdN+jaqaD9snkNU0dZbJhuDCBh7buTIV6pR6ym0u/ND2
-	1EjmEfnV1JXDevQOKiMg==;
+	List-Owner; bh=3megvBqZF/WK6NEqMZXo+jQsI1yPKUWsdi097YSBGX0=; b=3jX1FvdT3RAcX/
+	dpFFh2o1wubW8RUa1hcmPek9PTqiZdj6gTbwJoh2NvCphQ/lk14fFB9YPvOPKE1IMgixT2+8RPjTF
+	B6OlUUXlGVghHE35ZMTjWWOOlKdPMNtZQ7XylYsyOH1kMmqUcNiy4cXXNUWBdIQC9J+c3BETmL8eQ
+	EmEpICT3ZClS2V+fCN7D8K3/mS5Nad8V0nWKpsRloTmuNbimwcZ8EmHLwNZx1mJjTwgEX0xtdbNKL
+	RpGG0VERGfPN7o29+AmyZS1DURe8liCaQNFzOpC2hPJ077mgxYShWPr0088qnsB8YOvMQbCHAS0Zj
+	fNuV0I2Hm0qx5vpOrkXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkf-0000000HT3r-18wL;
-	Thu, 17 Dec 2026 16:54:45 +0000
+	id 1xfbLs-00000007oGk-2Nyf;
+	Mon, 21 Dec 2026 11:14:48 +0000
 Received: from bambi.snowrabbit.org ([182.48.54.220])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEkQ-0000000HShu-2ZIB
+	id 1xfbLo-00000007oGM-1q10
 	for linux-um@lists.infradead.org;
-	Thu, 17 Dec 2026 16:54:42 +0000
+	Mon, 21 Dec 2026 11:14:46 +0000
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C11DBC935D; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 94671C9336; Mon, 21 Dec 2026 20:14:40 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797851680;
+	bh=VXa/SsmD0yPM9soEgq8B1ootjWxQSDrYPpVJVPYJBKU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=IPtNrmrqs4Dea0CnPJ19ig8LQhkwGK2ZvsMuWxUL1LO+OXvjuuQce9Wx7rLn3shjL
+	 RLo6e4fsdJFyAuuUo/rpJ04JWZAX8sC407ukRgWLOJhjomUb0kCgXaRF1UWtThxsbq
+	 HvgWPkXddz9IX2rRxvqxN3H1+NbysNrV45FR7PcremV/g1IhcFlXUK5V/wyxP77F+u
+	 B9GGwqbbQYOO85ewNmtCekhMJ1oZKwGzSBIZYoVPnAtuf0nb+P8cUeVMVKFJ7stcaN
+	 P5KyI0ku5uyZ6e0Izy/Rz7vUCIGvGzVINusm+pFu5iEEQTx7puVeuGnBPe2qquIYZA
+	 OyK8XhC2dOODA==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
 	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
+	netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
+	"David S. Miller" <davem@davemloft.net>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Eugenio Pérez <eperezma@redhat.com>,
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	Richard Weinberger <richard@nod.at>,
 	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
@@ -50,27 +61,26 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Chris Arges <carges@cloudflare.com>,
 	Paulos Yibelo <habte.yibelo@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Björn Töpel <bjorn@kernel.org>,
 	Jiri Pirko <jiri@resnulli.us>,
-	Jay Vosburgh <jv@jvosburgh.net>,
 	virtualization@lists.linux.dev,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 11/15] virtio_net: validate checksum metadata behind NSH headers
-Date: Fri, 18 Dec 2026 01:54:11 +0900
-Message-ID: <20261217165415.20980-12-zakinko@snowrabbit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
-References: <20261217165415.20980-1-zakinko@snowrabbit.org>
+Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Date: Mon, 21 Dec 2026 20:14:20 +0900
+Message-ID: <20261221.rfcv13-reply-mst.zakinko@snowrabbit.org>
+In-Reply-To: <20261209124715-mutt-send-email-mst@kernel.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+	<20261209124715-mutt-send-email-mst@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085430_958501_F223250F 
-X-CRM114-Status: GOOD (  14.35  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261221_031445_190903_D0D20ED7 
+X-CRM114-Status: GOOD (  41.88  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,118 +91,361 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The checksum validation only finds a transport header behind IPv4 or
-IPv6, so a GSO packet with NSH in front of the IP header never matches
-and is dropped.  The stack can segment such a packet: nsh_gso_segment()
-skips the NSH headers and hands the rest to the GSO handler of the next
-protocol.  tools/testing/selftests/net/nsh_gso.sh sends exactly this
-through a packet socket with a vnet header, and fails.
+On Wed, Dec 09, 2026 at 12:48:07PM -0500, Michael S. Tsirkin wrote:
+> > The second open issue, completing the checksum at input under nf/BPF
+> > programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
+>
+> So we can alleviate this a bit by detecting that someone is
+> looking at the packet and only doing all of these tricks then?
 
-Skip NSH headers the same way before looking for the IP header.  Only
-IP directly behind NSH is followed; an inner Ethernet frame is left
-unvalidated as before.
+Thank you, I tried it to see what it takes and what it gives.
 
-Without an Ethernet header the protocol is taken from the IP version
-nibble, which NSH does not have.  A tun device without IFF_NO_PI is
-given NSH with the protocol in struct tun_pi: take it from
-skb->protocol there, as the stack does.
+Most of what can look at a packet between the tap and the wire already
+has a static key: ingress_needed_key, egress_needed_key and
+tcx_needed_key for the tc and tcx hooks, tcf_sw_enabled_key for
+classifiers that run in software, generic_xdp_needed_key. Netfilter
+has one key per family and hook, nf_hooks_needed[][], so I added a
+counter that nf_static_key_inc() and nf_static_key_dec() move along
+with those, for any family and hook. Open vSwitch has no key either,
+so a datapath moves the same counter when it is created and destroyed.
+One helper in net/core/dev.c says whether any of these is on. As all
+of them do, it answers for the whole host and not for a namespace or a
+device, and I think it has to: a packet from a tap can be forwarded
+into any namespace and out of any device.
+
+The sysctl of patch 7 was the natural place for it. I gave it a third
+value: 0 never validates, 1 always, as now, and 2 only while the helper
+says someone can look. It is consulted where the sysctl already is,
+once per CHECKSUM_PARTIAL packet. The default is still 1.
+
+With 2 and nothing attached, a packet whose csum_start matches no
+transport header goes through as it does without the series, and a GSO
+packet with csum_start 4 bytes off is accepted. After "nft add chain
+inet t c { type filter hook forward priority 0; }" the first has its
+checksum completed and the second gets EINVAL; after the table is
+deleted both go through again. A clsact qdisc on some other device,
+an nft chain in another network namespace, and an Open vSwitch datapath
+switch it on in the same way.
+
+What I measured does not make a strong case for it, though.
+
+The check itself is cheap. Writing the same IPv4/TCP frame with
+NEEDS_CSUM into a tap, in an arm64 VM, the median over 31 rounds is 271
+ns per frame with 1, 266 ns with 0 and 267 ns with 2 and nothing
+attached; with the nft chain it is 266, 263 and 269. A frame without
+NEEDS_CSUM, which is not checked with any of the three, takes 273 ns
+with nothing attached. So the check is some 4 ns, about 2% of a write,
+and the measurement does not resolve much less than that.
+
+And it does not help the program named in the open issue, because that
+program is itself someone looking. I bridged two taps and put a tc
+pedit on the egress of the second that sets one payload byte and has no
+csum action. A TCP packet written with NEEDS_CSUM leaves with a correct
+checksum on the base and with the series. So does a VXLAN packet on
+4789 with a partial inner checksum, since patch 10. The same packet on
+8472, or behind GUE, is not followed: with v13 its checksum is
+completed at ingress, the byte is edited afterwards, and it leaves with
+a wrong TCP checksum. Value 2 does not change that, as the clsact
+qdisc the pedit sits on is what turns the validation on. Without the
+pedit, value 2 does leave that packet alone.
+
+So it would restore the old behaviour, and the old cost, on hosts that
+have no netfilter, tc or XDP anywhere, and nowhere else.
+
+It also leaves things uncovered, and the list is open-ended, which is
+what worries me most: a hook attached while a packet is queued behind
+ingress sees that packet unvalidated; a native XDP program on the
+device, LWT BPF programs and xfrm policies have no key; and anything
+that takes packets through an rx_handler would have to register
+itself.
+
+For the pedit case itself v14 has something else, a patch of its own.
+The checksum is still completed at ingress, and an skb extension notes
+where it was stored, what was stored and what the field held before.
+Where the packet leaves the stack the sum is taken again from the
+note, and the checksum is stored anew if something wrote to the packet
+in between. With that the 8472 and GUE packets above leave with a
+right TCP checksum, and with the patch below on top, with value 2 as
+well. It has costs of its own, which are in the v14 cover letter: what
+a hook saw can differ from what leaves once something behind the hook
+edits the packet, it takes the last skb extension id, and it does not
+reach an edit behind a veth pair or a packet delivered to the host
+itself.
+
+I have not put the third value into v14. It is below as a patch on top
+of v14, so that it can be looked at. If it is what you had in mind, I
+can add it to the next round.
+
+Showta
+
+-- >8 --
+Subject: [PATCH] net: virtio_net_hdr_validate=2, validate only while packets
+ are observed
+
+A sketch of what Michael suggested on v13: do the validation, and the
+software checksum that follows a mismatch, only while something that
+can look at a packet between ingress and egress is attached.
+
+The stack has static keys for most of these already: the ingress,
+egress and tcx hooks, classifiers that run in software, generic XDP.
+net_skb_observed() is true while any of them is on, or while a counter
+is that netfilter bumps for every hook it registers, of any family, and
+openvswitch for every datapath.  All of this is for the whole host: a
+packet that enters through a tap can be forwarded into any network
+namespace and out of any device.
+
+The sysctl gets a third value for it.  With 2 the answer is taken once
+per CHECKSUM_PARTIAL packet, where the sysctl is consulted already.
+The default stays 1.
+
+Not covered: a hook attached while a packet is queued behind ingress, a
+native XDP program, LWT BPF programs, xfrm policies, packet sockets.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- include/linux/virtio_net.h | 50 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ Documentation/admin-guide/sysctl/net.rst |  4 +++
+ include/linux/netdevice.h                | 11 ++++++
+ include/linux/virtio_net.h               | 18 +++++++---
+ net/core/dev.c                           | 44 +++++++++++++++++++++++-
+ net/core/sysctl_net_core.c               | 12 ++++---
+ net/netfilter/core.c                     |  2 ++
+ net/openvswitch/datapath.c               |  2 ++
+ 7 files changed, 84 insertions(+), 9 deletions(-)
 
+diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+index 22faaebfcf09..5e99f6550630 100644
+--- a/Documentation/admin-guide/sysctl/net.rst
++++ b/Documentation/admin-guide/sysctl/net.rst
+@@ -258,6 +258,10 @@ When disabled, the header is trusted not to corrupt the packet, and the
+ checksum is offloaded to hardware (or not verified if it never reaches
+ hardware). This is only safe if no protocol is processing the packets.
+ 
++With 2, the packet is validated only while something that can look at
++packets is attached anywhere on the host: a netfilter hook, a tc or tcx
++classifier, generic XDP or an openvswitch datapath.
++
+ The setting is per network namespace, but only writable by the host
+ root: it is read-only in a network namespace owned by a user namespace
+ other than the initial one, so root there cannot disable the validation.
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 171ea992ad63..16368fa70548 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3595,6 +3595,17 @@ static inline bool dev_validate_header(const struct net_device *dev,
+ 	return false;
+ }
+ 
++/* Is anything attached that can look at a packet between the point
++ * where it enters the stack and the point where it leaves: a netfilter
++ * hook, a tc or tcx classifier, generic XDP, or a datapath that
++ * registered itself with net_skb_observer_inc()?  The answer is for the
++ * whole host, not for one network namespace or device, as a packet
++ * can go on to any of them.
++ */
++bool net_skb_observed(void);
++void net_skb_observer_inc(void);
++void net_skb_observer_dec(void);
++
+ static inline bool dev_has_header(const struct net_device *dev)
+ {
+ 	return dev->header_ops && dev->header_ops->create;
 diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index f002c556004c..485caa7ddd0d 100644
+index 18bbff300354..d968d801f12a 100644
 --- a/include/linux/virtio_net.h
 +++ b/include/linux/virtio_net.h
-@@ -12,7 +12,9 @@
- #include <net/ip.h>
- #include <net/ip6_checksum.h>
- #include <net/ipv6.h>
-+#include <net/nsh.h>
- #include <net/tcp.h>
-+#include <net/tun_proto.h>
- #include <net/udp.h>
- #include <uapi/linux/tcp.h>
- #include <uapi/linux/virtio_net.h>
-@@ -114,6 +116,37 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- 	return disabled;
+@@ -95,15 +95,23 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
+ 	return (struct iphdr *)(skb->data + nhoff);
  }
  
-+/* nsh_gso_segment() gives up once the GSO recursion count passes
-+ * IP_TUNNEL_RECURSION_LIMIT, and the IP header behind NSH counts too.
-+ */
-+#define VIRTIO_NET_NSH_MAX_DEPTH	4
++/* Values of net.core.virtio_net_hdr_validate. */
++enum {
++	VIRTIO_NET_HDR_VALIDATE_OFF,
++	VIRTIO_NET_HDR_VALIDATE_ON,
++	/* Only while something that can look at packets is attached. */
++	VIRTIO_NET_HDR_VALIDATE_AUTO,
++};
 +
-+/* Skip NSH headers as nsh_gso_segment() does, to the IP header behind
-+ * them.  An Ethernet frame or MPLS behind NSH is not followed.
-+ */
-+static inline bool
-+virtio_net_nsh_l3_start(struct sk_buff *skb, int *nhoff, __be16 *proto)
-+{
-+	int depth;
-+
-+	for (depth = 0; *proto == htons(ETH_P_NSH); depth++) {
-+		const struct nshhdr *nsh;
-+		unsigned int len;
-+
-+		if (depth == VIRTIO_NET_NSH_MAX_DEPTH)
-+			return false;
-+		if (!pskb_may_pull(skb, *nhoff + NSH_BASE_HDR_LEN))
-+			return false;
-+		nsh = (const struct nshhdr *)(skb->data + *nhoff);
-+		len = nsh_hdr_len(nsh);
-+		if (len < NSH_BASE_HDR_LEN)
-+			return false;
-+		*proto = tun_p_to_eth_p(nsh->np);
-+		*nhoff += len;
-+	}
-+	return true;
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -161,6 +194,15 @@ virtio_net_l3_start(struct sk_buff *skb, bool has_eth, int *nhoff,
- 		 */
- 		if (*nhoff < 0 || (unsigned int)*nhoff >= skb->len)
- 			return false;
-+		/* NSH has no version nibble to tell it by (RFC 8300 2.2
-+		 * has a 2-bit version of 0): here only the sender says so,
-+		 * as tun does from the protocol in struct tun_pi.  The
-+		 * stack goes by the same claim.
-+		 */
-+		if (skb->protocol == htons(ETH_P_NSH)) {
-+			*proto = skb->protocol;
-+			return true;
-+		}
- 		/* No L2 header to cross-check with: take the protocol
- 		 * from the IP version at the network header.
- 		 */
-@@ -284,6 +326,14 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
+ /* Defined in net/core/dev.c, enabled while any network namespace
+- * has net.core.virtio_net_hdr_validate set to 0.
++ * has net.core.virtio_net_hdr_validate set to something other than 1.
+  */
+ DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
+ 
+ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
+ {
+ 	const struct net *net;
+-	bool disabled;
++	u8 mode;
+ 
+ 	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
  		return false;
+@@ -113,10 +121,12 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
+ 	 */
+ 	rcu_read_lock();
+ 	net = dev_net_rcu(skb->dev);
+-	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
++	mode = READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
+ 	rcu_read_unlock();
  
-+	/* Here only: virtio_net_l3_start() is shared with the UDP tunnel
-+	 * GSO checks, and a tunnel GSO packet behind NSH is not one the
-+	 * stack segments.
-+	 */
-+	if (proto == htons(ETH_P_NSH) &&
-+	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
-+		return false;
-+
- 	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
- 						   proto);
+-	return disabled;
++	if (mode == VIRTIO_NET_HDR_VALIDATE_AUTO)
++		return !net_skb_observed();
++	return mode == VIRTIO_NET_HDR_VALIDATE_OFF;
  }
--- 
-2.54.0 (Apple Git-157)
-
+ 
+ /* nsh_gso_segment() gives up once the GSO recursion count passes
+diff --git a/net/core/dev.c b/net/core/dev.c
+index ff2ac808ba75..e0ffea3549db 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2432,7 +2432,7 @@ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
+ EXPORT_SYMBOL(netstamp_needed_key);
+ 
+ /* Enabled while any network namespace has net.core.virtio_net_hdr_validate
+- * set to 0.
++ * set to something other than 1.
+  */
+ DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
+ EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
+@@ -6019,6 +6019,48 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
+ 
+ static DEFINE_STATIC_KEY_FALSE(generic_xdp_needed_key);
+ 
++/* Observers that have no static key of their own here: netfilter
++ * hooks of any family, the openvswitch datapath.
++ */
++static DEFINE_STATIC_KEY_FALSE(net_skb_observers_key);
++
++void net_skb_observer_inc(void)
++{
++	static_branch_inc(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observer_inc);
++
++void net_skb_observer_dec(void)
++{
++	static_branch_dec(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observer_dec);
++
++bool net_skb_observed(void)
++{
++#ifdef CONFIG_NET_INGRESS
++	if (static_branch_unlikely(&ingress_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_EGRESS
++	if (static_branch_unlikely(&egress_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_XGRESS
++	if (static_branch_unlikely(&tcx_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_CLS_ACT
++	/* Classifiers on a qdisc that is not clsact or ingress. */
++	if (static_branch_unlikely(&tcf_sw_enabled_key))
++		return true;
++#endif
++	if (static_branch_unlikely(&generic_xdp_needed_key))
++		return true;
++	return static_branch_unlikely(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observed);
++
+ int do_xdp_generic(const struct bpf_prog *xdp_prog, struct sk_buff **pskb)
+ {
+ 	struct bpf_net_context __bpf_net_ctx, *bpf_net_ctx;
+diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+index fc4e0e9e865d..74537ac9f871 100644
+--- a/net/core/sysctl_net_core.c
++++ b/net/core/sysctl_net_core.c
+@@ -706,6 +706,7 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
+ 					  size_t *lenp, loff_t *ppos)
+ {
+ 	u8 *value = table->data;
++	bool was_on, is_on;
+ 	u8 old, new;
+ 	int ret;
+ 
+@@ -720,8 +721,10 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
+ 	old = READ_ONCE(*value);
+ 	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
+ 	new = READ_ONCE(*value);
+-	if (write && !ret && old != new) {
+-		if (new)
++	was_on = old == VIRTIO_NET_HDR_VALIDATE_ON;
++	is_on = new == VIRTIO_NET_HDR_VALIDATE_ON;
++	if (write && !ret && was_on != is_on) {
++		if (is_on)
+ 			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ 		else
+ 			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
+@@ -798,7 +801,7 @@ static const struct ctl_table netns_core_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= virtio_net_hdr_validate_sysctl,
+ 		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_ONE
++		.extra2		= SYSCTL_TWO
+ 	},
+ 	/* sysctl_core_net_init() will set the values after this
+ 	 * to readonly in network namespaces
+@@ -914,7 +917,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
+ 	tbl = net->core.sysctl_hdr->ctl_table_arg;
+ 	unregister_net_sysctl_table(net->core.sysctl_hdr);
+ 	BUG_ON(tbl == netns_core_table);
+-	if (!net->core.sysctl_virtio_net_hdr_validate)
++	if (net->core.sysctl_virtio_net_hdr_validate !=
++	    VIRTIO_NET_HDR_VALIDATE_ON)
+ 		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ #if IS_ENABLED(CONFIG_RPS)
+ 	kfree(net->core.rps_default_mask);
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index 44c856c1e621..cd327dd0f9f0 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
+@@ -358,6 +358,7 @@ static inline bool __maybe_unused nf_egress_hook(const struct nf_hook_ops *reg,
+ 
+ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
+ {
++	net_skb_observer_inc();
+ #ifdef CONFIG_JUMP_LABEL
+ 	int hooknum;
+ 
+@@ -373,6 +374,7 @@ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
+ 
+ static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
+ {
++	net_skb_observer_dec();
+ #ifdef CONFIG_JUMP_LABEL
+ 	int hooknum;
+ 
+diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+index b2a0b09fd4a5..c71e9b0807e8 100644
+--- a/net/openvswitch/datapath.c
++++ b/net/openvswitch/datapath.c
+@@ -1926,6 +1926,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
+ 
+ 	ovs_net = net_generic(ovs_dp_get_net(dp), ovs_net_id);
+ 	list_add_tail_rcu(&dp->list_node, &ovs_net->dps);
++	net_skb_observer_inc();
+ 
+ 	ovs_unlock();
+ 
+@@ -1974,6 +1975,7 @@ static void __dp_destroy(struct datapath *dp)
+ 	}
+ 
+ 	list_del_rcu(&dp->list_node);
++	net_skb_observer_dec();
+ 
+ 	/* OVSP_LOCAL is datapath internal port. We need to make sure that
+ 	 * all ports in datapath are destroyed first before freeing datapath.
 
