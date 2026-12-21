@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BEA6095103
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0670060A2BE8
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qZogHoWl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XWdGrxbv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhXQw3n/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=; b=qZogHoWlGrDHc2
-	8BCmoMR8OGffMtHaY01ZUnb893Aqbukm7tTyB5i1sKs1puw+m5LStEtHxnUzsSNYZwmOizOoh2Opp
-	GIvlFmxPe33Tb3LAtd/hAZr5uKpsmMcqjoxB3y8amH9R6EyTRS53ZWKQCD8s19o05NCJwESFK/kEz
-	4gJYsgUu7YEQAKN8dHCJ9TY8gtm0u6tkCYl8RM45HWMzHH1TQKu4cWM5BfzIbRRLuGh2xSfIBVbuT
-	ZNKYcrqfxqxWbVUqCrXa9cZx4HFvYVS9jJyKWQM7ScbkIs98+H8sh8zhykzRNZI0FVVRWRe8dvyuD
-	EFr6h3DF0s3NT+zgJcTA==;
+	List-Owner; bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=; b=XWdGrxbv4udBAs
+	Ek1C8wc/FeA4Flwt7p7EfjHN4pZviu/ZZbr2ORS4rsN1PnETJPBYDPpDqSy4KxCrcJNdwEi7b6iw3
+	ejChuJitul4Z4R+kl0rzDQyKgfTjCmwIOAYMfqFChb/EQvmSs2/+XLZIBhV11w0o3bHBCHswTJHzB
+	OpU+T3ZCze424S087eGwcTUB0lnbUe2XcJ6V5/FVHn/2g2oEvs6QOLo/RSGRgW6txGBiKD6sb6O3W
+	r46p5SIlExgI99Tma/TIr4dWRBGVXoms7tinnXx/iQpE7kO/NXR+HukPdqIQV5RhxUP0ps8zE3Qv6
+	+2mFAhD7lvKWGK1Fq9hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh36-00000008fk9-2oUk;
-	Mon, 21 Dec 2026 17:19:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfh4a-00000008gBk-204R;
+	Mon, 21 Dec 2026 17:21:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh35-00000008fjq-244e
+	id 1xfh4Z-00000008gBH-27bR
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:19:47 +0000
+	Mon, 21 Dec 2026 17:21:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9A0A7622A3;
-	Mon, 21 Dec 2026 17:19:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA31F000DC;
-	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C91B860F92;
+	Mon, 21 Dec 2026 17:21:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C8E1F00AEA;
+	Mon, 21 Dec 2026 17:21:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873586;
-	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
+	s=k20260515; t=1797873678;
+	bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MtjZ4VLX1VNAF7PMbjelaSApXSeoJw9wguVJjvki0CpWJv6pfvIm0tIw0lAh+TZfA
-	 cQMAOmpPHB9JPIutFeeEXTEMzwNysbABqX8tvIVXx4uFpniab2DYmK4gE7cZw4fgtC
-	 egyLNunKjpDYqMgT3zo54MOdI2HyUZqiEhIoN6EDD7tBNXX+UC0jV8wpaWnFSKU2ge
-	 LI5YNEXFW4196oKvo5HOEIZYfv5Ms2L6u0S9Ss9o9HqLDbn6YyNtikZsqtd4sax28s
-	 zrJhqij1cKVEjzkRo2egmYS3/DNUUsohNYYpdITudBba0t/Gtb4YxUu+WbSQvFECi4
-	 W6zPnuQmJsQmg==
+	b=MhXQw3n/3vIL8qR+7S0Me0KbSoGH5J4a69LZJudccE5Leah/NolNoYFgkgUfFAS0w
+	 umi2HgyG/OIaQ0UdlsGgyFw8JiFsmY52BPnUpIjOFJi/LltchwP3zyWZJnGEbihuUr
+	 zPLjCTJrYDAvu+kyKvkl/tSKi7DTf9DRauq2Ud8OnbvLLC7qDU52/6NVPPjPJC0HPX
+	 TM7fCefAKHHVEGab3QLn/FE29cUFTwZsdD7TJUeeZhDeSkuQIZ3FG2HzXWdJZNAEYO
+	 sLyeyFMDe2K6KLQfuaUH+A1Ovfkzq3kRzIVO60BzXG8b78+pYZDJBoyw7XGQufemHK
+	 apz1QkyH8tYGA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -54,9 +54,9 @@ Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: reject too many interface arguments
-Date: Mon, 21 Dec 2026 11:52:04 -0500
-Message-ID: <20261221171316.1184659-209-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: use bounded version string formatting
+Date: Mon, 21 Dec 2026 11:52:56 -0500
+Message-ID: <20261221171316.1184659-261-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,297 +87,298 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 9756ecdbffe61797fe1c81bc62ca48eaa27d4055 ]
+[ Upstream commit 5bde583d13efe2592803e3bffaf5462b05003c72 ]
 
-uml_parse_vector_ifspec() stores parsed key/value pairs in the fixed
-struct arglist token and value arrays, which are both sized to MAXVARGS.
-The parser increments numargs as it discovers pairs, but it never checks
-whether another slot is still available before writing into the arrays.
+mconsole_version() formats several UTS strings into a fixed 256-byte
+local buffer with sprintf() and no length bound.
 
-Reject interface specifications that exceed MAXVARGS instead of writing
-past the end of the fixed argument arrays.
+Use snprintf() so the version reply stays within the local buffer.
 
 Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260424070106.1-uml-vector-v2-pengpeng@iscas.ac.cn
+Link: https://patch.msgid.link/20260408160001.1-um-mconsole-v2-pengpeng@iscas.ac.cn
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9756ecdbffe61` to the checked-out Linux `v7.3.6` tree.** Its
-UML vector interface parser can write beyond a heap-allocated argument
-list. The upstream patch applies cleanly, preserves all 20 valid
-argument slots, and rejects excess input through an error path both
-callers already handle. I verified those boundaries on the patched
-parser.
+**Backport commit `5bde583d13ef` to the checked-out Linux v7.3.6 tree.**
+Its UML management console still formats five UTS fields into a 256-byte
+stack buffer with `sprintf()`. The ordinary `Linux` / `x86_64` case
+fits, even with the other three fields at their maximum lengths. The
+consequential detail is that this tree permits a build-time override of
+`UTS_SYSNAME`. Individually valid, NUL-terminated fields can then
+produce a reply longer than the buffer. The patch applies cleanly and
+preserves every reply that already fits. [Local
+formatter](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:105) ·
+[UTS defaults](/home/sasha/linux-cve/include/linux/uts.h:8)
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `um: vector`. Action verb `reject`. The
-  intent is to reject interface specifications that exceed the parser’s
-  fixed capacity.
-- **1.2 Record:** The committed message has three trailers, in order:
-  `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>`, `Link:` to the
-  v2 submission, and `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`. It has no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The posted
-  version does identify the introducing commit. [Linked v2
-  submission](https://patch.msgid.link/20260424070106.1-uml-
-  vector-v2-pengpeng@iscas.ac.cn)
-- **1.3 Record:** The author describes an unchecked count used to index
-  two fixed arrays. The stated failure is an out-of-bounds write. The
-  message gives no affected kernel version, observed crash, or sanitizer
-  trace.
-- **1.4 Record:** This is an explicit memory-safety fix. The subject
-  describes the input policy and the body explains the unsafe write it
-  prevents.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `um: mconsole`. Action verb `use`. The stated
+intent is to bound formatting of the version reply. |
+| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
+`Link: https://patch.msgid.link/20260408160001.1-um-
+mconsole-v2-pengpeng@iscas.ac.cn` · `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. These are the complete committed trailers. |
+| 1.3 Body | The author identifies the fixed 256-byte destination and
+the unbounded write. The message gives no observed crash, affected
+release, reproducer, or sanitizer report. |
+| 1.4 Hidden fix | The message describes the memory-safety issue
+directly. The technical question left open by the message is whether
+valid inputs can exceed the destination. |
 
 ### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `arch/um/drivers/vector_user.c`, changes by
-  **+3/−0**, including one blank line. The only modified function is
-  `uml_parse_vector_ifspec()`.
-- **2.2 Record:** Previously, the parser stored a token or value pointer
-  whenever a new field started. The single hunk checks `numargs >=
-  MAXVARGS` before either store. At capacity it enters `cleanup`, logs
-  the parse failure, frees the argument list, and returns `NULL`.
-  [Parser and existing cleanup]( /home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:81)
-- **2.3 Record:** This is a heap out-of-bounds write. `MAXVARGS` is 20,
-  both arrays have 20 elements, and `values` is the final member of
-  `struct arglist`. An excess value store therefore extends beyond the
-  allocated structure. [Array declarations]( /home/sasha/linux-
-  cve/arch/um/drivers/vector_user.h:52)
-- **2.4 Record:** The guard is correctly placed. The twentieth pair uses
-  index 19, and the count advances only after its value is stored. A
-  sanitizer-enabled test of the patched function verified all accepted
-  keys and values and confirmed cleanup on overflow. Regression risk is
-  very low.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`, one
+function, `mconsole_version()`, one hunk, **3 insertions and 3
+deletions**. |
+| 2.2 Before and after | On the normal version-query path, `sprintf()`
+writes the full result and its terminator. The replacement passes
+`sizeof(version)` to `snprintf()`, which stores at most 255 payload
+bytes and a terminator. The five fields, their order, the separators,
+and the reply call are identical. |
+| 2.3 Mechanism | This is a stack out-of-bounds write when the formatted
+payload reaches 256 bytes. At exactly 256, the terminating NUL alone
+falls outside the array. The bound covers that edge case. |
+| 2.4 Quality and risk | The caller discards the formatting return
+value. `mconsole_reply()` uses `strlen()` on the stored string, so a
+truncated reply transmits only the bytes present. The observable trade-
+off is loss of the tail of an oversized version reply. [Reply
+implementation](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:167) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the parser, both unchecked stores,
-  and both array declarations to Anton Ivanov’s `49da7e64f33e8`, “High
-  Performance UML Vector Network Driver.” Release-tag ancestry
-  establishes **v4.17** as the first final release containing it. The
-  commit is an ancestor of local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes` trailer to
-  follow. Both mailing-list revisions name `49da7e64f33e` in a `Fixes`
-  trailer, independently matching blame. Inspection of that commit
-  confirmed the unchecked parser was present from the driver’s
-  introduction.
-- **3.3 Record:** Subsequent file history includes VDE support, string-
-  copy changes, and transport error handling. None corrected the
-  argument count. The candidate is a standalone patch.
-- **3.4 Record:** Pengpeng Hou also contributed UML fixes for bounded
-  mconsole version formatting (`5bde583d13efe`) and argument-separator
-  accounting (`2f897199494f8`). The UML maintainer list names Johannes
-  Berg, Richard Weinberger, and Anton Ivanov. Berg committed this patch.
-  [UML maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite backport is needed. The constant,
-  count, and cleanup label all exist locally. The entire local target
-  file matches the upstream patch’s preimage byte for byte.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The 256-byte buffer and unbounded five-field `sprintf()`
+are visible in `1da177e4c3f41`, the **v2.6.12-rc2 initial Git import**.
+This establishes a lower bound on the code’s age. Blame attributes later
+lines to `e9ff3990f08e9` and `ae2587e41254e`. |
+| 3.2 `Fixes` history | The committed message has no `Fixes:` trailer.
+Both mailed revisions named `e9ff3990f08e`, which is an ancestor of
+local `HEAD`. Its diff switched from `system_utsname` to the namespace
+accessor while retaining the existing buffer and `sprintf()`. The
+overflow-prone construction therefore predates the mailed attribution. |
+| 3.3 File history | Recent local changes include `69050f8d6d075` for
+allocation and `1a3a6a2a035bb` for stop/go handling. The intervening
+history and current source show no repair to the version formatter. |
+| 3.4 Author | Pengpeng Hou also authored adjacent UML bounds fix
+`2f897199494f8`, in `add_arg()`. The UML maintainer entry lists Johannes
+Berg, who signed off and committed this patch. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | The adjacent fix touches
+`arch/um/kernel/um_arch.c`. This candidate changes one existing
+formatting call and applies independently to local `HEAD`. |
 
 ### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. Its revision listing
-  displayed v2, and the retrieved three-message thread contained v1,
-  Berg’s reply, and v2. Berg requested removal of a blank line between
-  trailers. Both revisions have the same code diff. The thread contains
-  no technical objection, NAK, or stable nomination. [v1 and review
-  thread](https://lore.kernel.org/linux-
-  um/20260417073704.1817-1-pengpeng@iscas.ac.cn/) · [Berg’s reply](https
-  ://patch.msgid.link/453f5e190ee7bc03c5e9c6326982559e40bed0ab.camel@sip
-  solutions.net)
-- **4.2 Record:** `b4 dig -w` identified all three UML maintainers,
-  `linux-um`, and `linux-kernel` among the recipients. Berg replied and
-  signed off. Receipt alone provides no review or testing evidence from
-  the other recipients.
-- **4.3 Record:** The commit links to the patch submission. The thread
-  contains no separate incident report, crash trace, or count of
-  affected users. An archive search found no independent crash report
-  that I could verify.
-- **4.4 Record:** V1 and v2 are revisions of one patch. The thread
-  identifies no companion patch or dependency. [v2
-  submission](https://patch.msgid.link/20260424070106.1-uml-
-  vector-v2-pengpeng@iscas.ac.cn)
-- **4.5 Record:** The stable archive search surfaced an earlier
-  `vector_config()` memory-leak fix. I found no stable-specific
-  nomination, objection, or technical discussion about this bounds check
-  in the records retrieved.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch ID. The recovered thread
+contains v1, Johannes Berg’s request to wrap the changelog, and v2. The
+v2 changelog identifies wrapping as its revision. The committed diff
+matches. The thread contains no technical objection, test result, or
+stable nomination. [Original submission](https://patch.msgid.link/202603
+29030946.32410-1-pengpeng@iscas.ac.cn) · [Reviewer reply](https://patch.
+msgid.link/cedc3888ff787d821508f51f54ae7876ebc71bda.camel@sipsolutions.n
+et) · [v2 submission](https://lkml.iu.edu/hypermail/linux/kernel/2604.1/
+00359.html) |
+| 4.2 Recipients | `b4 dig -w` identified all three listed UML
+maintainers, Richard Weinberger, Anton Ivanov, and Johannes Berg, plus
+the `linux-um` and `linux-kernel` lists. Berg’s reply is the review
+feedback visible in the thread. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither revision includes a crash report, `Reported-by`, or affected-
+user count. A separate incident remains unverified. |
+| 4.4 Series | Both revisions are standalone patches. The author-and-
+subject archive search returned the same two submissions and reviewer
+reply. |
+| 4.5 Stable discussion | Direct lore searches returned HTTP 403, and
+b4’s stable-specific searches returned server errors. A fallback web
+search surfaced no separate stable discussion. The wider stable-list
+history remains unverified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `uml_parse_vector_ifspec()` is the only changed
-  function.
-- **5.2 Record:** There are two direct callers. `vector_init()`
-  configures interfaces during late boot and skips an interface when
-  parsing returns `NULL`. `vector_config()` handles runtime
-  configuration, frees its copied input on parse failure, and returns
-  `-EINVAL`. [Boot caller](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1679) · [Runtime
-  caller](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:733)
-- **5.3 Record:** The parser uses `uml_kmalloc()` to allocate the fixed-
-  size object, `strlen()` to traverse the input, and `printk()` and
-  `kfree()` on failure. `uml_kmalloc()` delegates to `kmalloc()`.
-  [Allocator](/home/sasha/linux-cve/arch/um/kernel/mem.c:108)
-- **5.4 Record:** At boot, `vector_setup()` saves the interface
-  specification for `vector_init()`. At runtime, the UML management
-  console dispatches configuration to the registered `vector_config()`
-  callback. Both paths take operator-supplied configuration. Packet
-  reception is outside these call chains. [Boot and callback
-  registration](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1700) · [Console
-  dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:473)
-- **5.5 Record:** A scoped search found the parser is the only UML code
-  writing these arrays. `uml_vector_fetch_arg()` subsequently reads them
-  using `numargs` as its bound. Enforcing capacity at the writer also
-  protects that reader’s assumption. [Reader](/home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:69)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mconsole_version()` is the sole modified function. |
+| 5.2 Callers | The command table registers `version` as
+`MCONSOLE_PROC`. Normal dispatch invokes its handler from
+`mc_work_proc()` after the socket interrupt queues work.
+`mconsole_stop()` can also dispatch it directly from the stopped-console
+loop. [Command table](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:22) · [Worker](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_kern.c:61) · [Stopped-console
+loop](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:225) |
+| 5.3 Callees | `utsname()` supplies the current UTS namespace’s fields.
+The formatter builds the text, then `mconsole_reply()` measures it and
+passes it to `mconsole_reply_len()` for transmission. |
+| 5.4 Reachability | The documented host-side client can request
+`version` over the UML instance’s Unix datagram socket. The request
+selects the command. Its payload does not supply the five strings. [UML
+management-console documentation](/home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:772) |
+| 5.5 Similar code | `setup_hostinfo()` already formats the same five-
+field layout using `snprintf(buf, len, ...)`. [Sibling
+implementation](/home/sasha/linux-cve/arch/um/os-Linux/util.c:70) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
-  The Makefile independently reports `7.3.6`. The unchecked stores are
-  present in this checkout. [Local parser](/home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:95)
-- **6.2 Record:** **Clean application.** `git apply --check --verbose`
-  succeeded on the upstream diff. Local `HEAD` and the upstream parent
-  both identify the target file as blob `2ea67e6fd067d`.
-- **6.3 Record:** No equivalent guard exists locally. The earlier fix
-  `8f88c73afe481` added `kfree(params)` to the runtime caller’s failure
-  path. It complements this change by releasing the caller’s allocation
-  when parsing fails. [Caller cleanup](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:754)
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile independently reports 7.3.6. The local
+file’s blob is `e2a9e8879f584`, exactly the candidate’s preimage. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+the exact upstream diff. No context adjustment or prerequisite is
+needed. |
+| 6.3 Equivalent fix | The local function still calls `sprintf()`. The
+path-limited history search found no equivalent version-reply fix. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The affected code
-  belongs to the architecture-specific User-Mode Linux vector network
-  driver, built with `CONFIG_UML_NET_VECTOR`. [Driver
-  Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
-- **7.2 Record:** The UML drivers directory remains active. Its recent
-  local history includes a vector receive-path use-after-free fix
-  (`af421e9aed392`) and other driver changes. Blame shows the argument
-  stores themselves date to the original implementation.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. This is the UML management-
+console driver. `CONFIG_MCONSOLE` depends on `PROC_FS` and defaults on
+when available. [Kconfig](/home/sasha/linux-cve/arch/um/Kconfig:195) |
+| 7.2 Activity | The last 20 local `arch/um` commits include November
+2026 fixes. The formatter itself has remained substantially the same
+since the initial Git import. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is operators of UML instances
-  with vector networking enabled. The runtime management-console path
-  additionally requires `CONFIG_MCONSOLE`. [Build
-  rules](/home/sasha/linux-cve/arch/um/drivers/Makefile:30) · [Console
-  configuration](/home/sasha/linux-cve/arch/um/Kconfig:195)
-- **8.2 Record:** The trigger is an over-capacity interface
-  specification during configuration. It is deterministic and requires
-  no race. UML can run under an unprivileged host account, so an
-  operator can reach the boot path in their own instance. Reachability
-  from an ordinary guest account was not established. [UML execution
-  model](/home/sasha/linux-
-  cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:36)
-- **8.3 Record:** **CRITICAL for the affected UML instance under the
-  requested memory-corruption rubric.** The source establishes a write
-  outside a UML kernel heap object. A specific crash, privilege
-  escalation, or host impact remains unverified and carries no weight in
-  the verdict.
-- **8.4 Record:** **High benefit for affected users, very low regression
-  risk.** One comparison protects both writes. The maximum valid
-  configuration still parses correctly, and both callers already handle
-  rejection.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | UML instances with the management console
+enabled. The relevant subset has sufficiently long combined UTS values.
+|
+| 8.2 Conditions and access | With `Linux`, `x86_64`, and 64 bytes each
+for nodename, release, and version, the result is **207 payload bytes**,
+or 208 including NUL. A long hostname alone therefore does not establish
+an overflow. The local header permits an overridden system name, and the
+UTS initializer uses it. I verified that the header accepts a 64-byte
+system name and that the resulting field lengths can exceed the reply
+capacity. A host client needs access to the management socket. An
+unprivileged guest-only trigger and deployment frequency remain
+unverified. [UTS layout](/home/sasha/linux-
+cve/include/uapi/linux/utsname.h:24) · [UTS
+initializer](/home/sasha/linux-cve/init/version-timestamp.c:10) |
+| 8.3 Severity | **HIGH** for the conditional stack overwrite. The
+source establishes the out-of-bounds write. A particular crash outcome
+or privilege escalation remains unverified. |
+| 8.4 Benefit and risk | The fix prevents memory corruption in the
+affected configurations. Regression risk is very low. In a focused test
+of the patched function, replies through 255 bytes were preserved, and
+longer replies were correctly truncated and terminated. |
 
-### Phase 9 — Final synthesis
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the verified out-of-bounds
-  write, two reachable configuration paths, exact preimage match, clean
-  application, and successful boundary test. The limiting factors are
-  the UML-specific scope and need for an over-capacity configuration.
-  Outstanding uncertainties are incident frequency and full-system
-  runtime testing.
-- **9.2 Record:** The requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**9.1 Record:** The evidence for backporting is the verified size
+mismatch, a reachable management command, a clean application, and a
+bounded replacement whose edge behavior was tested. The limiting
+evidence is the narrow configuration, the absence of a reported incident
+in the recovered thread, and the absence of a booted UML integration
+test. The decision does not depend on a crash or exploit claim.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** | Guard precedes both
-  stores. The isolated patched-parser test passed under ASan and UBSan.
-  |
-  | Fixes a real user-affecting bug | **PASS** | Both configuration
-  callers reach the unchecked parser in this tree. |
-  | Fixes an important issue | **PASS** | Prevents a write outside an
-  allocated kernel object. |
-  | Small and contained | **PASS** | Three inserted lines, one function,
-  one file. |
-  | No new feature or API | **PASS** | Enforces the existing array
-  capacity through the existing error path. |
-  | Applies to the local tree | **PASS** | Identical preimage and
-  successful `git apply --check`. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  direct memory-safety fix.
-- **9.4 Record:** Backport the upstream change as written to the
-  checked-out tree.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The bound is the
+destination’s actual size. A host-side test of the exact patched handler
+verified the reply prefix and NUL termination at the boundary. |
+| Fixes a real bug affecting users | **PASS** | The host-facing command
+formats a combination of valid UTS field lengths that can exceed its
+stack destination. |
+| Important issue | **PASS** | A kernel-stack write past the destination
+warrants correction despite the narrow conditions. |
+| Small and contained | **PASS** | One function, one file, +3/−3 lines.
+|
+| No new feature or API | **PASS** | Existing command, fields, reply
+format, and interface. |
+| Applies to the local tree | **PASS** | Exact preimage and successful
+`git apply --check`. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+memory-safety fix under the local [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
+
+**9.4 Record:** The benefit of bounding a kernel-stack write outweighs
+the limited cost of truncating an oversized diagnostic reply on v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the upstream commit object and compared its subject, body,
-author, committer, and three trailers with the supplied candidate. The
-exact-subject lookup found `9756ecdbffe61` on `origin/master`. |
-| 2 | Inspected `git show --stat --patch`, the local parser, the
-structure definition, and the cleanup label. Confirmed one hunk, +3/−0,
-20 slots per array, and the guard before both writes. |
-| 3 | Ran line-range blame, inspected the introducing commit, checked
-ancestry against `HEAD` and release tags, and reviewed path-limited file
-and author histories. The introduction is absent from `v4.16` and
-present in `v4.17-rc1` and `v4.17`. Checked the UML entry in
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved both revision threads
-with `b4 mbox`. Compared diffs, trailers, recipients, and Berg’s reply.
-Direct web access failed, but `b4` retrieved the messages. Exact stable-
-subject and crash-report queries returned HTTP 404. A broader stable
-parser query succeeded and identified the distinct caller leak fix. |
-| 5 | Used `git grep` and source inspection to locate both callers, the
-array reader and writers, the allocator, boot registration, mconsole
-dispatch, and both callers’ failure handling. |
-| 6 | Checked the exact tag, Makefile version, file blobs, target-file
-diff, guard-related history, and ancestry. Ran `git apply --check
---verbose` successfully. Inspected the separate caller cleanup with
-blame. |
-| 7 | Read UML Kconfig, Makefile, and the last 20 path-limited UML
-driver history entries to establish build scope and subsystem activity.
-|
-| 8 | Checked UML’s documented host privilege model. Compiled the exact
-fixed parser with the local header and host allocation/logging stubs
-under ASan and UBSan. Tests with 0, 1, 19, and 20 pairs verified every
-returned field. The 21-pair test verified `NULL` and exactly one cleanup
-free. No full UML boot or mconsole integration test was run. |
-| 9 | Compared the findings with the checkout’s stable rules and
-verified mainline ancestry. Initial sandbox startup failed because
-`/tmp` had exhausted its inodes. The repository checks and isolated test
-completed on retry. |
+- **Phase 1.** Located the candidate with path-limited Git history. Read
+  the full commit, authorship, and trailers with `git show`.
+- **Phase 2.** Compared both supplied blobs, checked `--numstat`, and
+  read local `sprintf()`, `snprintf()`, `vsnprintf()` termination, and
+  the reply-length implementation. [Kernel formatter](/home/sasha/linux-
+  cve/lib/vsprintf.c:2980)
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  namespace conversion, checked ancestry with `merge-base --is-
+  ancestor`, and examined path-limited file, function, and author
+  histories. Compared the adjacent commit’s changed path and checked
+  UML’s `MAINTAINERS` entry.
+- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and
+  mailbox. Its patch ID matched local `git patch-id --stable`. Read the
+  recovered three-message thread and cross-checked v2 against the public
+  LKML archive. Direct web fetches and broader archive searches
+  encountered access or server errors. A b4 search initialization error
+  was corrected before retrying.
+- **Phase 5.** Semcode was unavailable. Traced the command table,
+  request parser, IRQ registration, workqueue, stopped-console dispatch,
+  namespace accessor, reply sender, and sibling formatter in source.
+  Checked the documented client operation.
+- **Phase 6.** Verified the root, HEAD, version tag, Makefile version,
+  local blob, clean patch application, and target-file diff. The initial
+  sandbox process could not start because `/tmp` had exhausted its
+  inodes. The local checks succeeded after retry. The matching project-
+  memory directory had no memory index.
+- **Phase 7.** Read UML Kconfig and the driver Makefile. Compared recent
+  `arch/um` history with the target file’s history and blame.
+- **Phase 8.** Inspected UTS initialization, release and version length
+  limits, hostname handling, sysctl permissions, and UML’s host-derived
+  machine name. Compiled the exact **patched** function body against
+  local UTS headers with host `snprintf()` and a reply stub. Input
+  payloads of 26, 207, 255, 256, and 266 bytes produced stored lengths
+  of 26, 207, 255, 255, and 255. All prefix and termination checks
+  passed. This was a formatter test, not a UML boot test.
+- **Phase 9.** Read the checkout’s stable rules and verified the
+  candidate’s mainline ancestry. Production incidence, an unprivileged
+  guest trigger, a specific crash outcome, and independent runtime
+  testing remain unverified.
 
 **YES**
 
- arch/um/drivers/vector_user.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/um/drivers/mconsole_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/um/drivers/vector_user.c b/arch/um/drivers/vector_user.c
-index 2ea67e6fd067d..3bee634f21027 100644
---- a/arch/um/drivers/vector_user.c
-+++ b/arch/um/drivers/vector_user.c
-@@ -93,6 +93,9 @@ struct arglist *uml_parse_vector_ifspec(char *arg)
- 	len = strlen(arg);
- 	for (pos = 0; pos < len; pos++) {
- 		if (next_starts) {
-+			if (result->numargs >= MAXVARGS)
-+				goto cleanup;
-+
- 			if (parsing_token) {
- 				result->tokens[result->numargs] = arg + pos;
- 			} else {
+diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
+index e2a9e8879f584..18d0ec15557c9 100644
+--- a/arch/um/drivers/mconsole_kern.c
++++ b/arch/um/drivers/mconsole_kern.c
+@@ -106,9 +106,9 @@ void mconsole_version(struct mc_request *req)
+ {
+ 	char version[256];
+ 
+-	sprintf(version, "%s %s %s %s %s", utsname()->sysname,
+-		utsname()->nodename, utsname()->release, utsname()->version,
+-		utsname()->machine);
++	snprintf(version, sizeof(version), "%s %s %s %s %s",
++		 utsname()->sysname, utsname()->nodename, utsname()->release,
++		 utsname()->version, utsname()->machine);
+ 	mconsole_reply(req, version, 0, 0);
+ }
+ 
 -- 
 2.53.0
 
