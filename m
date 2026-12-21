@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D8260AE6FA
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6606E613215D
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YObe3urs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jGTGiylq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=; b=YObe3urs/Wyw6+
-	JDuyIyoA0vBImVGCaugX5nZOk1uM+oJeJNV7X+kR39Ldq8XBpULX/V8gbxNQfpEPb0Imcck1F+ar6
-	CYSaNdxub1V2NGHYgQ8U0dQqZb93twqdhkJ7LXR0p1vPMSSpvZAevYr0PK5nkOX6eLlxYwtGW4MVb
-	wjL1fgs91ELhJn9KErbGVPSLZHcApmZPPCngXeTkwjyW+CLtAiFz2IY7hIIBMvLbN/mvxH4ih2Qpq
-	rDsA/d8RaKdu1ktVqdIf20cQPHhe3w9JpF/g/qxk3FSc73gQR8Mc2xLBXQXQwHgrCp+kdYR1imHnl
-	QpTrFm6xWcsdmR1XF3Pg==;
+	List-Owner; bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=; b=jGTGiylqihCh9r
+	+J9MrgZNCYncKRoxaoL9yOj0bQTosLXo+5oVkKYKfg+MGwwrzdWcuDE+yiq4Ka2EOX/HYNWdJAfF4
+	Myxp2KqrA4T/qGh4LhSCdxocrfZWYb3QWmJl/YPXr41ztddw5IXagb0X2tsQO5L/vcuYOynsB2Qj5
+	85D7A6WXwOuPptHs+qKm09+9MJcx94i/6Obt/z0uhGpuvOg3uB2JaK6r/VNrPpHGduUnARyU7HAdE
+	EYMSRY5Ej/BH6H6vfcIW7wBZWdYygpX52B9+9fknVvFILa5vbxq7pDfvnHVYtu2Fr5n81rYmVcKds
+	HWB1+Rkket2yW0HwB6wA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhJP-00000008l0O-2FF7;
-	Mon, 21 Dec 2026 17:36:39 +0000
+	id 1xfhJd-00000008l4t-0fjM;
+	Mon, 21 Dec 2026 17:36:53 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhJO-00000008kzr-0bNz
+	id 1xfhJb-00000008l4d-0lDh
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:36:38 +0000
+	Mon, 21 Dec 2026 17:36:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AEE2640AD7;
-	Mon, 21 Dec 2026 17:36:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CF41F000E8;
-	Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E9A72455CB;
+	Mon, 21 Dec 2026 17:36:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C474C1F000DC;
+	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874597;
-	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
+	s=k20260515; t=1797874610;
+	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WBhn1wfCnqFlzklhBewK/c3Y88ea3/40iyEP3reWxIz4gJlvj8xLF8X3Uz9yqWxf6
-	 GjYlboE17o4Pnd5s96RtlP4SEtwZJAExKnQfdREG44BDK9GIoZ+BL4JL/+7FtgYc3w
-	 yUDQGoKfT6HeHyFNQSC8KybyIlmP2k8ZcZ8MlBqXIPgYOyxqF+NC3Ts5CyZOjtPsdY
-	 MACHuNUlGHwM4U6DssJx9UA5XURbQtcFYi5S1Oukn+1xhHaEBnYRLk8kzQK6mGh3ch
-	 vtSWBJ790/r93rBiqRupIBuk419FPGPGizjtBdQFmAHMWqNdAHaz/fBsFmnGjkQy6I
-	 IXc/aMQVKTt0A==
+	b=MBOmrtHPalMPRJWITpMUD0fn/F4LMMgj0uTupsjiacgwk+W8+XqRcLhwRAJYUWF7W
+	 ABBvXUucVTSGPhk2roC829MjA5qGtsyr5O8HBGxYgx/npFV4xeRHw0iRkQV4voiBx4
+	 5z6mEHRB2kX9bvhoxlgTfh9rs/7Z/KcGAzt6KwCYQALkwloNMOllLUOHEtxC68FpR5
+	 ifiQNhNIPPgBxueo5Kwy7O1HPEymx2uRCqcp7lxXPDG/+b9EuGGUamuftsUtas4j3P
+	 RDcy422yTIOfu+FpxR/3gIzhRdkPwjfUo7ADwwVsX1z05PkpS1c2KFDXvYu4RuBXtI
+	 7wExgdqsD5Jdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Henry Barreto <me@henrybarreto.dev>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+Cc: Maninder Singh <maninder1.s@samsung.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] um: vector: avoid NULL queue dereference in legacy RX mode
-Date: Mon, 21 Dec 2026 12:01:11 -0500
-Message-ID: <20261221171316.1184659-756-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: take reference of stack before using it in get_wchan
+Date: Mon, 21 Dec 2026 12:01:18 -0500
+Message-ID: <20261221171316.1184659-763-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,350 +85,340 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Henry Barreto <me@henrybarreto.dev>
+From: Maninder Singh <maninder1.s@samsung.com>
 
-[ Upstream commit 0630560dd79f1a37158f9cd5bc70607044b8438a ]
+[ Upstream commit 5b5df6678080e4852f9e56e13fe0988c82ac8a1b ]
 
-Bringing a UML vector netdev up can panic in vector_net_open() with a
-fault in _raw_spin_lock().
+Stack of task can be freed earlier than task in case of
+THREAD_INFO_IN_TASK. So separate reference of stack should be there.
 
-vector_net_open() calls vector_reset_stats(), which takes the RX and TX
-queue locks. However, queue allocation depends on runtime transport
-options. With tap transport, vector RX/TX queues are not created and the
-legacy header buffers are used instead. Taking a queue lock then
-dereferences a NULL queue pointer.
+Help of THREAD_INFO_IN_TASK config also suggests to take this
+reference before calling get_wchan.
 
-Take the queue locks in vector_reset_stats() only when the corresponding
-queue exists. Also move the RX queue lock in vector_poll() into the
-VECTOR_RX path, so legacy RX does not touch rx_queue.
+KASAN also reports it in case of manual race reproduction:
+[   18.400000] BUG: KASAN: vmalloc-out-of-bounds in __get_wchan+0x91/0xd9
+[   18.400000] Read of size 8 at addr 00000000648bfad0 by task cat/25
+..
 
-Signed-off-by: Henry Barreto <me@henrybarreto.dev>
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20260527213524.45903-1-contato@henrybarreto.dev
+Adding try_get_task_stack() to make sure stack's sanity.
+
+Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
+Link: https://patch.msgid.link/20260429060755.1541742-1-maninder1.s@samsung.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0630560dd79f` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** Its UML vector driver can panic during ordinary
-interface bring-up because it takes a lock through a queue pointer that
-the selected transport deliberately leaves NULL. The patch applies
-without edits, preserves locking for allocated queues, and passed 24
-focused test cases. [Local queue allocation and interface bring-
-up](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1217)
+**Backport `5b5df6678080` to the checked-out Linux v7.3.6 tree.** Its
+UML wait-channel walker can read a task’s kernel stack after the stack
+has been released. The author reported an eight-byte invalid read under
+KASAN. The patch applies cleanly, builds for 64-bit UML, and passed a
+focused test of reference handling on all four return paths.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `um: vector`. Action `avoid`. The stated
-  intent is to prevent a NULL queue dereference when UML uses legacy
-  receive.
-- **1.2 Record:** The commit has four trailers, in order: `Signed-off-
-  by: Henry Barreto <me@henrybarreto.dev>`, `Acked-By: Anton Ivanov
-  <anton.ivanov@cambridgegreys.com>`, `Link: https://patch.msgid.link/20
-  260527213524.45903-1-contato@henrybarreto.dev`, and `Signed-off-by:
-  Johannes Berg <johannes.berg@intel.com>`. The original email also had
-  a `Fixes:` trailer naming `612a8c8e0b43`. The committed message has no
-  `Reported-by:` or `Tested-by:` trailer. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
-- **1.3 Record:** The author reports a panic in `_raw_spin_lock()`
-  during `vector_net_open()`. TAP uses legacy buffers, but stats reset
-  assumes both queue objects exist. Polling makes the same assumption
-  about RX. The message names the faulting function and gives no full
-  trace or affected release. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
-- **1.4 Record:** This is an explicit crash fix. Both the message and
-  the changed expressions identify the invalid access.
+- **1.1 Record:** The subsystem is `um`, the action is “take reference,”
+  and the intent is to keep another task’s kernel stack alive while
+  reading its wait channel.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Maninder Singh <maninder1.s@samsung.com>`, `Link: http
+  s://patch.msgid.link/20260429060755.1541742-1-
+  maninder1.s@samsung.com`, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. The original submission also carried
+  `Fixes: 2f681ba4b352 ("um: move thread info into task")`. [Original
+  submission](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.3 Record:** The author manually reproduced a race and reported
+  `KASAN: vmalloc-out-of-bounds` in `__get_wchan`, an eight-byte read by
+  `cat/25`. The stated cause is the separate lifetime of the kernel
+  stack under `THREAD_INFO_IN_TASK`. The report gives no affected
+  release number. [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.4 Record:** This is an explicit memory-safety fix. The message
+  identifies both the missing lifetime guarantee and an observed invalid
+  read.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `arch/um/drivers/vector_kern.c`, with 18
-  insertions and 8 deletions across two existing functions.
-- **2.2 Record:** In `vector_reset_stats()`, the first diff hunk guards
-  RX lock/unlock and TX lock acquisition. The second guards TX unlock.
-  All counter resets still execute. The third hunk moves the RX lock
-  pair inside the vector branch of `vector_poll()`, leaving legacy RX
-  free to run without a queue. [Stats reset](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:106) · [Poll](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1160)
-- **2.3 Record:** The bug is a NULL-pointer dereference on a normal
-  path. Queue absence is intentional for some transports. Neither
-  allocation failure nor a timing race is required.
-- **2.4 Record:** The guards are independent, which matters for hybrid
-  transport: it can have an RX queue and no TX queue. Vector RX still
-  holds the same lock across `vector_mmsg_rx()`. The patch adds no lock
-  ordering or public interface. [Transport selection](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:207)
+- **2.1 Record:** `arch/um/kernel/process.c` is the only changed file,
+  with 18 insertions and 5 deletions. The existing `__get_wchan()`
+  becomes a wrapper around a new file-local `___get_wchan()`.
+- **2.2 Record:** The first hunk moves the existing walk into the
+  private helper and removes its raw stack-pointer NULL check. The
+  second hunk acquires a stack reference before calling the helper,
+  returns zero if acquisition fails, and releases the reference after
+  the helper returns. This covers a successful lookup, an exhausted
+  scan, and an out-of-range saved stack pointer.
+- **2.3 Record:** The bug is a stack-lifetime race. `task_stack_page()`
+  reads `task->stack`. A nonzero value establishes no ownership.
+  `try_get_task_stack()` increments the reference count only while it is
+  nonzero, and `put_task_stack()` releases the stack on the final
+  decrement. [Stack-reference helpers](/home/sasha/linux-
+  cve/include/linux/sched/task_stack.h:69) · [Release
+  implementation](/home/sasha/linux-cve/kernel/fork.c:517)
+- **2.4 Record:** Every successful acquisition reaches exactly one
+  release, including when the private helper returns early. The stack
+  bounds, symbol-selection logic, public function signature, and zero-
+  result convention are preserved. The main runtime cost is one
+  reference acquisition and release per successful pin.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Line blame and the introducing diff identify
-  `612a8c8e0b43` (`um: vector: Replace locks guarding queue depth with
-  atomics`) as the source of all three unconditional lock acquisitions.
-  It is an ancestor of HEAD and v6.12-rc1, and absent from v6.11. The
-  regression first shipped in v6.12.
-- **3.2 Record:** The original email’s `Fixes:` target agrees with
-  blame. That commit reused queue head locks for statistics and put the
-  RX lock around both receive modes. The optional queue allocations
-  predate it.
-- **3.3 Record:** Local file history includes `671cd5eed9db3` for NAPI
-  budget accounting and `af421e9aed392` for a use-after-free inside
-  vector receive. Both leave the legacy-mode lock accesses in place.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Henry Barreto’s sole `arch/um` match through the candidate commit. The
-  local `MAINTAINERS` entry lists Ivanov and Berg as UML maintainers.
-  [UML maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite was identified. The functions, option
-  bits, queue members, and locks used by the patch all exist locally.
-  The submission was a standalone patch.
+- **3.1 Record:** Blame traces the walker and raw pointer check to
+  `c11274655558` (“uml: implement get_wchan”), first released in
+  v2.6.25. The relevant lifetime change came later: `2f681ba4b352` made
+  UML select `THREAD_INFO_IN_TASK`, first appearing in v6.13-rc1. It is
+  an ancestor of local `HEAD`. [UML configuration](/home/sasha/linux-
+  cve/arch/um/Kconfig:45)
+- **3.2 Record:** Although the committed message omits `Fixes:`, I
+  checked the target named in the submission. Its diff adds the UML
+  Kconfig selection. Eight subsequent local commits touched `process.c`,
+  including initial SMP support. The local walker still has the original
+  unpinned read. [Local walker](/home/sasha/linux-
+  cve/arch/um/kernel/process.c:279)
+- **3.3 Record:** File history identifies `42a20f86dc19` as the earlier
+  scheduler wrapper that keeps a task blocked while inspecting it. That
+  wrapper checks scheduler state under `p->pi_lock`. Stack ownership is
+  handled separately. The candidate was posted as `[PATCH 1/1]`.
+  [Scheduler wrapper](/home/sasha/linux-cve/kernel/sched/core.c:2166)
+- **3.4 Record:** The scoped author search found no earlier Maninder
+  Singh commit under `arch/um` in local `HEAD`. Johannes Berg, who
+  committed and signed off the fix, is a listed UML maintainer. [UML
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** Both reference helpers and the required header are
+  present locally. The Kconfig help explicitly calls for using this pair
+  in `get_wchan()`. The build confirmed that the candidate needs no
+  prerequisite patch. [Kconfig contract](/home/sasha/linux-
+  cve/init/Kconfig:214)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1, posted May 27, 2026. Berg questioned whether TAP was
-  still used. Ivanov confirmed the regression, explained that disabling
-  vector I/O also reaches the code, and acked the fix. The seven-message
-  thread contained no NAK or reviewer request for stable. [Original
-  thread](https://lore.kernel.org/linux-
-  um/20260527213524.45903-1-contato@henrybarreto.dev/T/)
-- **4.2 Record:** `b4 dig -w` listed UML maintainers Richard Weinberger,
-  Anton Ivanov, and Johannes Berg, plus Tiwei Bie, `linux-um`, and
-  `linux-kernel`. Ivanov’s acknowledgement is recorded in the commit.
-  [Submission recipients](https://lists.openwall.net/linux-
-  kernel/2026/05/27/2105)
-- **4.3 Record:** In April, Michael Bommarito independently reported TAP
-  panics on UML with SMP or lock debugging and a successful boot with
-  his broader fix. That corroborates the failure. His boot test covered
-  a different patch. The number of affected installations is unknown.
-  [Independent report and test](https://www.mail-archive.com/linux-
-  um%40lists.infradead.org/msg08782.html)
-- **4.4 Record:** The April proposal also changed two ethtool callbacks.
-  Berg asked about statistics consistency and allocation failures in
-  that discussion. Those additional changes are outside this candidate
-  and are unnecessary for its open and poll fixes. [April
-  review](https://lore.kernel.org/linux-
-  um/2fd57f98e3149ba56c83994a9181e92a0104cfe3.camel@sipsolutions.net/)
-- **4.5 Record:** The April proposal explicitly copied stable. I
-  verified its three-message thread. The exact-subject stable-archive
-  query for the May candidate returned a server error, so separate
-  stable discussion of this exact patch remains unverified. [April
-  stable thread](https://lore.kernel.org/stable/20260410203028.3717914-
-  1-michael.bommarito@gmail.com/T/)
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found one version, dated April 29, 2026. The retrieved
+  thread contained the submission alone, with no reviewer objection,
+  requested revision, or stable nomination. [Patch thread](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that all three listed UML
+  maintainers—Richard Weinberger, Anton Ivanov, and Johannes Berg—were
+  recipients, along with `linux-um` and `linux-kernel`. Berg’s sign-off
+  is verified. The commit has no `Reviewed-by:` or `Tested-by:` trailer.
+- **4.3 Record:** The author’s submission is the bug report found by the
+  UML archive search. It documents one manual KASAN reproduction. The
+  number of affected users and frequency in production are unknown.
+  [Archived report](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.4 Record:** The `[PATCH 1/1]` submission, revision search, and
+  author/subject search identified a standalone change.
+- **4.5 Record:** The stable archive mirror returned no exact-subject
+  match. A broader symptom search found older release-summary messages.
+  I found no stable-specific technical objection or nomination for this
+  change.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are `vector_reset_stats()` and
-  `vector_poll()`.
-- **5.2 Record:** `vector_net_open()` is the sole direct caller of stats
-  reset. It also registers `vector_poll()` as the NAPI callback. Open
-  schedules an initial poll, and the driver's RX interrupt handler also
-  schedules NAPI. [Open and registration](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1246) · [RX
-  interrupt](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1076)
-- **5.3 Record:** Stats reset takes the locks and writes counters. Poll
-  conditionally calls `vector_send()`, selects `vector_mmsg_rx()` or
-  `vector_legacy_rx()`, then accounts for work. Legacy RX uses
-  `uml_vector_recvmsg()` and its header buffer. [Legacy
-  RX](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:827)
-- **5.4 Record:** An administrative interface-up request reaches
-  `__dev_open()`, the driver’s `ndo_open`, and stats reset. The driver
-  then schedules NAPI itself, so the poll fix matters even before a
-  subsequent receive interrupt. [Network core](/home/sasha/linux-
-  cve/net/core/dev.c:9892) · [Driver open](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1290)
-- **5.5 Record:** Two sibling callbacks still assume queues exist.
-  `vector_get_ringparam()` reads queue depths, and
-  `vector_get_ethtool_stats()` takes both locks. These are separate
-  remaining defects. [Ring parameters](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1420) · [Ethtool
-  statistics](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1460)
+- **5.1 Record:** The affected functions are the architecture entry
+  point `__get_wchan()` and its new private stack walker
+  `___get_wchan()`.
+- **5.2 Record:** Generic `get_wchan()` calls the architecture entry
+  point. It excludes the current task and checks that the target is
+  neither running nor waking and is off the run queue. Its local procfs
+  caller is `proc_pid_wchan()`. The new private helper has one caller.
+  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:2166) ·
+  [Procfs](/home/sasha/linux-cve/fs/proc/base.c:413)
+- **5.3 Record:** The walker reads the saved stack pointer and scans
+  stack words using `in_sched_functions()` and `kernel_text_address()`.
+  On the release side, `finish_task_switch()` calls
+  `put_task_stack(prev)` for a dead task. The generic wait-channel state
+  test permits an off-runqueue `TASK_DEAD` task, so holding the task
+  reference and scheduler lock leaves a genuine gap in stack ownership.
+  [Walker](/home/sasha/linux-cve/arch/um/kernel/process.c:284) ·
+  [Scheduler release](/home/sasha/linux-cve/kernel/sched/core.c:5422)
+- **5.4 Record:** A permitted `/proc/<pid>/wchan` read reaches
+  `proc_single_show()`, `proc_pid_wchan()`, generic `get_wchan()`, and
+  the UML walker. `proc_single_show()` holds a `task_struct` reference
+  across the callback. `proc_pid_wchan()` checks
+  `PTRACE_MODE_READ_FSCREDS`. This is reachable from ordinary process
+  context. [Procfs task reference](/home/sasha/linux-
+  cve/fs/proc/base.c:781) · [Access check](/home/sasha/linux-
+  cve/fs/proc/base.c:423)
+- **5.5 Record:** The local x86, arm64, and RISC-V wait-channel
+  implementations already use the same acquire/walk/release pattern.
+  [x86](/home/sasha/linux-cve/arch/x86/kernel/process.c:1041) ·
+  [arm64](/home/sasha/linux-cve/arch/arm64/kernel/process.c:813) ·
+  [RISC-V](/home/sasha/linux-cve/arch/riscv/kernel/stacktrace.c:168)
 
-### Phase 6 — Checked-out tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. The unconditional accesses are present at local lines
-  114, 126, and 1169. [Stats locks](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:114) · [Poll
-  lock](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1169)
-- **6.2 Record:** `git apply --check --verbose` passed. The poll hunk
-  had a two-line offset. Comparing the candidate’s parent with HEAD
-  showed differences only in queue destruction and MAC-address setup. No
-  backport adjustment is needed.
-- **6.3 Record:** Local history and direct inspection found no
-  equivalent fix. The earlier legacy-RX error-handling change
-  `d47761db97d35` deals with a closed connection.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both the UML Kconfig
+  selection and the unpinned walker are present.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+  code](/home/sasha/linux-cve/arch/um/kernel/process.c:279)
+- **6.2 Record:** The entire local `process.c` blob matches the patch
+  preimage, `63b38a3f73f78`. `git apply --check --verbose` succeeded.
+  The patched object compiled with the local tree’s 64-bit UML
+  `defconfig`. No adaptation is needed.
+- **6.3 Record:** The local source, scheduler wrapper, and path-limited
+  history show no equivalent fix. The procfs reader still reaches the
+  unpinned walk.
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in scope. This is the User-Mode Linux
-  vector network driver, built under `CONFIG_UML_NET_VECTOR`.
-  [Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
-- **7.2 Record:** UML is actively maintained. Its local 20-commit
-  history includes scheduler-yield, host compatibility, and networking
-  fixes. The vector driver has also received NAPI and receive-buffer
-  fixes.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to User-Mode Linux architecture code.
+- **7.2 Record:** The last 20 `arch/um` commits show active maintenance,
+  including time-travel scheduling and vector-driver fixes. The scoped
+  file history and blame establish the age of this particular walker
+  independently of that activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users run UML guests with this driver and a
-  transport configuration that omits a queue. TAP omits both. Default
-  hybrid omits TX. Disabling vector I/O also reaches legacy handling.
-  [Option decoding](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:220)
-- **8.2 Record:** The bad access is on routine bring-up once transport
-  setup succeeds. An administrative link-state change requires
-  `CAP_NET_ADMIN` in the relevant namespace. No unprivileged trigger for
-  the reported bring-up panic was established. [Rtnetlink permission
-  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
-- **8.3 Record:** **CRITICAL for the affected guest.** The reported
-  outcome is a UML kernel panic during network setup. The April report
-  independently documents the panic under multiple locking
-  configurations. [Bug report](https://www.mail-archive.com/linux-
-  um%40lists.infradead.org/msg08782.html)
-- **8.4 Record:** **High benefit for affected guests, low regression
-  risk.** The patch removes the invalid accesses while preserving queue-
-  backed RX locking. All 24 focused cases passed across four RX/TX queue
-  combinations. The tests used mocked locks, receive/send operations,
-  and NAPI. A full UML boot with this exact backport remains unverified.
+- **8.1 Record:** The affected population is UML guest users. The
+  verified userspace path uses procfs and `CONFIG_KALLSYMS`. Both were
+  enabled in the UML configuration used for the build.
+- **8.2 Record:** The timing condition is a permitted wait-channel read
+  overlapping release of the target’s stack. An unprivileged reader can
+  reach the lookup when the procfs and ptrace checks permit access. The
+  author demonstrated the race manually. Its natural frequency is
+  unverified. [Ptrace permissions](/home/sasha/linux-
+  cve/kernel/ptrace.c:305) · [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **8.3 Record:** **HIGH** severity for the affected guest. KASAN
+  observed an invalid kernel-memory read. The published report does not
+  establish a panic, disclosure, or privilege escalation.
+- **8.4 Record:** **High benefit for affected UML users, low regression
+  risk.** The patch closes the observed lifetime gap with an existing
+  API. A focused test of the compiled function verified that failed
+  acquisition skips the walk and that all three acquired paths restore
+  the reference count.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The local defect, independent panic report, maintainer
-  acknowledgement, clean application, and focused test support
-  backporting. The limits are the driver-specific population, the two
-  outstanding ethtool paths, and the absence of a verified guest boot
-  with this exact patch.
-- **9.2 Record:** The six requested checks are assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
+- **9.1 Record:** Evidence for backporting includes the KASAN report,
+  confirmed local lifetime mismatch, documented helper contract,
+  matching architecture precedents, exact preimage, clean build, and
+  passing control-flow test. The limiting evidence is the UML-specific
+  reach and the absence of a post-fix KASAN run in a booted guest. No
+  missing dependency or conflicting local change was found.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Guards match queue allocation.
-  All 24 focused cases passed. |
-  | Real user-visible bug | PASS | Independently reported failure during
-  interface bring-up. |
-  | Important issue | PASS | UML guest kernel panic. |
-  | Small and contained | PASS | One driver file, two functions, +18/−8.
-  |
-  | No new feature or API | PASS | Changes only the conditions for
-  taking existing locks. |
-  | Applies to this tree | PASS | Exact upstream diff passed `git apply
-  --check`. |
+  | Obviously correct and tested | PASS | Balanced ownership by
+  inspection, successful UML build, four return paths exercised |
+  | Real user-reachable bug | PASS | Procfs call chain and author-
+  reported KASAN read |
+  | Important issue | PASS | Kernel stack memory-safety violation |
+  | Small and contained | PASS | One architecture file, 18 additions and
+  5 deletions |
+  | No new feature or API | PASS | Existing entry point and return
+  convention preserved |
+  | Applies to this tree | PASS | Identical preimage, clean apply check,
+  successful object build |
 
-- **9.3 Record:** No exception is needed. This qualifies as a crash fix.
-- **9.4 Record:** The candidate fixes two reachable panic sites in
-  v7.3.6 and can be backported unchanged.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a runtime memory-safety fix.
+- **9.4 Record:** The technical evidence supports applying the candidate
+  unchanged to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked repository root, HEAD, `git describe`, and Makefile. Read
-the upstream commit and compared its trailers with the original email.
-The project had no memory index. Initial sandbox reads failed because
-`/tmp` had exhausted its inodes. Retried successfully with approved
-commands. |
-| 2 | Compared the before/after blobs and commit diff. Confirmed the
-counts, three hunks, counter assignments, and lock placement. |
-| 3 | Used line-limited blame, `git show`, release-tag ancestry checks,
-and path-limited file, author, and subject history. Verified the
-introducing commit, first release, local ancestry, and unrelated
-intervening fixes. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the seven-
-message May thread and retrieved the three-message April thread with `b4
-mbox`. Direct Lore fetches failed. Archive mirrors corroborated the
-reports. The initialized b4 stable-list search found the April thread
-and returned an error for the May query. |
-| 5 | Traced callers and callbacks with `git grep`, `rg`, and source
-inspection. Checked transport flags, queue allocation, legacy receive,
-NAPI registration and scheduling, and both ethtool callbacks. |
-| 6 | Compared the worktree driver blob with HEAD and the candidate
-parent with HEAD. Checked ancestry, ran the clean-application check, and
-verified the tracked driver was unmodified after testing. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, the UML
-networking guide, and the path-limited UML history. |
-| 8 | Traced the interface-up permission check. Applied the exact diff
-to a temporary copy of the HEAD driver and compiled the two changed
-functions with UBSan. After redirecting temporary files away from the
-full `/tmp`, all 24 cases passed assertions for stats reset, lock
-balance, dispatch, and poll accounting. |
-| 9 | Checked the local stable rules against the verified scope,
-severity, test results, and applicability. Full-guest testing of this
-exact backport and deployment prevalence remain unverified. |
+| 1 | Located the exact subject in path-limited upstream history, read
+the commit with `git show`, and parsed its trailers. Compared the
+committed text with the original email to verify the submission-only
+`Fixes:` line. |
+| 2 | Checked the full diff and `--numstat`, read both hunks, and
+inspected the helper definitions and final-release implementation.
+Confirmed one changed file and balanced ownership. |
+| 3 | Blamed the walker and Kconfig selection, inspected the introducing
+commits, and checked release boundaries and local ancestry with `git
+merge-base --is-ancestor`. Reviewed file history, intervening changes,
+author history, function-name history, and `MAINTAINERS`. The initial
+subject search on `master` and `HEAD` had no match. The path-limited
+`origin/master` search found the candidate. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the matched
+message and checked original, related, bug-report, and stable-list
+searches. Direct lore HTTP requests returned 403 and web fetches failed.
+The public archive mirror supplied the original message and search
+results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads of
+procfs, ptrace, scheduler, stack helpers, and UML code to trace access
+and release. Compared three sibling architectures. |
+| 6 | Checked the HEAD tag, Makefile, file identity, working-tree diff,
+related history, and `git apply --check`. The sandbox initially
+exhausted `/tmp` inodes. An initial disposable build attempt hit the
+same limit in `patch`. Retrying with temporary files inside the
+disposable workspace directory succeeded. |
+| 7 | Read the UML `MAINTAINERS` entry and the last 20 subsystem commits
+to verify ownership, scope, and activity. |
+| 8 | Built the patched `arch/um/kernel/process.o` with `ARCH=um`,
+`SUBARCH=x86_64`, and `defconfig`. Linked the compiled function to a
+controlled fixture with stand-ins for symbol classification and stack
+release. It passed unavailable-stack, symbol-found, exhausted-scan, and
+below-base cases, checking return values and reference balance. A
+booted-guest post-fix KASAN run, production frequency, and wider impact
+remain unverified. |
+| 9 | Compared the verified findings with the checkout’s stable rules.
+The decision rests on the observed invalid read, the local ownership
+gap, and the tested patch. |
 
 **YES**
 
- arch/um/drivers/vector_kern.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ arch/um/kernel/process.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index 8a70b3a625537..c36858dac417a 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -111,19 +111,26 @@ static void vector_reset_stats(struct vector_private *vp)
- 	 * in vector_poll.
- 	 */
+diff --git a/arch/um/kernel/process.c b/arch/um/kernel/process.c
+index 63b38a3f73f78..dfca9e0aeec9c 100644
+--- a/arch/um/kernel/process.c
++++ b/arch/um/kernel/process.c
+@@ -276,16 +276,12 @@ unsigned long arch_align_stack(unsigned long sp)
+ }
+ #endif
  
--	spin_lock(&vp->rx_queue->head_lock);
-+	if (vp->rx_queue)
-+		spin_lock(&vp->rx_queue->head_lock);
-+
- 	vp->estats.rx_queue_max = 0;
- 	vp->estats.rx_queue_running_average = 0;
- 	vp->estats.rx_encaps_errors = 0;
- 	vp->estats.sg_ok = 0;
- 	vp->estats.sg_linearized = 0;
--	spin_unlock(&vp->rx_queue->head_lock);
-+
-+	if (vp->rx_queue)
-+		spin_unlock(&vp->rx_queue->head_lock);
-+
+-unsigned long __get_wchan(struct task_struct *p)
++static unsigned long ___get_wchan(struct task_struct *p)
+ {
+ 	unsigned long stack_page, sp, ip;
+ 	bool seen_sched = 0;
  
- 	/* TX stats are modified with TX head_lock held
- 	 * in vector_send.
- 	 */
+ 	stack_page = (unsigned long) task_stack_page(p);
+-	/* Bail if the process has no kernel stack for some reason */
+-	if (stack_page == 0)
+-		return 0;
+-
+ 	sp = p->thread.switch_buf->JB_SP;
+ 	/*
+ 	 * Bail if the stack pointer is below the bottom of the kernel
+@@ -306,4 +302,21 @@ unsigned long __get_wchan(struct task_struct *p)
+ 	}
  
--	spin_lock(&vp->tx_queue->head_lock);
-+	if (vp->tx_queue)
-+		spin_lock(&vp->tx_queue->head_lock);
+ 	return 0;
 +
- 	vp->estats.tx_timeout_count = 0;
- 	vp->estats.tx_restart_queue = 0;
- 	vp->estats.tx_kicks = 0;
-@@ -131,7 +138,10 @@ static void vector_reset_stats(struct vector_private *vp)
- 	vp->estats.tx_flow_control_xoff = 0;
- 	vp->estats.tx_queue_max = 0;
- 	vp->estats.tx_queue_running_average = 0;
--	spin_unlock(&vp->tx_queue->head_lock);
++}
 +
-+	if (vp->tx_queue)
-+		spin_unlock(&vp->tx_queue->head_lock);
++unsigned long __get_wchan(struct task_struct *p)
++{
++	unsigned long ret;
++
++	/* Bail if the process has no kernel stack for some reason */
++	if (!try_get_task_stack(p))
++		return 0;
++
++	ret = ___get_wchan(p);
++
++	put_task_stack(p);
++
++	return ret;
 +
  }
- 
- static int get_mtu(struct arglist *def)
-@@ -1166,15 +1176,15 @@ static int vector_poll(struct napi_struct *napi, int budget)
- 
- 	if ((vp->options & VECTOR_TX) != 0)
- 		tx_enqueued = (vector_send(vp->tx_queue) > 0);
--	spin_lock(&vp->rx_queue->head_lock);
--	if ((vp->options & VECTOR_RX) > 0)
-+	if ((vp->options & VECTOR_RX) > 0) {
-+		spin_lock(&vp->rx_queue->head_lock);
- 		err = vector_mmsg_rx(vp, budget);
--	else {
-+		spin_unlock(&vp->rx_queue->head_lock);
-+	} else {
- 		err = vector_legacy_rx(vp);
- 		if (err > 0)
- 			err = 1;
- 	}
--	spin_unlock(&vp->rx_queue->head_lock);
- 	if (err > 0)
- 		work_done += err;
- 
 -- 
 2.53.0
 
