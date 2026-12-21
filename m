@@ -2,52 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCD9606CB68
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE3460ED4B2
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aFA2PlrR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qjinq6pd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cbB/unpE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEnK9Xqy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mwDl8m25C7YHMBPvMQ+W54s1UslvdsoxYAtDW0rZ0x0=; b=aFA2PlrRdx7uT5
-	8O+6Vv/3PDC/RtkJrNTwGUvXqde/xRD1wXwN27ubu5nDXkROJ0bZu2YkKfcnwwVdP9cTd+iFR2vOB
-	7rqFuODqndFGdcfv3FNNp94rW/JLMYlvMC6Ya8LRgwMj+JXiB1gX4ls3/RMs2b9353KxgKAuK0YGl
-	jwQi351e9rgYIrnNxYg8QISCcnMvAxUw2VYZO1TOgxuDOis/PrZoEGL8Vrh3ayuv5E7DROkniUwxH
-	xiuinbSlxjteF4RL/BTmAPmqKThPRXhmaUDmwinqO+AhKrosMXHaTdbJ4c0n9KcPmR8NUIRb/5sXo
-	wLfMQ7Cqr6jREaJPIs1w==;
+	List-Owner; bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=; b=cbB/unpEyWYIdX
+	o9XlFDKY+5Y/OjAukFYTnH0YR0ZYPVSjbRcK++lQu49Rwf2Nh7fLH2OkliOahnltajzwvP/f9aL3h
+	Ii+OEkRkU4MQN4I/NnwtaFfdKid/pZqLL4eiv9ja7zkOfxTIn/LsgHJmJQSgn+DX4O7r8qO0gtdZS
+	obWrZX8VoAS2zRe2sAN6nMnot4J/Hi1o8l8T/42z6wsr4mgZejdh7DJPYLXlSrF7dv6Ygl81fSnMm
+	6A/wDwpHmemMcI25YNa3g2kzZQKjCq38hwIdTv3r76nnz9NZXsGOg6EocqncdB08pOFd8XdWkYo4P
+	jYdp7+afIDwwrFkwrltA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh6W-00000008gtS-0i8o;
-	Mon, 21 Dec 2026 17:23:20 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhCI-00000008iib-48BY;
+	Mon, 21 Dec 2026 17:29:18 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh6T-00000008gs2-334L
+	id 1xfhCH-00000008ihp-2zaZ
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:23:18 +0000
+	Mon, 21 Dec 2026 17:29:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6BDC9435A7;
-	Mon, 21 Dec 2026 17:23:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2073E1F000DB;
-	Mon, 21 Dec 2026 17:23:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5DB8E40A2F;
+	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330181F008B4;
+	Mon, 21 Dec 2026 17:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873797;
-	bh=mwDl8m25C7YHMBPvMQ+W54s1UslvdsoxYAtDW0rZ0x0=;
+	s=k20260515; t=1797874157;
+	bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qjinq6pdaNBMa9b53Ej4VyZns+RzhH5MYrL3rCo0/OmIKrEUTktYsinVN2lk6htly
-	 SPoYzbZ+e5viZ56j5H/yWrKpygP19dCdlWha9Z1iiGTK+jNLas5Lfk3xeqrqP2aoCq
-	 DuB2gAFGbVVdsexgly6JkgsvGF524Dor+imzCRiDHGlZct+s7CtXAP07UCZkxiEiNi
-	 mE7mIj9Nt+S+kUURl9hRKIJfqBiDuIO/2bvL2FIrTyqfEQm6rkXzN57MCd4OfwSsu2
-	 x/qTA0UH4xHnkGqq7xxueL1LNrLjbJgMgB3b8dc/7M8TqE19jJJNZGkCTvCOWk3QTq
-	 4kp39lwHcvqzQ==
+	b=eEnK9XqyPjILknZIsnmxJOvTgGQ3b8wequqCSbyyMIR8HbY7yZQjRMlzPC0cq9Vsd
+	 YvtNVtJ5h5hr8odrDjt/MFz/GC4UEgY+Ddw8bEvQ8PvoOrgaOKh2kkKrPQTE4XMzaI
+	 ZBBcvSFxo517SsqsSyTtlsTXjlN+SUN4I8MAOjPc7E4m8AvWjNUptOlltdtrlvqv4z
+	 NJDauRjIKKkY+BgjwBHnidAiYJyNrYBVAw8sTeWjGDnb56swW1VzbAr3/qW572WYc3
+	 we587jXZ/bC/koV05zp87Yjps5d0neSIOWh1K46tb6VO3KLSkQ08ZJzh4MTcxEh1Wp
+	 EZBCiewI8NviQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Zigit Zo <zig@iorw.io>,
+Cc: Shengzhuo Wei <me@cherr.cc>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	richard@nod.at,
@@ -55,9 +54,9 @@ Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] rust: arch/um: Fix loading Rust modules
-Date: Mon, 21 Dec 2026 11:54:02 -0500
-Message-ID: <20261221171316.1184659-327-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: Fix out-of-bounds read in mconsole_log()
+Date: Mon, 21 Dec 2026 11:57:04 -0500
+Message-ID: <20261221171316.1184659-509-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,6 +65,7 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,368 +77,344 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+From: Shengzhuo Wei <me@cherr.cc>
 
-[ Upstream commit b2010b3a0dbe7da9a1bccce1a78440f8083c69b7 ]
+[ Upstream commit af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08 ]
 
-Rust modules fail to load on x86_64 UML:
+mconsole_parse() matches the 3-byte prefix "log", but mconsole_log()
+skips strlen("log ") = 4 bytes, advancing ptr past the NUL terminator
+when a client sends "log" without a trailing space.
 
-  # insmod rnull_mod.ko
-  subarch: rnull_mod: Unknown rela relocation: 9
-  insmod: can't insert 'rnull_mod.ko': invalid module format
+The length then comes from req->len, the raw recvfrom() count, instead
+of req->request.len, so printk() reads up to req->len - 4 bytes of
+stale data from a previous request left in the static mc_request
+buffer, leaking it to the kernel log.
 
-arch/um/Makefile adds -Crelocation-model=pie to KBUILD_RUSTFLAGS. This
-comes after -Crelocation-model=static in the top-level Makefile, so all
-Rust code on UML, both built-in code and modules, is built as PIE. In
-PIE mode, rustc accesses statics in other crates through the GOT and
-emits R_X86_64_GOTPCREL (9) relocations. UML uses the x86 module loader,
-and it does not handle them.
+Use req->cmd->command for the actual command length, add skip_spaces(),
+use req->request.len, and guard against non-positive length.
 
-Remove the flag. Rust code, both built-in code and modules, then uses
-the static relocation model, the same as C code.
-
-Modules still fail to load with a larger mem=, such as mem=512M,
-because Rust code uses the small code model while C code uses
--mcmodel=large. This is a separate problem.
-
-Tested with clang 20 and rustc 1.90: vmlinux builds and boots, and
-rnull_mod.ko loads with mem=32M.
-
-Reported-by: Zigit Zo <zig@iorw.io>
-Link: https://lore.kernel.org/rust-for-linux/62F5EEA0B866E9E0+20240903130606.292935-1-zig@iorw.io/
-Assisted-by: LLM
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Link: https://patch.msgid.link/20261004121230.373216-1-tomo@flapping.org
+Signed-off-by: Shengzhuo Wei <me@cherr.cc>
+Link: https://patch.msgid.link/20260425-mconsole-oob-read-leak-v1-1-7d46e5892c5c@cherr.cc
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The pie relocation flag in this 7.3 tree makes every Rust module on
-x86_64 User-Mode Linux fail to load. Removing it is a one-line fix, the
-reason that flag existed is already gone from this tree, and the UML
-maintainer took the change.
+**Backport `af20aad1ddce` to the checked-out Linux v7.3.6 tree.** Its
+UML management console can write bytes from an earlier request into the
+guest kernel log. The upstream patch applies cleanly, the patched UML
+object compiles, and seven focused handler tests passed. The fix needs
+no prerequisite commit. [Local log handler](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_kern.c:115) · [Upstream commit](https://git
+.kernel.org/linus/af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [rust / arch/um] [Fix] [Rust modules fail to load
-on x86_64 UML because `-Crelocation-model=pie` emits `R_X86_64_GOTPCREL`
-relocations the module loader rejects].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `um: mconsole`. Action `Fix`. The stated
+intent is to prevent an out-of-bounds read in `mconsole_log()`. |
+| 1.2 Tags | The committed message has three trailers, in order.
+`Signed-off-by: Shengzhuo Wei <me@cherr.cc>`, `Link:
+https://patch.msgid.link/20260425-mconsole-oob-read-
+leak-v1-1-7d46e5892c5c@cherr.cc`, and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. The original email also carried a `Fixes:`
+trailer, examined in Phase 3. |
+| 1.3 Body | The parser accepts the three-character command `log`. The
+old handler assumes a fourth character and uses the entire datagram
+length to bound the print. On an argument-free request, it can start
+beyond the current command’s terminator and print stale bytes. The
+stated destination is the UML kernel log. The message gives no affected
+release, crash trace, or observed incident count. |
+| 1.4 Hidden fix | The subject explicitly identifies the memory-read
+error, and the body identifies the user-visible consequence. |
 
-**Step 1.2.** Tags present:
-- Reported-by: Zigit Zo <zig@iorw.io>
-- Link: https://lore.kernel.org/rust-for-
-  linux/62F5EEA0B866E9E0+20240903130606.292935-1-zig@iorw.io/ (original
-  report, September 2024)
-- Assisted-by: LLM
-- Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-- Link:
-  https://patch.msgid.link/20261004121230.373216-1-tomo@flapping.org
-- Signed-off-by: Johannes Berg <johannes.berg@intel.com> (UML
-  maintainer)
-- No Fixes: tag and no Cc: stable. That absence is expected for a commit
-  under review.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: Rust `insmod` fails with `Unknown rela relocation:
-9` and `invalid module format`. `arch/um/Makefile` appends
-`-Crelocation-model=pie` after the top-level `-Crelocation-
-model=static`, so all UML Rust code is PIE. PIE rustc emits
-`R_X86_64_GOTPCREL` (type 9) for cross-crate statics. UML uses the x86
-module loader, which does not handle that type. The author also says
-modules still fail with a large `mem=` (for example `mem=512M`) because
-Rust stays on the small code model while C uses `-mcmodel=large`. That
-is called out as a separate problem. Tested with clang 20 and rustc
-1.90: vmlinux builds and boots, and `rnull_mod.ko` loads with `mem=32M`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`. One hunk
+in `mconsole_log()`, with 5 insertions and 3 deletions. |
+| 2.2 Code flow | On the normal request path, the handler now advances
+by the registered command’s length, skips whitespace, and computes the
+remaining length from `req->request.len`. It calls `printk()` only for a
+positive remainder. Every request still receives the empty success
+reply. |
+| 2.3 Mechanism | This is a read beyond the **current payload**. The
+interrupt handler reuses a static request object. The receiver
+terminates the command at its declared length, but the old handler can
+step past that terminator. Its print precision then includes bytes
+counted by `recvfrom()` outside the command text. That suffices to
+explain disclosure of prior request data. |
+| 2.4 Quality and risk | The receiver already bounds the declared length
+and inserts the terminator before dispatch. `skip_spaces()` stops there,
+and the positive-length guard suppresses an empty log write. One
+observable formatting change is that multiple leading separators are
+stripped. The patch introduces no allocation, locking, or wire-format
+change. |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a disguised
-cleanup.
+[Request parser and terminator](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:81) · [Request
+structures](/home/sasha/linux-cve/arch/um/drivers/mconsole.h:20) ·
+[`skip_spaces()`](/home/sasha/linux-cve/lib/string_helpers.c:846)
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1.** Record: `arch/um/Makefile` only. One line deleted:
-`KBUILD_RUSTFLAGS += -Crelocation-model=pie`. No function bodies change.
-Scope: single-file build-flag fix.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Local blame places both faulty
+calculations at `1da177e4c3f4`, the Linux 2.6.12-rc2 Git import. The
+historical repository identifies the actual mainline introduction as
+`1cded5514cb5`. The handler is absent in v2.6.9-rc1 and present in
+v2.6.9-rc2. The first final release containing it was v2.6.9. |
+| 3.2 `Fixes:` target | The submitted email names `1da177e4c3f4
+("Linux-2.6.12-rc2")`. I confirmed it is an ancestor of local `HEAD` and
+contains the faulty handler and matching parser. Later commit
+`ae2587e41254` added `KERN_WARNING` to the print and retained both
+calculations. |
+| 3.3 File history | The preceding upstream change `5bde583d13ef` bounds
+version-string formatting in the adjacent `mconsole_version()`. Local
+history also includes `1a3a6a2a035b`, which fixes stop/go handling.
+Neither supplies a dependency for this patch. |
+| 3.4 Author | The path-limited author search through the candidate
+found this as Shengzhuo Wei’s only `arch/um` commit in that history.
+Local `MAINTAINERS` lists Johannes Berg, the committer and second
+signatory, as a UML maintainer. |
+| 3.5 Dependencies | The command descriptor, declared payload length,
+and whitespace helper all exist in v7.3.6. The clean application and
+object build verify that the patch stands alone. |
 
-**Step 2.2.** Record: Before, that later flag overrode the top-level
-`-Crelocation-model=static` in `Makefile` (line 623), so built-in Rust
-and Rust modules were both PIE. After, only `static` remains, which is
-what C objects already use. The affected path is the UML Rust compile of
-both vmlinux and modules.
+[Historical introduction](https://git.kernel.org/pub/scm/linux/kernel/gi
+t/tglx/history.git/commit/?id=1cded5514cb55603df3e512ccf0ee1a998f6c8b1)
+· [Original submission](https://lore.kernel.org/all/20260425-mconsole-
+oob-read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [UML
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
 
-**Step 2.3.** Record: Logic/correctness fix in the build. PIE codegen
-produces relocation type 9. The x86 loader's `default` arm rejects
-unknown types with `-ENOEXEC`. Static codegen stops emitting that
-relocation. This is not a leak, race, refcount, or hardware-quirk
-change.
+### Phase 4 — Mailing lists
 
-**Step 2.4.** Record: The deletion is obviously the right edit for the
-stated mechanism. Regression risk is that built-in Rust might again fail
-to link, which is why the flag was added in 2023. That risk is addressed
-in Phase 3: vmlinux is already linked with `-no-pie`. The author tested
-build, boot, and `insmod`. The remaining large-`mem=` failure is pre-
-existing and not made worse.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the April 25 submission
+by patch ID. `b4 dig -a` found v1. A separate archive search found a
+June 16 resend with the same patch ID. Each retrieved thread contained
+only its submission. Neither thread recorded an objection, requested
+change, independent test, or stable nomination. |
+| 4.2 Recipients | `b4 dig -w` and the email headers identify all three
+listed UML maintainers as recipients: Richard Weinberger, Anton Ivanov,
+and Johannes Berg. The author copied `linux-um` and `linux-kernel`. Berg
+signed the commit. No `Reviewed-by:` or `Tested-by:` trailer appears. |
+| 4.3 Bug report | The commit’s link leads to the author’s patch. I
+found no independent incident report, sanitizer report, or affected-user
+count. An older report with a similar subject concerned delayed log
+output due to newline handling. |
+| 4.4 Series | Both submissions contain one patch. The resend carries
+the same code as the committed version. |
+| 4.5 Stable discussion | Public-inbox searches of `stable` for
+`mconsole_log` and for `mconsole` with `stale data` returned no matches.
+I found no stable-specific objection or nomination in those searches. |
 
-## Phase 3: Git history
+[April submission](https://lore.kernel.org/all/20260425-mconsole-oob-
+read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [June
+resend](https://lore.kernel.org/all/20260616-mconsole-oob-read-
+leak-v1-1-528d711f63fb@cherr.cc/) · [Earlier newline
+report](https://lore.kernel.org/all/401AC241.1080205@darkman.de/)
 
-**Step 3.1.** Record: The buggy line was introduced by `905a770775730`
-("rust: arch/um: Use 'pie' relocation mode under UML", 2023-02-10, David
-Gow). It is an ancestor of this tree. Blame of the surrounding Makefile
-shows the line sat between the C flags and `KBUILD_AFLAGS` until this
-change. The parent of the fix still contains `KBUILD_RUSTFLAGS +=
--Crelocation-model=pie`.
+### Phase 5 — Code semantics
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit's message
-says UML wanted PIE objects or libcore produced relocations it could not
-link. The follow-up on the list (Phase 4) ties that to clang linking
-vmlinux as PIE.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `mconsole_log()` is the only modified
+function. |
+| 5.2 Callers | The command table registers `log` as `MCONSOLE_INTR`.
+`mconsole_interrupt()` normally dispatches it directly. The command loop
+in `mconsole_stop()` can also dispatch it while UML is stopped. |
+| 5.3 Callees | The patched handler uses `strlen()`, `skip_spaces()`,
+conditional `printk()`, and `mconsole_reply()`. The kernel string
+formatter stops at NUL or at the supplied precision. |
+| 5.4 Reachability | `mconsole_init()` creates a host Unix-domain
+datagram socket and registers its read interrupt.
+`mconsole_get_request()` receives and parses the command, then dispatch
+reaches the log handler. This establishes reachability from a host-side
+management client with socket access. |
+| 5.5 Similar code | Nearby `mconsole_proc()`, `mconsole_config()`, and
+`mconsole_sysrq()` already skip the command name and then whitespace.
+The log handler was the occurrence using `req->len` for the print bound
+in this file. |
 
-**Step 3.3.** Record: `git log -S '-Crelocation-model=pie' --
-arch/um/Makefile` shows exactly two commits: the 2023 addition and this
-removal. Not part of a numbered series. Prerequisite for removing it
-safely is `846cfbeed09b4` ("um: Fix adding '-no-pie' for clang",
-2024-01-28), which is an ancestor. This tree now has
-`LINK-$(CONFIG_LD_SCRIPT_DYN) += -no-pie` at `arch/um/Makefile:118`.
-`LD_SCRIPT_DYN` defaults on unless `STATIC_LINK` is selected. Minimum
-rustc here is 1.85.0 (`scripts/min-tool-version.sh`); the patch was
-tested with 1.90. The change does not need a newer rustc feature. It
-drops an override so the existing static model applies.
+[Command table](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:15) · [Interrupt
+dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:78) ·
+[Stopped-state dispatch](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_kern.c:225) · [Socket
+initialization](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_kern.c:718) · [String
+formatter](/home/sasha/linux-cve/lib/vsprintf.c:641)
 
-**Step 3.4.** Record: FUJITA Tomonori has a run of Rust fixes in this
-tree, including UML-specific ones (`rust: bug: fix warn_on macro build
-error on UML`). Johannes Berg, a UML maintainer in `MAINTAINERS`, signed
-off and applied it.
+### Phase 6 — Local applicability
 
-**Step 3.5.** Record: No other commit is required for the deletion. The
-top-level static flag and the `-no-pie` link line are both already in
-this tree. A separate, unmerged `-Ccode-model=large` change would be
-needed to fix the large-`mem=` case. This patch does not depend on it.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
+out handler contains both the fixed four-byte skip and the raw receive-
+length calculation. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+upstream diff without adjustment. The patched local
+`arch/um/drivers/mconsole_kern.o` compiled with `ARCH=um` and
+`CONFIG_MCONSOLE=y`. |
+| 6.3 Equivalent local fix | The local handler and parser still
+implement the faulty path. Focused file-history and subject searches
+found no equivalent correction. The reviewed source files match `HEAD`.
+|
 
-## Phase 4: Mailing list
+### Phase 7 — Subsystem context
 
-**Step 4.1.** Record: `b4 dig` found one revision, v1, which is the
-applied patch:
-https://patch.msgid.link/20261004121230.373216-1-tomo@flapping.org.
-Miguel Ojeda asked whether removing the flag would revive the 2023
-libcore relocation failures from `905a77077573`. The author replied that
-those failures came from clang linking vmlinux as PIE, and that since
-`846cfbeed09b` ("um: Fix adding '-no-pie' for clang") both compilers
-pass `-no-pie`, so the Rust PIE model is no longer needed and breaks
-modules. No NAK. No Cc: stable suggestion. Johannes Berg: "I'll pick it
-up now."
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the supplied classification. This
+is the architecture-specific UML management console. `CONFIG_MCONSOLE`
+depends on `PROC_FS` and defaults on when available. |
+| 7.2 Activity | The last 20 `arch/um` changes include scheduler-
+behavior, host-build, and driver fixes. The subsystem is maintained,
+while blame shows that these particular length calculations are
+longstanding. |
 
-**Step 4.2.** Record: `b4 dig -w` recipients include the UML maintainers
-(Johannes Berg, Richard Weinberger, Anton Ivanov), Miguel Ojeda, David
-Gow (author of the original flag), `linux-um` and `rust-for-linux`.
+[UML configuration](/home/sasha/linux-cve/arch/um/Kconfig:195) ·
+[Management-console documentation](/home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:713)
 
-**Step 4.3.** Record: The 2024 report is cited and the failure text is
-quoted in the patch. Fetching that message directly from lore returned
-HTTP 403, so the report body beyond the quoted `insmod` error was not
-re-read. The quoted error matches the loader in this tree (Phase 5).
+### Phase 8 — Impact and risk
 
-**Step 4.4.** Record: Standalone v1. On 5 Nov 2026 the author noted
-Zigit Zo's 2024 `-Ccode-model=large` patch was never merged and asked if
-the missing Signed-off-by was why. Johannes said he would not remember a
-patch dropped for that mechanical reason. That follow-up is not part of
-this commit.
+| Step | Record: |
+|---|---|
+| 8.1 Population | UML instances with a working management console. The
+exposed destination is that instance’s kernel log. |
+| 8.2 Trigger and privilege | An argument-free log command reaches the
+faulty path. Disclosure depends on residual request bytes. There is no
+timing race. A non-root host user can operate UML and can reach this
+interface when socket permissions allow. Deployment permissions and
+trigger frequency are unverified. |
+| 8.3 Severity | **CRITICAL under the supplied information-disclosure
+rubric**, with exposure limited by management-socket access and
+visibility of the UML log. The verified consequence is disclosure of
+previous command data. The client receives an empty acknowledgment. |
+| 8.4 Trade-off | **High benefit for affected instances, low regression
+risk.** The patch removes a confidentiality failure with a single-
+handler change. The main compatibility consideration is whitespace
+handling, which the focused tests exercised. |
 
-**Step 4.5.** Record: A lore stable search also returned HTTP 403. No
-stable discussion was available to read. Nothing in the saved thread
-says the patch should be kept out of stable.
+[Host socket creation](/home/sasha/linux-cve/arch/um/os-
+Linux/file.c:542) · [Unix socket permission check](/home/sasha/linux-
+cve/net/unix/af_unix.c:1225)
 
-## Phase 5: Code semantics
+### Phase 9 — Synthesis
 
-**Step 5.1.** Record: No C function is modified. The flag feeds every
-UML Rust compile.
+**9.1 Record:** The case for backporting rests on a reachable disclosure
+in the local code, a self-contained upstream fix, clean application, a
+successful UML object build, and passing handler tests. The
+considerations against are limited to the scope of affected deployments
+and the change in leading-whitespace treatment. A full booted-UML test,
+production incidence, and independent third-party testing remain
+unverified.
 
-**Step 5.2.** Record: Callers are the kbuild Rust invocations for
-vmlinux and `*.ko` when `ARCH=um` and `CONFIG_RUST=y`. `arch/um/Kconfig`
-selects `HAVE_RUST`, and `init/Kconfig` `CONFIG_RUST` depends on that.
+**9.2 Record:** I applied the six requested criteria against the
+checkout’s [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8).
 
-**Step 5.3.** Record: The runtime failure is in
-`arch/x86/kernel/module.c` `__write_relocate_add()`. Handled types are
-`R_X86_64_NONE`, `64`, `32`, `32S`, `PC32`, `PLT32`, and `PC64`.
-Anything else, including `R_X86_64_GOTPCREL` (9) from
-`arch/x86/include/asm/elf.h`, hits:
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Parser and handler bounds agree.
+The patched object built, and seven isolated handler tests passed. |
+| Fixes a real user-affecting bug | PASS | The reachable local handler
+can print data left by an earlier management request. |
+| Important issue | PASS | Prior command contents can enter the UML
+kernel log. |
+| Small and contained | PASS | One function, one file, +5/−3. |
+| No new feature or API | PASS | The existing command, request format,
+and reply format are retained. |
+| Applies to this tree | PASS | The exact upstream diff passed the
+applicability check and compiled against v7.3.6. |
 
-```143:146:arch/x86/kernel/module.c
-                default:
-                        pr_err("%s: Unknown rela relocation: %llu\n",
-                               me->name, ELF64_R_TYPE(rel[i].r_info));
-                        return -ENOEXEC;
-```
+**9.3 Record:** No exception category is needed. The ordinary security-
+fix criterion applies.
 
-UML links that file in: `arch/x86/um/Makefile` has
-`subarch-$(CONFIG_MODULES) += ../kernel/module.o`. `insmod` turns
-`-ENOEXEC` into "invalid module format".
+**9.4 Record:** Backport the upstream change as written to this
+checkout.
 
-**Step 5.4.** Record: Reachable from a normal `insmod` of a Rust module
-on x86_64 UML. Any module that touches a static in another crate (the
-kernel crate) gets a GOT relocation under PIE. That is the usual Rust
-module, not an obscure error path.
+### Verification
 
-**Step 5.5.** Record: LoongArch had the same GOT-versus-direct-access
-issue and kept PIE while adding `-Zdirect-access-external-data`
-(`0d3a6322021b8`). UML does not need that. C is already non-PIE, and
-`-mcmodel=large` is only on `KBUILD_CFLAGS` (`arch/um/Makefile:34`).
-`arch/x86/Makefile`'s `-Ccode-model=kernel` is not the UML arch
-makefile, which matches the commit's statement that Rust stays on the
-small code model.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. Makefile is `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`. Before this change, the pie line is present. The 2023 bug
-and the 2024 `-no-pie` fix are both ancestors. The bug is in this tree.
-
-**Step 6.2.** Record: Clean apply. The deleted line is the only hunk,
-and it matches the pre-change `arch/um/Makefile`.
-
-**Step 6.3.** Record: `git log --grep` was not run tree-wide. A path-
-limited `-S` search shows no other pie-flag fix. No `-Ccode-model=large`
-line exists under `arch/um`. The large-`mem=` problem is still unfixed
-here, and this commit does not claim to fix it.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: User-Mode Linux, architecture support, with the
-failure in the x86 module loader. Criticality: peripheral. It affects
-UML built with `CONFIG_RUST` and `CONFIG_MODULES`, not every kernel
-user.
-
-**Step 7.2.** Record: `arch/um/Makefile` is still changing (2024 through
-2026). UML is maintained, not frozen or staging.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Config-specific. x86_64 UML with Rust modules.
-Default UML RAM is 64MB (`physmem_size = 64 * 1024 * 1024` in
-`arch/um/kernel/um_arch.c`).
-
-**Step 8.2.** Record: Trigger is `insmod` of a Rust module. It fails for
-every such load, including `mem=32M`, because the relocation type is
-rejected before any range check. Unprivileged users who can load modules
-can hit it. It is not a timing race.
-
-**Step 8.3.** Record: Failure is a hard module-load failure
-(`-ENOEXEC`), not a panic, corruption, or privilege escalation. Severity
-is high for that configuration because Rust modules do not load at all.
-With a large `mem=` such as 512M they still fail afterward, for the
-separate code-model reason. Default 64MB was not the configuration the
-author tested. They tested 32MB, which works, against 512MB, which does
-not.
-
-**Step 8.4.** Record: Benefit is restoring Rust module loading on the
-memory sizes where the small code model already fits. Risk is low: one
-obsolete flag removed, link mode is already `-no-pie`, maintainer
-applied it, build and boot were tested. The incomplete large-`mem=`
-behavior is the status quo, not a new regression.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: a real `insmod` failure, a matching loader path in
-this tree, a one-line fix, the original PIE requirement explained and
-obsolete because `-no-pie` is already here, a user report, and sign-off
-from the UML maintainer after the Rust maintainer's question was
-answered.
-
-Against: narrow audience (UML plus Rust), not a crash or security bug,
-and large `mem=` still cannot load Rust modules until a different code-
-model change lands. That second bug is documented and is not a
-dependency of this one.
-
-Unresolved: the 2024 bug-report body and any stable-list discussion
-could not be fetched (lore returned 403). The `subarch:` prefix on the
-quoted error line is not a printk prefix in this tree. The error text
-itself matches `arch/x86/kernel/module.c`.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. One-line removal, mechanism
-   checked against the loader, tested build/boot/`insmod`, maintainer
-   applied it.
-2. Fixes a real bug that affects users? PASS. Rust modules cannot be
-   inserted on x86_64 UML.
-3. Important? PASS, as an "oh, that's not good" functional break of a
-   supported config. It is not an oops, hang, or corruption bug.
-4. Small and contained? PASS. One line, one file.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The flag and the `-no-pie` prerequisite
-   are both in this 7.3 tree.
-
-**Step 9.3.** Record: Not a device ID, quirk, DT update, or
-documentation fix. It is a build-flag correction that makes an existing
-feature work.
-
-**Step 9.4.** The GOT relocation failure blocks every Rust module load
-on x86_64 UML, including the small-memory case the author verified. This
-tree still has the flag that causes it, and it already links vmlinux
-with `-no-pie`, so dropping the override is safe here. The leftover
-code-model limit is a separate bug and does not make this change wrong.
-
-Verification:
-- [Phase 1] Parsed subject and body. Tags: Reported-by Zigit Zo, two
-  Link tags, SOB FUJITA Tomonori and Johannes Berg. No Fixes: and no Cc:
-  stable.
-- [Phase 2] Diff is the deletion of `KBUILD_RUSTFLAGS += -Crelocation-
-  model=pie` from `arch/um/Makefile`. Top-level `Makefile:623` still
-  sets `-Crelocation-model=static`.
-- [Phase 3] `git blame` and `git log -S '-Crelocation-model=pie' --
-  arch/um/Makefile`: added by `905a770775730` (2023-02-10), removed only
-  by this fix. Parent of the fix still has the line. `905a770775730` and
-  `846cfbeed09b4` are ancestors (`git merge-base --is-ancestor`).
-  Current tree has `LINK-$(CONFIG_LD_SCRIPT_DYN) += -no-pie`.
-- [Phase 3] `scripts/min-tool-version.sh`: rustc minimum 1.85.0 on this
-  arch. Author tested rustc 1.90.
-- [Phase 4] `b4 dig -c 5047c3a5043da`: v1 only, lore thread saved to an
-  mbox. Miguel Ojeda questioned the 2023 flag. Author pointed at
-  `846cfbeed09b`. Johannes Berg said he would pick it up.
-- [Phase 4] `b4 dig -w`: UML and Rust maintainers were on the patch.
-- [Phase 4] Direct lore fetch of the 2024 report and of
-  lore.kernel.org/stable returned HTTP 403. UNVERIFIED beyond the quoted
-  error and the saved review thread.
-- [Phase 5] `arch/x86/include/asm/elf.h`: `R_X86_64_GOTPCREL` is 9.
-  `arch/x86/kernel/module.c` default arm prints `Unknown rela
-  relocation` and returns `-ENOEXEC`. `arch/x86/um/Makefile:36` links
-  that file when `CONFIG_MODULES=y`.
-- [Phase 5] `arch/um/Kconfig` selects `HAVE_RUST`. `arch/um/Makefile:34`
-  adds `-mcmodel=large` to `KBUILD_CFLAGS` only. No UML Rust code-model
-  flag.
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. Buggy line present before the fix. No other fix for this flag
-  in the file history.
-- [Phase 7] `MAINTAINERS` USER-MODE LINUX: Johannes Berg, Richard
-  Weinberger, Anton Ivanov. Status: Maintained.
-- [Phase 8] `arch/um/kernel/um_arch.c`: default `physmem_size` is 64MB.
-  Failure mode is `insmod` `-ENOEXEC`, confirmed from the loader, not a
-  panic.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a path-limited subject search. `git show`
+verified its author, committer, message, and three trailers. |
+| 2 | Inspected the patch, `--numstat`, request structures, receive
+path, `skip_spaces()`, and formatter. These established the +5/−3 scope
+and the distinction between datagram length and payload length. |
+| 3 | Ran line-limited blame, inspected the import and later formatting
+change, and confirmed import ancestry. Compared historical tagged
+sources around v2.6.9 and inspected the introducing diff. Checked file
+history, author history, adjacent changes, and `MAINTAINERS`. An initial
+historical-log endpoint denied access, so I verified the introduction
+through kernel.org’s historical repository. |
+| 4 | Ran `b4 dig` in default, `-a`, and `-w` modes. Read both thread
+mailboxes and matched the resend’s patch ID to
+`369bd243d666682d280b37e2814b35125a2f8f7a`. Direct browser and archive
+GET searches failed. Public-inbox POST searches recovered both
+submissions and returned no stable-list matches. |
+| 5 | Semcode was unavailable. Scoped `git grep`, source reads, and the
+UML documentation verified the command table, both dispatch paths,
+socket registration, callees, and neighboring handlers. |
+| 6 | Verified checkout identity with Git and the Makefile. Initial
+sandbox startup failed because `/tmp` had exhausted its inodes. The
+checks succeeded on retry. `git apply --check` passed. Kbuild initially
+rejected the preconfigured source directory, then compiled the patched
+object from an isolated source layout. |
+| 7 | Inspected UML Kconfig, its driver Makefile, the maintainer entry,
+and the last 20 path-limited subsystem commits. |
+| 8 | Checked socket creation and write-permission enforcement. Seven
+tests of the patched handler covered empty, whitespace-only, ordinary,
+prefix-adjacent, and maximum-length inputs. They checked print
+precision, text, and acknowledgment using stand-ins for `printk()` and
+the reply function. |
+| 9 | Compared the findings with the local stable rules and confirmed
+the reviewed source files match `HEAD`. The recommendation relies on
+source inspection, the object build, and isolated tests. No booted-guest
+result or production incident count is claimed. |
 
 **YES**
 
- arch/um/Makefile | 2 --
- 1 file changed, 2 deletions(-)
+ arch/um/drivers/mconsole_kern.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/arch/um/Makefile b/arch/um/Makefile
-index d930c5f25fb95..f82caa40619ed 100644
---- a/arch/um/Makefile
-+++ b/arch/um/Makefile
-@@ -62,8 +62,6 @@ KBUILD_CFLAGS += $(CFLAGS) $(CFLAGS-y) -D__arch_um__ \
- 	-Din6addr_any=kernel_in6addr_any -Dstrrchr=kernel_strrchr \
- 	-D__close_range=kernel__close_range
+diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
+index 18d0ec15557c9..f01b7d8a07bca 100644
+--- a/arch/um/drivers/mconsole_kern.c
++++ b/arch/um/drivers/mconsole_kern.c
+@@ -117,10 +117,12 @@ void mconsole_log(struct mc_request *req)
+ 	int len;
+ 	char *ptr = req->request.data;
  
--KBUILD_RUSTFLAGS += -Crelocation-model=pie
--
- KBUILD_AFLAGS += $(ARCH_INCLUDE)
+-	ptr += strlen("log ");
++	ptr += strlen(req->cmd->command);
++	ptr = skip_spaces(ptr);
  
- USER_CFLAGS = $(patsubst $(KERNEL_DEFINES),,$(patsubst -I%,,$(KBUILD_CFLAGS))) \
+-	len = req->len - (ptr - req->request.data);
+-	printk(KERN_WARNING "%.*s", len, ptr);
++	len = req->request.len - (ptr - req->request.data);
++	if (len > 0)
++		printk(KERN_WARNING "%.*s", len, ptr);
+ 	mconsole_reply(req, "", 0, 0);
+ }
+ 
 -- 
 2.53.0
 
