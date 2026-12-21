@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0247C6085558
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602426086829
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JdVRzTSU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPj+Xy+t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eF1nD4Dj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdMQ1u2U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=; b=JdVRzTSUzo6FVm
-	Yg7Oc22J8PCDwSO9ybiEJpOqt/MR31HX5QZIR9iT9Pn3ysaPbZr2I+slMp7U1eUiCdx6hT1UvRFdP
-	2T6/e57IsSLBcYFsO5bSUI7IcsRUtsBN81J4/5FWILhIryWPMc1T0yBIU2dh1IqSbSKiWbVQcZSA6
-	FAdUGAoBqpp8ZWB605OH0+///wFl7VczIuS7Fd9ZxXoGgN605XZRTjqOkeeE7/d3ak0GTpTTR/5O6
-	qVgY9h9W9OTQ+MPYsOCO8KgG29nEMp3LYsMrL/cYRgA39yxCAZmv6VC6PEkPq0Iul+A0hX2Fqf7gF
-	2YrK1M3TaW5RQ7DD3TMA==;
+	List-Owner; bh=s6ovKwqXj5HXHk0dtIq90z8UMR713euQfEQ3BN/ewd0=; b=eF1nD4DjeZZCQp
+	O7LbCTurpnnVl/H9tLf9Sub0QBE7tqzLzW8e4VZxseCDQHcFKFtr00u2tR5DPr06s1WmN7w6V+jQV
+	a5f/SSh83Q+SQvUFF99xscfdYAGKNQZXrGeUWHfrvodoPl+zJO4MH152TsH+2+VqqeZz6ndPTdT6k
+	HbprT2632KVatInKqBb9V7XQhFpmlMQcx1htJae7/JuT9r4b2nlY+Z2D+u4NSSLgW8sNkBBe7MjbK
+	XEiNP1RmeffnmlpTbj60CeTtKbxrV7XYmmJ2hZPn4QnYj3NaU0tWZeZ3zWPqRPQFnaK2UGZvzGiwr
+	rUIECVbtzdchOxtj8iTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhOL-00000008nCs-1QF2;
-	Mon, 21 Dec 2026 17:41:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfhPU-00000008ndB-3ETQ;
+	Mon, 21 Dec 2026 17:42:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhOI-00000008nCN-0mSM
+	id 1xfhPS-00000008ncs-1C63
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:41:42 +0000
+	Mon, 21 Dec 2026 17:42:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 841CD623E7;
-	Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4895D1F000DA;
-	Mon, 21 Dec 2026 17:41:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DDFB74582A;
+	Mon, 21 Dec 2026 17:42:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 576951F000DC;
+	Mon, 21 Dec 2026 17:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874901;
-	bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=;
+	s=k20260515; t=1797874973;
+	bh=s6ovKwqXj5HXHk0dtIq90z8UMR713euQfEQ3BN/ewd0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gPj+Xy+t1dIN1imIL+bB3S/zorTYjINc0Klh1v//VgcN82EJpNzxq5BQ0Vctm/C9i
-	 dfWSh125WcQKCYPGUgSGFjqQ0x5gJLvf9qjJuBPCqrQWUdilrOu/g/jbCqwmaCgIZF
-	 UjkbWF4q5gpFZ1PYehhW39TcBZia0x7vo06hjBl4fdVvwpOMhbb8OtTdWugrYgREBX
-	 OvcRzx6+u4jNWzMaV3QliD1DKJYHnhZDjXGaVptPCP08xwHFS97AbKEVho3KUbuVFD
-	 +RwoolS36HrgtwbeJ97HtgoK4wNilmzCKFBSzx8YLclSythQi4nQgzganLP0nP+TbQ
-	 y8vqYyCSm9nBg==
+	b=gdMQ1u2U7hIZ3HQvBCN7+nSJkJgB72p8jeM7fh+B5rNtktkQB3rESqyuDTc5F8Zwg
+	 3/qvRsknD97PlyyQfiQcIzyl1Jw9q5vSwq8JLJ7w4MMSjYMbPEKTfzIwUBl+8n9S6r
+	 YxQZ8xibQxad2H4ckKF4WZ7F+UFMmgDQiSb3BrOWxsKbc4jKmG3QZZo6fuj+1UKVil
+	 yCS8AA5XWO5Fyg5DtQWMEojAWjzljS4q1JHtrZg2yygK7HzcUsvCXouDCa8zzKwjJW
+	 jR04bQ4tFZQNOPT39gXneqrKexAyBX0GEU3a4/VMNe/paU2mXQEPSpgen2Nst9VKcC
+	 Yr077CGFIJdxw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -51,11 +51,16 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	richard@nod.at,
 	anton.ivanov@cambridgegreys.com,
 	johannes@sipsolutions.net,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: use %pB to print functions in stack traces
-Date: Mon, 21 Dec 2026 12:04:02 -0500
-Message-ID: <20261221171316.1184659-927-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] um: make stub compilation more robust
+Date: Mon, 21 Dec 2026 12:04:44 -0500
+Message-ID: <20261221171316.1184659-969-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,291 +91,326 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit ca6b181232d7d76d40075c80959c6a2cbed4b353 ]
+[ Upstream commit d5f40f0b4bd185bf477c4a579774d2eafd302da7 ]
 
-In a stack trace we get the return address, so if the call is at
-the end of a function, it can get printed as the next function,
-e.g.
+With clang, stub compilation could result in getting stack
+frames where none are allowed, or ways of making it be not
+relocatable. Set -ftrivial-auto-var-init=uninitialized for
+more code, and -fomit-frame-pointer as well to avoid these
+issues.
 
-  vpanic+0x1d3/0x435
-  abort+0x0/0x4e
-  do_exit+0x29c/0xcb7
-  sys_exit_group+0x0/0x16
-  pid_child_should_wake+0x0/0x83
-
-Use %pB like on x86, which resolves the name with address - 1,
-in the same example I get:
-
-  vpanic+0x1d3/0x435
-  panic+0x55/0x55
-  do_exit+0x29c/0xcb7
-  do_group_exit+0xbe/0xbe
-  sys_exit_group+0x16/0x16
-
-Link: https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid
+Link: https://patch.msgid.link/20260923173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@changeid
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ca6b181232d7` to the checked-out **Linux
-v7.3.6** tree. The author demonstrated a UML panic trace in which three
-of five frames named the wrong function. One frame identified `abort()`
-where the caller was `panic()`. The local tree has the same formatter,
-and a focused test against its kallsyms code confirmed the boundary
-error. The patch applies cleanly and changes one format specifier. [UML
-trace printer](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:17) ·
-[Original patch and traces](https://lore.kernel.org/linux-um/20260924085
-002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/)
+**Backport `d5f40f0b4bd1` to the checked-out v7.3.6 tree.** I built the
+x86-64 UML stubs with Clang 22.1.8 and frame pointers enabled. Before
+the patch, `stub_signal_restorer()` pushed `%rbp` before issuing
+`rt_sigreturn`, moving the stack pointer eight bytes away from where the
+host expects it. With the candidate applied alone, the restorer issued
+the syscall with `%rsp` unchanged. Both builds linked successfully, so a
+build-only check would have missed this defect. [UML
+restorer](/home/sasha/linux-cve/arch/um/kernel/skas/stub.c:176) ·
+[x86-64 signal-frame lookup](/home/sasha/linux-
+cve/arch/x86/kernel/signal_64.c:246)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `um`, action `use`. The stated intent is to
-  print saved return addresses using the kernel’s backtrace symbol
-  formatter.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
-  Berg <johannes.berg@intel.com>` and the `Link:` to the [original submi
-  ssion](https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f
-  3196ad3c51c3032a90c7158c1bbccda@changeid). There are no reporter,
-  tester, reviewer, acknowledgment, `Fixes:`, or `Cc:` trailers.
-- **1.3 Record:** A call at the end of a function can leave a return
-  address equal to the start of the next symbol. The author showed three
-  corrected names, `abort` → `panic`, `sys_exit_group` →
-  `do_group_exit`, and `pid_child_should_wake` → `sys_exit_group`. The
-  message gives no affected release.
-- **1.4 Record:** This is an explicit diagnostic correctness fix despite
-  the neutral subject verb. The before-and-after output demonstrates
-  incorrect function identities.
+- **1.1 Record:** Subsystem `um`. Action “make … more robust.” The
+  stated intent is to preserve the stack and relocation requirements of
+  UML stub code compiled with Clang.
+- **1.2 Record:** The two trailers are `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>` and the `Link:` to the original submission.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  23173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@change
+  id)
+- **1.3 Record:** The author describes two compiler outputs that the
+  stubs cannot tolerate: an extra stack frame and code that cannot
+  execute after relocation. The commit identifies no affected kernel
+  release, crash trace, or specific linker diagnostic. The cover letter
+  identifies Clang 23 as the compiler the author was using. [Series
+  cover letter](https://lore.kernel.org/linux-
+  um/20260923153523.987904-5-johannes@sipsolutions.net/)
+- **1.4 Record:** The subject understates a correctness fix. The local
+  restorer explicitly requires an untouched stack, and the unpatched
+  object violates that requirement in the tested configuration.
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `arch/um/kernel/sysrq.c`, one insertion and
-  one deletion, one hunk in `_print_addr()`.
-- **2.2 Record:** `%pS` resolves the supplied address directly. `%pB`
-  looks up `address - 1`, then kallsyms restores the displayed offset to
-  the original return address. This explains why `panic+0x55/0x55` is
-  correct at the boundary. [Formatter dispatch](/home/sasha/linux-
-  cve/lib/vsprintf.c:985) · [Offset calculation](/home/sasha/linux-
-  cve/kernel/kallsyms.c:471)
-- **2.3 Record:** The bug is a symbol-lookup boundary error in the
-  stack-printing path. The stack walker supplies the address, and the
-  callback chooses how to label it.
-- **2.4 Record:** The fix uses the documented formatter for backtraces.
-  A limited risk applies to stack words marked `?`. If a guessed word is
-  a direct function pointer at a symbol start, `%pB` can label it with
-  the preceding symbol. The raw address and uncertainty marker remain
-  available to the reader. [Format documentation](/home/sasha/linux-
-  cve/Documentation/core-api/printk-formats.rst:108) · [UML stack
-  scan](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:16)
+| Step | Record: |
+|---|---|
+| 2.1 | `arch/um/kernel/skas/Makefile` changes by +8/−2 and
+`arch/x86/um/Makefile` by +3/−0. Total +11/−2 across two UML build
+files. No function body changes. |
+| 2.2 | The SKAS hunk adds `-fomit-frame-pointer` to `stub.o` and
+`stub_exe.o`. It extends the existing `-ftrivial-auto-var-
+init=uninitialized` override from `stub_exe.o` to `stub.o`. The x86 hunk
+adds only the initialization override to `stub_segv.o`. |
+| 2.3 | A compiler-generated push changes the address from which the
+host reads the saved signal context. Separately, automatic stack
+initialization can introduce an external helper reference that code
+mapped as a standalone stub page cannot rely on. The local build
+confirmed the stack defect. It emitted no external `memset` reference in
+either build. |
+| 2.4 | The per-object flags follow the inherited flags in the actual
+compile commands. The scope is narrow. The trade-off is reduced frame-
+pointer information in two objects and reduced automatic stack
+initialization in two additional objects. |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current `printk` line to
-  `1ad87824f4cf1`, which added log-level handling. `d75f773c86a2b`
-  introduced the literal `%pS` for v5.2. The underlying direct lookup is
-  older. The initial Git snapshot, `1da177e4c3f41` at v2.6.12-rc2,
-  already passed the unadjusted UML stack address through
-  `print_symbol()` to `kallsyms_lookup()`. Its exact pre-Git origin is
-  unverified.
-- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
-  confirmed both the `%pS` conversion and the later log-level change are
-  in local `HEAD`.
-- **3.3 Record:** Related file history includes `2975e4a282964`, which
-  addressed KASAN reports during stack dumping, and `0f659ff362eac`,
-  which corrected which task was dumped. The candidate is a standalone
-  change to the output callback.
-- **3.4 Record:** The local `MAINTAINERS` file lists Johannes Berg as a
-  UML maintainer. His recent UML history includes linker-layout, stub-
-  compilation, and memory-protection work. [UML maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite backport is needed. The callback,
-  `%pB` dispatch, and `sprint_backtrace()` implementation all exist
-  locally. [Backtrace helper](/home/sasha/linux-
-  cve/kernel/kallsyms.c:568)
+- **3.1 Record:** Blame identifies `dac494bf54f76` as the commit that
+  introduced `stub_signal_restorer()` and its untouched-stack
+  requirement. It is absent from v6.15, present in v6.16-rc1, and an
+  ancestor of this checkout. The existing initialization override comes
+  from `1e3071d629b2`.
+- **3.2 Record:** The candidate has no `Fixes:` target to follow. I
+  checked the restorer’s introducing commit directly.
+- **3.3 Record:** The Makefile history includes `32e8eaf263d9`
+  introducing the stub executable, `1e3071d629b2` addressing a
+  documented Clang `memset` link failure in that executable, and
+  `d3b08e5f3f282` fixing its GCOV build. The earlier `memset` diagnostic
+  concerns `stub_exe.o`, which already has the override here.
+- **3.4 Record:** `MAINTAINERS` lists Johannes Berg as a UML maintainer.
+  Path-limited author history shows other UML work, including the
+  neighboring linker-script fix `779c65ede6800`. [UML
+  maintainers](/home/sasha/linux-cve/MAINTAINERS)
+- **3.5 Record:** The candidate parent has unrelated MMU/NOMMU
+  differences near the top of the SKAS Makefile. The three stub C
+  sources and the common per-object build rules match the candidate
+  parent. Applying and building this patch alone verified that neither
+  neighboring patch is required for these objects.
 
-## Phase 4 — Mailing list
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision lookup found one v1 dated September 24, 2026. The
-  retrieved thread contained one message, with no reviewer reply,
-  objection, or stable nomination. [Archived
-  thread](https://lore.kernel.org/linux-um/20260924085002.3ff9ca1de60a.I
-  5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/t.mbox.gz)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
-  sender, `linux-um@lists.infradead.org` as recipient, and Berg’s Intel
-  address on Cc. No independent review was recorded in that thread.
-- **4.3 Record:** The linked submission contains the author’s observed
-  traces. A separate reporter and the number of affected installations
-  are unverified.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. The
-  patch-ID match, revision lookup, and thread agree.
-- **4.5 Record:** Broader lore and stable-list searches returned HTTP
-  403. A web search found no indexed match. Discussion outside the
-  retrieved thread is **unverified** and carries no weight in the
-  decision.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to `[PATCH 2/3]`.
+  Its revision search returned v1. The downloaded thread contained the
+  cover letter and three patches, with no review replies, objections, or
+  stable nominations. [Patch thread](https://lore.kernel.org/all/2026092
+  3173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@changei
+  d/)
+- **4.2 Record:** `b4 dig -w` identified the UML mailing list and
+  Johannes Berg’s two addresses. The thread establishes maintainer
+  authorship and submission to the subsystem list. Independent review
+  and testing were unverified.
+- **4.3 Record:** The commit link leads to the patch. The cover letter
+  describes the author’s Clang 23 experience. A dated archive search for
+  `stub_signal_restorer` and Clang returned the patch itself. The number
+  of affected installations is unknown.
+- **4.4 Record:** Patch 1 places `.lbss`, `.ldata`, and `.lrodata` in
+  the appropriate linker sections. Patch 3 changes how UML probes `--no-
+  warn-rwx-segments`. Neither supplies a flag, symbol, or build rule
+  used by patch 2. [Series cover letter and
+  patches](https://lore.kernel.org/linux-
+  um/20260923153523.987904-5-johannes@sipsolutions.net/)
+- **4.5 Record:** Searches of the stable archive by subject terms and by
+  restorer name plus Clang returned no match between submission and
+  November 28, 2026. I found no stable-specific technical objection.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `_print_addr()` is the sole modified function.
-- **5.2 Record:** It is registered as `stackops.address`. UML
-  `show_stack()` passes those operations to `dump_trace()`, which calls
-  `ops->address()` for candidate kernel-text addresses. The management-
-  console stack command can reach this path in UML interrupt context.
-  [Callback registration](/home/sasha/linux-
-  cve/arch/um/kernel/sysrq.c:25) · [Callback
-  invocation](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:38) ·
-  [Console dispatch](/home/sasha/linux-
-  cve/arch/um/drivers/mconsole_kern.c:78)
-- **5.3 Record:** `_print_addr()` calls `printk()`. With
-  `CONFIG_KALLSYMS`, the changed conversion selects `sprint_backtrace()`
-  in place of `sprint_symbol()`. Without kallsyms, both conversions use
-  the same hexadecimal-address fallback. [Formatter
-  dispatch](/home/sasha/linux-cve/lib/vsprintf.c:985)
-- **5.4 Record:** A verified panic path is `vpanic()` → `dump_stack()` →
-  `dump_stack_lvl()` → `__dump_stack()` → `show_stack()` →
-  `dump_trace()` → `_print_addr()`, when the panic stack-dump condition
-  is met. A host user with access to the UML management socket can also
-  request a task stack through `mconsole_stack()`. [Panic
-  path](/home/sasha/linux-cve/kernel/panic.c:659) · [Generic stack
-  dump](/home/sasha/linux-cve/lib/dump_stack.c:91) · [Management-console
-  command](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:662)
-- **5.5 Record:** Local x86 code uses `%pBb` for backtrace entries and
-  `%pS` for the register instruction pointer. UML’s separate
-  `save_addr()` callback stores reliable raw addresses and bypasses the
-  printer. [x86 stack printer](/home/sasha/linux-
-  cve/arch/x86/kernel/dumpstack.c:70) · [UML address
-  capture](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:44)
+- **5.1 Record:** No C function is edited. The critical function whose
+  generated code changes is `stub_signal_restorer()`. The affected
+  objects also contain the stub startup and signal-handling code.
+- **5.2 Record:** `userspace_tramp()` supplies the relocated addresses
+  of `stub_signal_interrupt()` and `stub_signal_restorer()` in seccomp
+  mode. In ptrace mode it supplies `stub_segv_handler()` and a zero
+  restorer address. `init_syscall_regs()` separately sets the
+  instruction pointer for `stub_syscall_handler()`. [Process
+  setup](/home/sasha/linux-cve/arch/um/os-Linux/skas/process.c:294) ·
+  [Syscall stub setup](/home/sasha/linux-cve/arch/um/os-
+  Linux/skas/mem.c:69)
+- **5.3 Record:** `_start()` enters `real_init()`, which maps the stub
+  code page and installs the handlers with `rt_sigaction`. The seccomp
+  signal handler returns through the restorer, which issues
+  `stub_syscall0(__NR_rt_sigreturn)`. On x86-64 the host locates the
+  frame from `regs->sp - sizeof(long)`. [Stub
+  initialization](/home/sasha/linux-
+  cve/arch/um/kernel/skas/stub_exe.c:55) · [Restorer](/home/sasha/linux-
+  cve/arch/um/kernel/skas/stub.c:170) · [Host
+  implementation](/home/sasha/linux-cve/arch/x86/kernel/signal_64.c:255)
+- **5.4 Record:** The address-space setup path is `mm_init()` →
+  `init_new_context()` → `start_userspace()` → `userspace_tramp()`. Once
+  seccomp mode is active, ordinary guest application syscalls are
+  redirected through a signal. An unprivileged guest process can
+  therefore exercise the affected return path. [UML address-space
+  creation](/home/sasha/linux-cve/arch/um/kernel/skas/mmu.c:43) ·
+  [Seccomp mode description](/home/sasha/linux-cve/arch/um/os-
+  Linux/start_up.c:443)
+- **5.5 Record:** The existing `stub_exe.o` initialization override is
+  the local precedent. The x86 fault handler and the generic stub
+  handlers occupy `.__syscall_stub`, which the UML linker scripts
+  collect for mapping. [x86 fault stub](/home/sasha/linux-
+  cve/arch/x86/um/stub_segv.c:11) · [Linker section](/home/sasha/linux-
+  cve/arch/um/kernel/dyn.lds.S:88)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirmed 7.3.6. The affected `%pS` is present at [sysrq.c
-  line 21](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:21).
-- **6.2 Record:** Local `HEAD` and the candidate’s parent have the
-  identical target-file blob,
-  `13ee5666668dd450ed377289a3c222b566467c16`. `git apply --check
-  --verbose` succeeded without adjustment.
-- **6.3 Record:** The file history and current implementation show no
-  equivalent local correction. The callback still passes the unadjusted
-  address to `%pS`.
+- **6.1 Record:** HEAD is `1a0388846138`, tagged **v7.3.6**. The top-
+  level Makefile agrees. The local restorer and original per-object
+  flags are present, and the baseline disassembly demonstrates the
+  defect in this tree.
+- **6.2 Record:** `git apply --check --verbose` passed for both
+  Makefiles. The SKAS hunk applied with a four-line offset. No edits
+  were needed. The patched build compiled all three affected objects and
+  linked and embedded the static stub executable.
+- **6.3 Record:** The earlier fix covers `stub_exe.o` automatic
+  initialization. The checked-out rules still allow the unwanted frame
+  in `stub.o`, as confirmed by its compiler command and disassembly.
+  [Local SKAS rules](/home/sasha/linux-
+  cve/arch/um/kernel/skas/Makefile:40) · [Local x86
+  rules](/home/sasha/linux-cve/arch/x86/um/Makefile:47)
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, architecture-specific UML diagnostics.
-  The patch changes only UML’s caller of the shared formatter.
-- **7.2 Record:** UML is maintained and active. The last 20 local
-  `arch/um` history entries include November 2026 scheduler-yield and
-  host-compatibility fixes. The trace printer itself has a much longer
-  history.
+- **7.1 Record:** **PERIPHERAL** by kernel-wide scope. The affected code
+  implements x86 User-Mode Linux. Within a UML instance using seccomp,
+  the restorer is part of ordinary guest execution.
+- **7.2 Record:** The last 20 path-limited commits show ongoing UML
+  maintenance, including host compatibility and scheduling fixes. The
+  relevant restorer predates this stable release.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is people reading symbolic
-  stack dumps from UML kernels with `CONFIG_KALLSYMS`.
-- **8.2 Record:** A printed saved return address must coincide with the
-  next symbol’s start. The result follows deterministically from the
-  address layout. The author observed three instances in one trace.
-  Population-wide frequency and an unprivileged guest trigger are
-  unverified.
-- **8.3 Record:** **MEDIUM diagnostic severity.** The demonstrated
-  failure supplies false caller identities during panic diagnosis. The
-  panic itself occurs independently of this output bug.
-- **8.4 Record:** The benefit is accurate attribution of boundary frames
-  in UML failure reports. Regression risk is **very low** given the
-  single formatter change, the existing x86 precedent, and the retained
-  raw addresses. The main qualification is the interpretation of `?`
-  entries described in Phase 2.
+- **8.1 Record:** The demonstrated impact is specific to x86-64 UML
+  built with Clang and frame pointers enabled, running with seccomp
+  process handling.
+- **8.2 Record:** Seccomp mode is opt-in in this checkout. Once selected
+  and operational, an ordinary guest syscall can reach signal return.
+  The stack displacement is present in the compiled instructions and
+  requires no timing race. [Mode selection](/home/sasha/linux-
+  cve/arch/um/os-Linux/start_up.c:424)
+- **8.3 Record:** **HIGH** for the affected configuration. The host
+  reads the saved context from the wrong address. Its bad-frame path
+  forces `SIGSEGV`. The incorrect address is verified from the object
+  and host source. The exact guest-visible termination or boot symptom
+  was not runtime-tested. [Host bad-frame handling](/home/sasha/linux-
+  cve/arch/x86/kernel/signal.c:368)
+- **8.4 Record:** **High benefit for affected UML users, low backport
+  risk.** The patch corrects a verified calling-convention violation on
+  an ordinary execution path. Its scope is three objects, and the same
+  configuration successfully built the embedded executable before and
+  after the change.
 
-## Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for inclusion is the demonstrated false call
-  chain, the matching local code, the established formatter, and the
-  clean application. The limiting factors are the UML-only scope, the
-  diagnostic-only impact, and the ambiguity of guessed stack entries. I
-  verified the formatter with a synthetic symbol table. I did not boot a
-  patched UML kernel or independently reproduce Berg’s exact panic.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **9.1 Record:** The strongest evidence for backporting is the before-
+  and-after machine code, the host’s stack-based frame lookup, and the
+  successful standalone application and build. The factors weighing
+  against are the opt-in runtime mode and the localized loss of compiler
+  hardening and unwind information. Open questions are the exact runtime
+  symptom, Clang 23 and 32-bit behavior, and which compiler
+  configuration emits an external initialization helper in the newly
+  covered objects.
+- **9.2 Record:** The six requested stable criteria give the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Author’s before-and-after trace,
-documented formatter semantics, and four focused local test cases |
-| Fixes a real user-visible bug | PASS | Three incorrect caller names in
-the submitted trace |
-| Important issue | PASS | In my assessment, falsely identifying several
-callers in a panic report materially impairs its diagnostic purpose |
-| Small and contained | PASS | One format character in one UML callback
-|
-| No new feature or API | PASS | Uses existing `%pB` support |
-| Applies to this tree | PASS | Identical preimage and successful `git
-apply --check` |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Targeted Clang build and
+  disassembly show the restorer preserves `%rsp` after the fix. |
+  | Fixes a real user-affecting bug | **PASS** | The original object
+  supplies the wrong stack address on a reachable guest signal-return
+  path. |
+  | Important issue | **PASS** | Restoring guest execution depends on
+  reading the correct signal frame. |
+  | Small and contained | **PASS** | +11/−2 in two UML Makefiles. |
+  | No new features or APIs | **PASS** | Only per-object compiler
+  options and comments change. |
+  | Applies to the local tree | **PASS** | Clean application and
+  successful targeted build on v7.3.6. |
 
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** Accurate caller attribution warrants this backport on
-  its own technical merits.
+- **9.3 Record:** This qualifies as a compiler/build correctness fix.
+  Its demonstrated consequence is incorrect executable code even when
+  linking succeeds.
+- **9.4 Record:** Backport the candidate alone to v7.3.6.
 
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the workspace and Git root, checked project-memory
-indexes, and located the candidate with a single-file subject search.
-`git log --format=fuller` verified the author, message, example, and
-trailers. Initial sandbox commands failed because `/tmp` had exhausted
-its inodes. The read-only checks succeeded on retry outside the sandbox.
-|
-| 2 | `git show --numstat` and the function-context diff verified the
-one-line replacement. Read `symbol_string()`, `get_symbol_pos()`,
-`__sprint_symbol()`, both formatter helpers, and the local printk format
-documentation. |
-| 3 | Ran line-limited blame, inspected the historical diffs and initial
-Git snapshot, checked release ancestry, and searched file- and author-
-scoped history. Read the UML maintainer entry. |
-| 4 | Ran `b4 dig -c ca6b181232d7`, then `-a` and `-w`. Fetched and
-parsed the compressed thread to verify its count, headers, and body.
-Direct web retrieval and broader archive queries failed, as recorded
-above. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace callback registration, panic and management-console
-callers, the separate address-saving path, and x86’s stack and register
-formatters. |
-| 6 | Checked the tag and Makefile, compared `HEAD`, the working file,
-and the candidate parent, ran the clean-apply check, and searched the
-target file’s history for related fixes. |
-| 7 | Read the last 20 local `arch/um` history entries and the UML
-`MAINTAINERS` and Kconfig entries. |
-| 8 | Compiled the checkout’s symbol-position and formatting functions
-against a synthetic symbol table. After correcting a test-stub
-signature, all four cases passed. At the boundary, direct lookup
-selected `next` and backtrace lookup produced `caller+0x55/0x55`. Two
-interior addresses and an unmapped address gave matching results across
-both formatters. |
-| 9 | Compared the verified impact, scope, test evidence, and
-applicability with the checked-out stable rules. The recommendation does
-not depend on unverified mailing-list history or trigger frequency. |
+| 1 | Located the commit by a path-limited subject search. `git show`
+verified the subject, author, body and complete trailer list. |
+| 2 | `git show --numstat --patch`, both local Makefiles, the top-level
+compiler flags and `arch/um/scripts/Makefile.rules` verified the counts,
+affected objects and flag ordering. The generated `.cmd` files confirmed
+the effective options. |
+| 3 | Ranged `git blame`, path-limited file and author histories, commit
+inspection, `MAINTAINERS`, and `git merge-base --is-ancestor`
+established provenance, release bounds and local prerequisites. A
+parent-to-HEAD comparison verified source parity for all three stub C
+files and the common rules. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four messages.
+Direct web access failed for some archive URLs. Initial `lei` queries
+also hit `/tmp` inode exhaustion or returned overly broad results. The
+corrected, dated `lei` searches completed and returned the original
+patch on the combined archive and zero matches on stable. |
+| 5 | Semcode was unavailable. `git grep` and source inspection traced
+address-space creation, handler registration, stub placement, handler
+return and the host’s frame lookup. |
+| 6 | The exact tag and Makefile verified v7.3.6. `git apply --check
+--verbose` passed. An isolated Kbuild used `ARCH=um`, Clang 22.1.8,
+`CONFIG_FRAME_POINTER=y`, and `CONFIG_INIT_STACK_ALL_ZERO=y`. Initial
+scratch setup encountered an unmatched export path, a missing scheduler
+header, and exhausted `/tmp` inodes. After correcting the scratch setup,
+both builds completed. |
+| 7 | The `MAINTAINERS` entry and the last 20 commits under `arch/um`
+and `arch/x86/um` verified subsystem ownership and activity. |
+| 8 | `llvm-objdump` showed `pushq %rbp` before the baseline syscall and
+no stack adjustment before the patched syscall. `llvm-nm` and `llvm-
+readelf` found no undefined helper or syscall-stub text relocation in
+this comparison. Both builds emitted the same unused `-mno-3dnow`
+warning. |
+| 9 | Compared the results with the checkout’s stable rules. Removed the
+temporary build and verified that the checkout’s UML files were
+unchanged. **Unverified:** full UML boot, Clang 23, 32-bit execution,
+and a newly introduced `memset` failure. The verdict rests on the
+verified x86-64 restorer defect. |
 
 **YES**
 
- arch/um/kernel/sysrq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/um/kernel/skas/Makefile | 10 ++++++++--
+ arch/x86/um/Makefile         |  3 +++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/arch/um/kernel/sysrq.c b/arch/um/kernel/sysrq.c
-index 13ee5666668dd..5a2c28e092949 100644
---- a/arch/um/kernel/sysrq.c
-+++ b/arch/um/kernel/sysrq.c
-@@ -18,7 +18,7 @@ static void _print_addr(void *data, unsigned long address, int reliable)
- {
- 	const char *loglvl = data;
+diff --git a/arch/um/kernel/skas/Makefile b/arch/um/kernel/skas/Makefile
+index 3384be42691f8..0df1e49300f66 100644
+--- a/arch/um/kernel/skas/Makefile
++++ b/arch/um/kernel/skas/Makefile
+@@ -40,8 +40,14 @@ targets += stub_exe.dbg stub_exe $(stub_exe_objs-y)
+ CFLAGS_stub.o := $(CFLAGS_NO_HARDENING)
+ CFLAGS_stub_exe.o := $(CFLAGS_NO_HARDENING)
  
--	printk("%s [<%08lx>] %s%pS\n", loglvl, address, reliable ? "" : "? ",
-+	printk("%s [<%08lx>] %s%pB\n", loglvl, address, reliable ? "" : "? ",
- 		(void *)address);
- }
+-# Clang will call memset() from __builtin_alloca() when stack variable
+-# initialization is enabled, which is used in stub_exe.c.
++# stub_signal_restorer() must not touch stack pointer, clang doesn't
++# always omit the frame pointer automatically
++CFLAGS_stub.o += -fomit-frame-pointer
++CFLAGS_stub_exe.o += -fomit-frame-pointer
++
++# Clang's stack var initialisation can use memset() or similar and that
++# cannot be done for this code since we embed/move the stub
++CFLAGS_stub.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
+ CFLAGS_stub_exe.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
  
+ UNPROFILE_OBJS := stub.o stub_exe.o
+diff --git a/arch/x86/um/Makefile b/arch/x86/um/Makefile
+index f9ea75bf43aca..100b68f601f92 100644
+--- a/arch/x86/um/Makefile
++++ b/arch/x86/um/Makefile
+@@ -47,4 +47,7 @@ include/generated/user_constants.h: $(obj)/user-offsets.s FORCE
+ UNPROFILE_OBJS := stub_segv.o
+ CFLAGS_stub_segv.o := $(CFLAGS_NO_HARDENING)
+ 
++# see arch/um/kernel/skas/Makefile - this goes into the stub
++CFLAGS_stub_segv.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
++
+ include $(srctree)/arch/um/scripts/Makefile.rules
 -- 
 2.53.0
 
