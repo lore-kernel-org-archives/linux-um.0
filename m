@@ -2,85 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC5A606A680
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 11:14:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBBD606A697
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3jX1FvdT;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fwornWeE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3megvBqZF/WK6NEqMZXo+jQsI1yPKUWsdi097YSBGX0=; b=3jX1FvdT3RAcX/
-	dpFFh2o1wubW8RUa1hcmPek9PTqiZdj6gTbwJoh2NvCphQ/lk14fFB9YPvOPKE1IMgixT2+8RPjTF
-	B6OlUUXlGVghHE35ZMTjWWOOlKdPMNtZQ7XylYsyOH1kMmqUcNiy4cXXNUWBdIQC9J+c3BETmL8eQ
-	EmEpICT3ZClS2V+fCN7D8K3/mS5Nad8V0nWKpsRloTmuNbimwcZ8EmHLwNZx1mJjTwgEX0xtdbNKL
-	RpGG0VERGfPN7o29+AmyZS1DURe8liCaQNFzOpC2hPJ077mgxYShWPr0088qnsB8YOvMQbCHAS0Zj
-	fNuV0I2Hm0qx5vpOrkXw==;
+	List-Owner; bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=; b=fwornWeEo/xi6l
+	y/QY75ZwzW287kPbXUV/V4Wy5uUla979FtLR2to1l8psQmv37VdRfahkJfLH+mvmoBI6dAHtwpbcL
+	e72zlZMtNVYGlAUmJae66dRQk7BTgPSe4YpJwUAWIp6KomAvZIHAMuTgeB4Ga5Vmdwy0aKs3fOgvX
+	c7HjY6lT+/rqmjdq2repZ3Gkym3EQMBrxN5wdZ3EwJZIGU9fQYCBC1h85OfeLYbOOFQIaklgIEelT
+	znhpJUJ3wXv6H74qPCq6kdh7H9Oc43Riik6ok+XngE2Z1m0MIdG6si1ZEgcK4g/q0R8LtxuKETZkq
+	J1plDE+OZJUKCK8Vt9zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbLs-00000007oGk-2Nyf;
-	Mon, 21 Dec 2026 11:14:48 +0000
-Received: from bambi.snowrabbit.org ([182.48.54.220])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbLo-00000007oGM-1q10
+	id 1xfgxT-00000008ddX-1fQ4;
+	Mon, 21 Dec 2026 17:13:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfgxR-00000008dc6-2KXa
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 11:14:46 +0000
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 94671C9336; Mon, 21 Dec 2026 20:14:40 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797851680;
-	bh=VXa/SsmD0yPM9soEgq8B1ootjWxQSDrYPpVJVPYJBKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=IPtNrmrqs4Dea0CnPJ19ig8LQhkwGK2ZvsMuWxUL1LO+OXvjuuQce9Wx7rLn3shjL
-	 RLo6e4fsdJFyAuuUo/rpJ04JWZAX8sC407ukRgWLOJhjomUb0kCgXaRF1UWtThxsbq
-	 HvgWPkXddz9IX2rRxvqxN3H1+NbysNrV45FR7PcremV/g1IhcFlXUK5V/wyxP77F+u
-	 B9GGwqbbQYOO85ewNmtCekhMJ1oZKwGzSBIZYoVPnAtuf0nb+P8cUeVMVKFJ7stcaN
-	 P5KyI0ku5uyZ6e0Izy/Rz7vUCIGvGzVINusm+pFu5iEEQTx7puVeuGnBPe2qquIYZA
-	 OyK8XhC2dOODA==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
+	Mon, 21 Dec 2026 17:13:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0144842452;
+	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EAE1F000D9;
+	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873236;
+	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lczgNs1WZuCpD1TGTbHfksE4wEd/qcKTNO/qLGsShkoDrODSje3Tu3LC347AzL2y1
+	 xLsdaH3fiW/mxxCoAbVgV0nIME61+PwWnt+j8C8OIQ7BTASQv17yTxrq75ffh5DYS+
+	 5XLYBissxZny3g52xcOh06P4T8GOYNocZNqrofdkjdjMYJTdAgpa2oMeG3qUsEQQwW
+	 NYVC3ah0ba3FhZSrjMhYVFPey35Zlcc8whTBf0X1m19FgrOYYfhaB0AIl5qIi7KIRP
+	 dm/2fJF7TnCJTPwENYT6wfwnC74wiWEMeWlNSbEa3HdzEqSvmQx/qAidb+ql/gnBof
+	 BoIHzx5YMcJHA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Suyuan Wang <stevewong@hust.edu.cn>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
 	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	virtualization@lists.linux.dev,
+	Johannes Berg <johannes.berg@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	richard@nod.at,
+	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
-Date: Mon, 21 Dec 2026 20:14:20 +0900
-Message-ID: <20261221.rfcv13-reply-mst.zakinko@snowrabbit.org>
-In-Reply-To: <20261209124715-mutt-send-email-mst@kernel.org>
-References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-	<20261209124715-mutt-send-email-mst@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: Don't clean up NAPI that was never set up
+Date: Mon, 21 Dec 2026 11:48:57 -0500
+Message-ID: <20261221171316.1184659-22-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_031445_190903_D0D20ED7 
-X-CRM114-Status: GOOD (  41.88  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,361 +78,372 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 12:48:07PM -0500, Michael S. Tsirkin wrote:
-> > The second open issue, completing the checksum at input under nf/BPF
-> > programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
->
-> So we can alleviate this a bit by detecting that someone is
-> looking at the packet and only doing all of these tricks then?
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Thank you, I tried it to see what it takes and what it gives.
+[ Upstream commit 1d7d3e3129ac959233b7832f9374140752afa551 ]
 
-Most of what can look at a packet between the tap and the wire already
-has a static key: ingress_needed_key, egress_needed_key and
-tcx_needed_key for the tc and tcx hooks, tcf_sw_enabled_key for
-classifiers that run in software, generic_xdp_needed_key. Netfilter
-has one key per family and hook, nf_hooks_needed[][], so I added a
-counter that nf_static_key_inc() and nf_static_key_dec() move along
-with those, for any family and hook. Open vSwitch has no key either,
-so a datapath moves the same counter when it is created and destroyed.
-One helper in net/core/dev.c says whether any of these is on. As all
-of them do, it answers for the whole host and not for a namespace or a
-device, and I think it has to: a packet from a tap can be forwarded
-into any namespace and out of any device.
+vector_net_open() calls vector_net_close() on any failure once
+vp->fds is set, and vector_net_close() then runs napi_disable() and
+netif_napi_del() unconditionally. But the NAPI context is only added
+and enabled after build_transport_data() and the header buffer
+allocations, so a failure in any of those disables a NAPI context that
+was never added. napi_disable() locks n->dev, which is still NULL:
 
-The sysctl of patch 7 was the natural place for it. I gave it a third
-value: 0 never validates, 1 always, as now, and 2 only while the helper
-says someone can look. It is consulted where the sysctl already is,
-once per CHECKSUM_PARTIAL packet. The default is still 1.
+  ip link set vec0 up   (vec0:transport=gre,...,rx_key=1, no tx_key)
+  Kernel panic - not syncing: Kernel mode fault at addr 0x910
+   napi_disable+0x4e/0x9e
+   vector_net_close+0x2b9/0x87d
+   vector_net_open+0x105d/0x106f
+   __dev_open+0x244/0x334
 
-With 2 and nothing attached, a packet whose csum_start matches no
-transport header goes through as it does without the series, and a GSO
-packet with csum_start 4 bytes off is accepted. After "nft add chain
-inet t c { type filter hook forward priority 0; }" the first has its
-checksum completed and the second gets EINVAL; after the table is
-deleted both go through again. A clsact qdisc on some other device,
-an nft chain in another network namespace, and an Open vSwitch datapath
-switch it on in the same way.
+Record in vp->napi_enabled whether vector_net_open() got as far as
+enabling NAPI, and only disable and delete it in vector_net_close()
+when it did. NAPI is still enabled only after the queues and buffers
+that vector_poll() uses are set up.
 
-What I measured does not make a strong case for it, though.
+Found with a static analysis tool and checked by hand.
 
-The check itself is cheap. Writing the same IPv4/TCP frame with
-NEEDS_CSUM into a tap, in an arm64 VM, the median over 31 rounds is 271
-ns per frame with 1, 266 ns with 0 and 267 ns with 2 and nothing
-attached; with the nft chain it is 266, 263 and 269. A frame without
-NEEDS_CSUM, which is not checked with any of the three, takes 273 ns
-with nothing attached. So the check is some 4 ns, about 2% of a write,
-and the measurement does not resolve much less than that.
-
-And it does not help the program named in the open issue, because that
-program is itself someone looking. I bridged two taps and put a tc
-pedit on the egress of the second that sets one payload byte and has no
-csum action. A TCP packet written with NEEDS_CSUM leaves with a correct
-checksum on the base and with the series. So does a VXLAN packet on
-4789 with a partial inner checksum, since patch 10. The same packet on
-8472, or behind GUE, is not followed: with v13 its checksum is
-completed at ingress, the byte is edited afterwards, and it leaves with
-a wrong TCP checksum. Value 2 does not change that, as the clsact
-qdisc the pedit sits on is what turns the validation on. Without the
-pedit, value 2 does leave that packet alone.
-
-So it would restore the old behaviour, and the old cost, on hosts that
-have no netfilter, tc or XDP anywhere, and nowhere else.
-
-It also leaves things uncovered, and the list is open-ended, which is
-what worries me most: a hook attached while a packet is queued behind
-ingress sees that packet unvalidated; a native XDP program on the
-device, LWT BPF programs and xfrm policies have no key; and anything
-that takes packets through an rx_handler would have to register
-itself.
-
-For the pedit case itself v14 has something else, a patch of its own.
-The checksum is still completed at ingress, and an skb extension notes
-where it was stored, what was stored and what the field held before.
-Where the packet leaves the stack the sum is taken again from the
-note, and the checksum is stored anew if something wrote to the packet
-in between. With that the 8472 and GUE packets above leave with a
-right TCP checksum, and with the patch below on top, with value 2 as
-well. It has costs of its own, which are in the v14 cover letter: what
-a hook saw can differ from what leaves once something behind the hook
-edits the packet, it takes the last skb extension id, and it does not
-reach an edit behind a veth pair or a packet delivered to the host
-itself.
-
-I have not put the third value into v14. It is below as a patch on top
-of v14, so that it can be looked at. If it is what you had in mind, I
-can add it to the next round.
-
-Showta
-
--- >8 --
-Subject: [PATCH] net: virtio_net_hdr_validate=2, validate only while packets
- are observed
-
-A sketch of what Michael suggested on v13: do the validation, and the
-software checksum that follows a mismatch, only while something that
-can look at a packet between ingress and egress is attached.
-
-The stack has static keys for most of these already: the ingress,
-egress and tcx hooks, classifiers that run in software, generic XDP.
-net_skb_observed() is true while any of them is on, or while a counter
-is that netfilter bumps for every hook it registers, of any family, and
-openvswitch for every datapath.  All of this is for the whole host: a
-packet that enters through a tap can be forwarded into any network
-namespace and out of any device.
-
-The sysctl gets a third value for it.  With 2 the answer is taken once
-per CHECKSUM_PARTIAL packet, where the sysctl is consulted already.
-The default stays 1.
-
-Not covered: a hook attached while a packet is queued behind ingress, a
-native XDP program, LWT BPF programs, xfrm policies, packet sockets.
-
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
+Link: https://patch.msgid.link/20261119-uml-vector-napi-v1-1-b3751cf4fa60@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/admin-guide/sysctl/net.rst |  4 +++
- include/linux/netdevice.h                | 11 ++++++
- include/linux/virtio_net.h               | 18 +++++++---
- net/core/dev.c                           | 44 +++++++++++++++++++++++-
- net/core/sysctl_net_core.c               | 12 ++++---
- net/netfilter/core.c                     |  2 ++
- net/openvswitch/datapath.c               |  2 ++
- 7 files changed, 84 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index 22faaebfcf09..5e99f6550630 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -258,6 +258,10 @@ When disabled, the header is trusted not to corrupt the packet, and the
- checksum is offloaded to hardware (or not verified if it never reaches
- hardware). This is only safe if no protocol is processing the packets.
- 
-+With 2, the packet is validated only while something that can look at
-+packets is attached anywhere on the host: a netfilter hook, a tc or tcx
-+classifier, generic XDP or an openvswitch datapath.
-+
- The setting is per network namespace, but only writable by the host
- root: it is read-only in a network namespace owned by a user namespace
- other than the initial one, so root there cannot disable the validation.
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 171ea992ad63..16368fa70548 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3595,6 +3595,17 @@ static inline bool dev_validate_header(const struct net_device *dev,
- 	return false;
- }
- 
-+/* Is anything attached that can look at a packet between the point
-+ * where it enters the stack and the point where it leaves: a netfilter
-+ * hook, a tc or tcx classifier, generic XDP, or a datapath that
-+ * registered itself with net_skb_observer_inc()?  The answer is for the
-+ * whole host, not for one network namespace or device, as a packet
-+ * can go on to any of them.
-+ */
-+bool net_skb_observed(void);
-+void net_skb_observer_inc(void);
-+void net_skb_observer_dec(void);
-+
- static inline bool dev_has_header(const struct net_device *dev)
- {
- 	return dev->header_ops && dev->header_ops->create;
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 18bbff300354..d968d801f12a 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -95,15 +95,23 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
- 	return (struct iphdr *)(skb->data + nhoff);
- }
- 
-+/* Values of net.core.virtio_net_hdr_validate. */
-+enum {
-+	VIRTIO_NET_HDR_VALIDATE_OFF,
-+	VIRTIO_NET_HDR_VALIDATE_ON,
-+	/* Only while something that can look at packets is attached. */
-+	VIRTIO_NET_HDR_VALIDATE_AUTO,
-+};
-+
- /* Defined in net/core/dev.c, enabled while any network namespace
-- * has net.core.virtio_net_hdr_validate set to 0.
-+ * has net.core.virtio_net_hdr_validate set to something other than 1.
-  */
- DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
- 
- static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- {
- 	const struct net *net;
--	bool disabled;
-+	u8 mode;
- 
- 	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
- 		return false;
-@@ -113,10 +121,12 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- 	 */
- 	rcu_read_lock();
- 	net = dev_net_rcu(skb->dev);
--	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
-+	mode = READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
- 	rcu_read_unlock();
- 
--	return disabled;
-+	if (mode == VIRTIO_NET_HDR_VALIDATE_AUTO)
-+		return !net_skb_observed();
-+	return mode == VIRTIO_NET_HDR_VALIDATE_OFF;
- }
- 
- /* nsh_gso_segment() gives up once the GSO recursion count passes
-diff --git a/net/core/dev.c b/net/core/dev.c
-index ff2ac808ba75..e0ffea3549db 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -2432,7 +2432,7 @@ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
- EXPORT_SYMBOL(netstamp_needed_key);
- 
- /* Enabled while any network namespace has net.core.virtio_net_hdr_validate
-- * set to 0.
-+ * set to something other than 1.
-  */
- DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
- EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
-@@ -6019,6 +6019,48 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
- 
- static DEFINE_STATIC_KEY_FALSE(generic_xdp_needed_key);
- 
-+/* Observers that have no static key of their own here: netfilter
-+ * hooks of any family, the openvswitch datapath.
-+ */
-+static DEFINE_STATIC_KEY_FALSE(net_skb_observers_key);
-+
-+void net_skb_observer_inc(void)
-+{
-+	static_branch_inc(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observer_inc);
-+
-+void net_skb_observer_dec(void)
-+{
-+	static_branch_dec(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observer_dec);
-+
-+bool net_skb_observed(void)
-+{
-+#ifdef CONFIG_NET_INGRESS
-+	if (static_branch_unlikely(&ingress_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_EGRESS
-+	if (static_branch_unlikely(&egress_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_XGRESS
-+	if (static_branch_unlikely(&tcx_needed_key))
-+		return true;
-+#endif
-+#ifdef CONFIG_NET_CLS_ACT
-+	/* Classifiers on a qdisc that is not clsact or ingress. */
-+	if (static_branch_unlikely(&tcf_sw_enabled_key))
-+		return true;
-+#endif
-+	if (static_branch_unlikely(&generic_xdp_needed_key))
-+		return true;
-+	return static_branch_unlikely(&net_skb_observers_key);
-+}
-+EXPORT_SYMBOL_GPL(net_skb_observed);
-+
- int do_xdp_generic(const struct bpf_prog *xdp_prog, struct sk_buff **pskb)
- {
- 	struct bpf_net_context __bpf_net_ctx, *bpf_net_ctx;
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index fc4e0e9e865d..74537ac9f871 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -706,6 +706,7 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
- 					  size_t *lenp, loff_t *ppos)
- {
- 	u8 *value = table->data;
-+	bool was_on, is_on;
- 	u8 old, new;
- 	int ret;
- 
-@@ -720,8 +721,10 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
- 	old = READ_ONCE(*value);
- 	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
- 	new = READ_ONCE(*value);
--	if (write && !ret && old != new) {
--		if (new)
-+	was_on = old == VIRTIO_NET_HDR_VALIDATE_ON;
-+	is_on = new == VIRTIO_NET_HDR_VALIDATE_ON;
-+	if (write && !ret && was_on != is_on) {
-+		if (is_on)
- 			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- 		else
- 			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
-@@ -798,7 +801,7 @@ static const struct ctl_table netns_core_table[] = {
- 		.mode		= 0644,
- 		.proc_handler	= virtio_net_hdr_validate_sysctl,
- 		.extra1		= SYSCTL_ZERO,
--		.extra2		= SYSCTL_ONE
-+		.extra2		= SYSCTL_TWO
- 	},
- 	/* sysctl_core_net_init() will set the values after this
- 	 * to readonly in network namespaces
-@@ -914,7 +917,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
- 	tbl = net->core.sysctl_hdr->ctl_table_arg;
- 	unregister_net_sysctl_table(net->core.sysctl_hdr);
- 	BUG_ON(tbl == netns_core_table);
--	if (!net->core.sysctl_virtio_net_hdr_validate)
-+	if (net->core.sysctl_virtio_net_hdr_validate !=
-+	    VIRTIO_NET_HDR_VALIDATE_ON)
- 		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- #if IS_ENABLED(CONFIG_RPS)
- 	kfree(net->core.rps_default_mask);
-diff --git a/net/netfilter/core.c b/net/netfilter/core.c
-index 44c856c1e621..cd327dd0f9f0 100644
---- a/net/netfilter/core.c
-+++ b/net/netfilter/core.c
-@@ -358,6 +358,7 @@ static inline bool __maybe_unused nf_egress_hook(const struct nf_hook_ops *reg,
- 
- static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
- {
-+	net_skb_observer_inc();
- #ifdef CONFIG_JUMP_LABEL
- 	int hooknum;
- 
-@@ -373,6 +374,7 @@ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
- 
- static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
- {
-+	net_skb_observer_dec();
- #ifdef CONFIG_JUMP_LABEL
- 	int hooknum;
- 
-diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index b2a0b09fd4a5..c71e9b0807e8 100644
---- a/net/openvswitch/datapath.c
-+++ b/net/openvswitch/datapath.c
-@@ -1926,6 +1926,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
- 
- 	ovs_net = net_generic(ovs_dp_get_net(dp), ovs_net_id);
- 	list_add_tail_rcu(&dp->list_node, &ovs_net->dps);
-+	net_skb_observer_inc();
- 
- 	ovs_unlock();
- 
-@@ -1974,6 +1975,7 @@ static void __dp_destroy(struct datapath *dp)
+LLM Generated explanations, may be completely bogus:
+
+The 7.3.6 tree still panics if a UML vector device is brought up and
+`vector_net_open()` fails before NAPI is registered. The fix is a small,
+tested guard around that cleanup and should be backported here.
+
+## Phase 1: Commit message forensics
+
+**Step 1.1:** Record: [um: vector] [Don't] [clean up NAPI that was never
+set up]. The subject is a bug fix: `vector_net_close()` tears down a
+NAPI context `vector_net_open()` never registered.
+
+**Step 1.2:** The committed message carries Co-developed-by and Signed-
+off-by Kaixuan Li, Signed-off-by Suyuan Wang, Acked-by Anton Ivanov,
+Link to the lore thread, and Signed-off-by Johannes Berg. The pipeline
+Signed-off-by was ignored.
+
+The original submission, recovered with `b4`, also had `Fixes:
+b35507a4cfb2 ("um: Migrate vector drivers to NAPI")` and `Cc:
+stable@vger.kernel.org`. Those lines are not in the committed message.
+Below the patch delimiter the author reported a UML test.
+
+**Step 1.3:** Record: Once `vp->fds` is set, any later failure in
+`vector_net_open()` calls `vector_net_close()`. Close always runs
+`napi_disable()` and `netif_napi_del()`, but NAPI is added only after
+`build_transport_data()` and the header-buffer allocations.
+`napi_disable()` then locks `n->dev`, which is still NULL. Symptom: `ip
+link set vec0 up` on a GRE vector device with `rx_key` and no `tx_key`
+panics: `Kernel mode fault at addr 0x910` in `napi_disable`, called from
+`vector_net_close` from `vector_net_open` from `__dev_open`. Root cause
+is cleanup of a NAPI context that was never added.
+
+**Step 1.4:** Record: This is an explicit bug fix, not a disguised
+cleanup. The new flag exists only so close can skip teardown that never
+happened.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: `arch/um/drivers/vector_kern.c` and
+`arch/um/drivers/vector_kern.h`, +8/−2 in the submitted patch.
+Functions: `vector_net_close()`, `vector_net_open()`, and `struct
+vector_private`. Single-driver surgical fix.
+
+**Step 2.2:** Record:
+- Close used to call `napi_disable()` and `netif_napi_del()` whenever
+  `vp->fds` was non-NULL. It now does that only when `vp->napi_enabled`
+  is set, then clears the flag.
+- Open sets `vp->napi_enabled = true` immediately after `napi_enable()`.
+- The header gains a `bool napi_enabled` next to `opened`.
+
+**Step 2.3:** Record: Logic / memory-safety fix. `napi_disable()` does
+`netdev_lock(n->dev)`, which is `mutex_lock(&dev->lock)`.
+`netif_napi_del()` does the same through `__netif_napi_del()`.
+`napi->dev` is assigned only in `netif_napi_add_weight_locked()`. A NAPI
+struct that was never added still has a NULL `dev`, so both calls fault.
+The flag records that `napi_enable()` ran.
+
+**Step 2.4:** Record: The change is obviously correct and minimal.
+`alloc_netdev_mqs()` uses `kvzalloc_flex()`, and `kvzalloc()` sets
+`__GFP_ZERO`, so the new bool starts false. There is one `napi_enable()`
+site, and it is immediately followed by the flag set, before the IRQ
+requests that can still `goto out_close`. A later successful close
+clears the flag, so a repeated open starts clean. No new API, no locking
+change, no public struct.
+
+## Phase 3: Git history
+
+**Step 3.1:** Record: In v7.3.6, `napi_disable(&vp->napi)` /
+`netif_napi_del(&vp->napi)` come from `b35507a4cfb26` (`um: Migrate
+vector drivers to NAPI`, 2022-03-11, `v5.17-rc6-7`). That commit is an
+ancestor of v7.3.6. The NULL-pointer fault specifically needs
+`413f0271f3966` (`net: protect NAPI enablement with netdev_lock()`,
+2025-01-15, `v6.13-rc6-1128`), which is also an ancestor of v7.3.6.
+v7.3.6's `napi_disable()` is `netdev_lock(n->dev)`.
+
+**Step 3.2:** Record: The committed message has no `Fixes:` tag. The
+mailing-list copy fixes `b35507a4cfb26`, which is in this tree. The
+early `goto out_close` after `vp->fds` is assigned is also in v7.3.6.
+
+**Step 3.3:** Record: Standalone. Recent vector commits after the v7.3.6
+tag touch the same file, including `6d5e2ea6f6384`, which rewrote the
+`netif_napi_add_weight()` call. That rewrite is context only. This fix
+does not depend on it.
+
+**Step 3.4:** Record: Suyuan Wang has this one vector change. Anton
+Ivanov, author of the NAPI migration, Acked it. Johannes Berg committed
+it upstream as `1d7d3e3129ac` on 2026-12-02. That upstream commit is not
+an ancestor of v7.3.6 (tag date 2026-11-23).
+
+**Step 3.5:** Record: No functional prerequisite.
+`napi_enable(&vp->napi)` already exists in v7.3.6, and the bool is
+private to this driver.
+
+## Phase 4: Mailing list
+
+**Step 4.1:** Record: `b4 dig` found a single v1:
+https://patch.msgid.link/20261119-uml-vector-
+napi-v1-1-b3751cf4fa60@gmail.com (Suyuan Wang, 2026-11-19). Lore HTML
+returned 403; the full thread was read from the `b4` mbox. No NAK and no
+later revision. Anton Ivanov replied the next day with `Acked-By`. The
+author tested UML with `seccomp=on`: a GRE device missing `tx_key`
+panics without the patch and returns `-EINVAL` with it, including a
+repeated attempt. A raw vector device on the host's `lo` still goes up
+and down twice.
+
+**Step 4.2:** Record: To Anton Ivanov, Johannes Berg, and Richard
+Weinberger; Cc `linux-um` and `linux-kernel`. The vector author Acked,
+and the UML maintainer applied it.
+
+**Step 4.3:** Record: The bug report is the patch itself, with a
+concrete `ip link set` command and a panic trace. One reporter,
+reproduced by the author. Trigger is an administrator configuration
+error, not an unprivileged syscall.
+
+**Step 4.4:** Record: Single patch, not a series.
+
+**Step 4.5:** Record: A stable-list search returned 403, so a separate
+stable-list thread was not verified. The submission itself is a stable
+nomination via `Cc: stable@vger.kernel.org`.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: `vector_net_close`, `vector_net_open`, and `struct
+vector_private`.
+
+**Step 5.2:** Record: `vector_netdev_ops.ndo_open` is `vector_net_open`;
+`ndo_stop` is `vector_net_close`. `__dev_open()` calls `ndo_open`. The
+IFF_UP change path calls `__dev_open()`, which is `ip link set up`. The
+only other caller of close is the `out_close` label in open.
+
+**Step 5.3:** Record: Close calls `napi_disable()` and
+`netif_napi_del()`, both of which take `netdev_lock()` on `napi->dev`.
+Open calls `build_transport_data()`, then queue or header allocation,
+then `netif_napi_add_weight()` and `napi_enable()`.
+
+**Step 5.4:** Record: Reachable from `ip link set vec0 up` as
+root/CAP_NET_ADMIN inside a UML guest built with
+`CONFIG_UML_NET_VECTOR`. `build_gre_transport_data()` returns `-EINVAL`
+when `rx_key` is set and `tx_key` is not, after `vp->fds` is already set
+and before NAPI setup. Header `kmalloc` failure takes the same
+`out_close` path. If `vp->fds` itself is NULL, close returns before the
+NAPI calls, so that particular failure does not panic.
+
+**Step 5.5:** Record: One `napi_enable()` site and one teardown site. No
+sibling copy of this bug in the driver.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
+is `v7.3.6-9106-gd1461b6bd0c5b`; Makefile `VERSION/PATCHLEVEL/SUBLEVEL`
+is 7.3.6). v7.3.6's `vector_net_close()` still calls `napi_disable()`
+and `netif_napi_del()` unconditionally after the `vp->fds` check.
+v7.3.6's `vector_net_open()` still `goto out_close` on
+`build_transport_data()` failure and on header-buffer allocation failure
+before `napi_enable()`. The bug is in this tree. Upstream `1d7d3e3129ac`
+is not an ancestor of v7.3.6.
+
+**Step 6.2:** Record: Minor context adjustment. Against the v7.3.6
+files, the close hunk applies at an offset and the header hunk applies.
+The open hunk does not apply as a blob because its context includes the
+`NAPI_POLL_WEIGHT` branch added by `6d5e2ea6f6384`, which is not in
+v7.3.6. The resolution is to set `vp->napi_enabled = true` on the
+existing line after `napi_enable(&vp->napi)`. No other edit is required.
+
+**Step 6.3:** Record: v7.3.6 has no `napi_enabled` field and no other
+guard on this teardown.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: `arch/um` vector network driver,
+`CONFIG_UML_NET_VECTOR`. Criticality: PERIPHERAL. It affects UML guests
+that use the vector tap/raw/GRE/L2TPv3 transports, not every Linux
+system.
+
+**Step 7.2:** Record: The driver has been in tree since 2017 and is
+still receiving fixes. The faulty teardown has been there since the 2022
+NAPI conversion; the NULL-lock panic has been there since
+`netdev_lock()` was added in the 6.14 cycle. Both are in 7.3.6.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Platform-specific and config-specific. UML guests
+with `CONFIG_UML_NET_VECTOR`.
+
+**Step 8.2:** Record: Trigger is bringing the device up when open fails
+after the file descriptors exist and before NAPI is enabled. The
+practical case is GRE with `rx_key` and no `tx_key`. Header allocation
+failure is the same path under memory pressure. An administrator runs
+the command. It is not an unprivileged userspace trigger.
+
+**Step 8.3:** Record: Kernel panic of the UML guest. Severity: CRITICAL
+for that guest. Without the fix, the error path never reaches the later
+`kfree`s; the fault happens first.
+
+**Step 8.4:** Record: Benefit is high for the users who hit it: a one-
+command panic becomes `-EINVAL`, and a normal raw device still opens and
+closes. Risk is very low: two files, a zeroed private bool, and no
+behavior change on the successful open/stop path. The author tested both
+the failing GRE case (including a repeat) and a working raw device
+up/down twice.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For backporting: reproduced UML panic, code path confirmed
+in 7.3.6, `napi_disable()` and `netif_napi_del()` both lock `napi->dev`,
+that pointer is NULL until `netif_napi_add_weight_locked()`, the private
+struct is zeroed, the fix is eight lines, the vector author Acked it,
+the UML maintainer applied it, and the author nominated it for stable
+against a commit that is in this tree.
+
+Against: UML-only, and the usual trigger is an administrator
+configuration error rather than an unprivileged attack. The open hunk
+needs a one-line context adjustment because of an unrelated NAPI-weight
+change that is not in v7.3.6.
+
+Unresolved: the stable-list archive search returned 403, and the exact
+fault address `0x910` was not recomputed as an offset of `struct
+net_device`. The NULL `mutex_lock` is verified.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Author UML test plus Ack from the
+   driver author. The flag is set only after `napi_enable()` and cleared
+   on teardown.
+2. Fixes a real bug that affects users? PASS. `ip link set vec0 up`
+   panics a UML guest.
+3. Important issue? PASS. Kernel panic. CRITICAL for
+   `CONFIG_UML_NET_VECTOR` guests.
+4. Small and contained? PASS. Two files, one driver, about eight lines.
+5. No new features or APIs? PASS. Internal bool only.
+6. Can apply to this tree? PASS. Close and header hunks apply to v7.3.6.
+   The open hunk is the same one-line assignment after the existing
+   `napi_enable()`.
+
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as an ordinary crash fix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The guest panics on a
+normal device-up error path, the repair is local and already tested, and
+it does not need any other commit that is absent here.
+
+Verification:
+- [Phase 1] Commit message and diff match upstream `1d7d3e3129ac`;
+  pipeline tags ignored.
+- [Phase 1] `b4` mbox shows `Fixes: b35507a4cfb2`, `Cc:
+  stable@vger.kernel.org`, and the UML test note.
+- [Phase 2] v7.3.6 close calls `napi_disable`/`netif_napi_del`
+  unconditionally; open `goto out_close` happens before `napi_enable` on
+  transport and header-buffer failure.
+- [Phase 2] `napi_disable()` and `__netif_napi_del()` in v7.3.6 both
+  call `netdev_lock(n->dev)`; `napi->dev` is set in
+  `netif_napi_add_weight_locked()`.
+- [Phase 2] `alloc_netdev_mqs()` uses `kvzalloc_flex()` → `kvzalloc()`
+  with `__GFP_ZERO`.
+- [Phase 3] `git blame v7.3.6`: NAPI teardown from `b35507a4cfb26`
+  (v5.17); `netdev_lock` in `napi_disable` from `413f0271f3966` (v6.14).
+  Both `merge-base --is-ancestor` of v7.3.6.
+- [Phase 3] `git log -S napi_disable -- arch/um/drivers/vector_kern.c`
+  shows only the NAPI migration.
+- [Phase 3] Upstream `1d7d3e3129ac` is not an ancestor of v7.3.6 or of
+  this branch; local cherry-pick is `20d921ac13a8f`.
+- [Phase 4] `b4 dig -c 1d7d3e3129ac` and `-a`/`-w`: v1 only; To Anton
+  Ivanov, Johannes Berg, Richard Weinberger; Cc linux-um. Anton Acked.
+  Lore WebFetch and stable-list curl returned 403.
+- [Phase 5] `ndo_open`/`ndo_stop` wired to these functions; `__dev_open`
+  called from the IFF_UP path. GRE `rx_key` without `tx_key` returns
+  `-EINVAL` from `build_gre_transport_data()`.
+- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  7.3.6. `git apply --check` of the commit onto v7.3.6 files: close and
+  header hunks apply; open hunk fails on `NAPI_POLL_WEIGHT` context from
+  `6d5e2ea6f6384`, which `git log v7.3.6..HEAD` shows is not in v7.3.6.
+- [Phase 7] `CONFIG_UML_NET_VECTOR` in `arch/um/drivers/Kconfig`, built
+  from `vector_kern.o`.
+- [Phase 8] Failure mode is a UML kernel fault in `napi_disable` during
+  device open. Exact address `0x910` is the author's report; the NULL
+  lock is verified in this tree.
+- UNVERIFIED: separate stable-list discussion (HTTP 403). UNVERIFIED:
+  numeric fault address `0x910` as `offsetof(struct net_device, lock)`.
+
+**YES**
+
+ arch/um/drivers/vector_kern.c | 9 +++++++--
+ arch/um/drivers/vector_kern.h | 1 +
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index c36858dac417a..b0f452bcfeaa5 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -1137,8 +1137,12 @@ static int vector_net_close(struct net_device *dev)
+ 		um_free_irq(vp->tx_irq, dev);
+ 		vp->tx_irq = 0;
  	}
+-	napi_disable(&vp->napi);
+-	netif_napi_del(&vp->napi);
++	/* vector_net_open() may fail before setting up NAPI */
++	if (vp->napi_enabled) {
++		napi_disable(&vp->napi);
++		netif_napi_del(&vp->napi);
++		vp->napi_enabled = false;
++	}
+ 	if (vp->fds->rx_fd > 0) {
+ 		if (vp->bpf)
+ 			uml_vector_detach_bpf(vp->fds->rx_fd, vp->bpf);
+@@ -1256,6 +1260,7 @@ static int vector_net_open(struct net_device *dev)
+ 	netif_napi_add_weight(vp->dev, &vp->napi, vector_poll,
+ 			      get_depth(vp->parsed));
+ 	napi_enable(&vp->napi);
++	vp->napi_enabled = true;
  
- 	list_del_rcu(&dp->list_node);
-+	net_skb_observer_dec();
+ 	/* READ IRQ */
+ 	err = um_request_irq(
+diff --git a/arch/um/drivers/vector_kern.h b/arch/um/drivers/vector_kern.h
+index 417834793658f..bdbaeb86817db 100644
+--- a/arch/um/drivers/vector_kern.h
++++ b/arch/um/drivers/vector_kern.h
+@@ -120,6 +120,7 @@ struct vector_private {
  
- 	/* OVSP_LOCAL is datapath internal port. We need to make sure that
- 	 * all ports in datapath are destroyed first before freeing datapath.
+ 	bool rexmit_scheduled;
+ 	bool opened;
++	bool napi_enabled;
+ 	bool in_write_poll;
+ 	bool in_error;
+ 
+-- 
+2.53.0
+
 
