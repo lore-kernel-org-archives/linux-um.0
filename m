@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A30960A5BCF
-	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BEA6095103
+	for <linux-um@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LxAXn/iN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qZogHoWl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=; b=LxAXn/iN8/SCSz
-	mcp1GzCjLe343mM8PVyHuViVBY668sBvsqG7xmBOq2ij0vXdH0NLV3BVBykBFybWO0pKc+mdcsCNB
-	o5gsCM7rzgQDkn24yEBFKt/oyQPUiBtx1iC5OpM+B6mQ7WKZmGFN6tut5R3cT+6YEdb15Va1EwKyw
-	31F8CdnzS+K8CWQTAIVc9EOnOps7vkcZMHexc3gLphs4eTII6WQA8JSgugiv2GWmuzpp47lMIrvyX
-	+Sf3WNCtKSI0Bc50K9Ib6xcN5TDiOHlyr4FmYbmmYsnZWwB2L74ho8RSZLsKJ13EsFJMeEj+529f8
-	T8FRL98jDIKXIXpS6RtA==;
+	List-Owner; bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=; b=qZogHoWlGrDHc2
+	8BCmoMR8OGffMtHaY01ZUnb893Aqbukm7tTyB5i1sKs1puw+m5LStEtHxnUzsSNYZwmOizOoh2Opp
+	GIvlFmxPe33Tb3LAtd/hAZr5uKpsmMcqjoxB3y8amH9R6EyTRS53ZWKQCD8s19o05NCJwESFK/kEz
+	4gJYsgUu7YEQAKN8dHCJ9TY8gtm0u6tkCYl8RM45HWMzHH1TQKu4cWM5BfzIbRRLuGh2xSfIBVbuT
+	ZNKYcrqfxqxWbVUqCrXa9cZx4HFvYVS9jJyKWQM7ScbkIs98+H8sh8zhykzRNZI0FVVRWRe8dvyuD
+	EFr6h3DF0s3NT+zgJcTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgy0-00000008dvW-42hJ;
-	Mon, 21 Dec 2026 17:14:32 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfh36-00000008fk9-2oUk;
+	Mon, 21 Dec 2026 17:19:48 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxy-00000008du3-2bqN
+	id 1xfh35-00000008fjq-244e
 	for linux-um@lists.infradead.org;
-	Mon, 21 Dec 2026 17:14:30 +0000
+	Mon, 21 Dec 2026 17:19:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6287A451D6;
-	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308DD1F00AC4;
-	Mon, 21 Dec 2026 17:14:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9A0A7622A3;
+	Mon, 21 Dec 2026 17:19:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA31F000DC;
+	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873270;
-	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
+	s=k20260515; t=1797873586;
+	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fM6jv1h2204qmZ9vyDZ8Jd4JsedDr/V1aQsBWkHp38dJM5zla+x2zVU7qw0eBghVJ
-	 2M+/NzcuJFs9DC4PZeEN7y5Rs52h7+l/B+Q+5Ui0KUaFF/K95+EyiksXwC//NgL4Ck
-	 QGG+f3VktNLDrV5WZEzypdKhoFhUXcb7t10hig/5TVWDXiq7pCX6X/G2CJOD5w3dsF
-	 DQC5ZV3Meu+yUrhTBZLNPnylhLZoSkm0Z+mchTsikBV3UINIg6UBWoLdfDHb15JvU1
-	 iUo8EyJhrSDtJ1SzuiyBHikVE5oip8YrwfMN5bjqetgC4cueKk09JGTrW22hdd3SGS
-	 x6/slXZRQtmEQ==
+	b=MtjZ4VLX1VNAF7PMbjelaSApXSeoJw9wguVJjvki0CpWJv6pfvIm0tIw0lAh+TZfA
+	 cQMAOmpPHB9JPIutFeeEXTEMzwNysbABqX8tvIVXx4uFpniab2DYmK4gE7cZw4fgtC
+	 egyLNunKjpDYqMgT3zo54MOdI2HyUZqiEhIoN6EDD7tBNXX+UC0jV8wpaWnFSKU2ge
+	 LI5YNEXFW4196oKvo5HOEIZYfv5Ms2L6u0S9Ss9o9HqLDbn6YyNtikZsqtd4sax28s
+	 zrJhqij1cKVEjzkRo2egmYS3/DNUUsohNYYpdITudBba0t/Gtb4YxUu+WbSQvFECi4
+	 W6zPnuQmJsQmg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Bommarito <michael.bommarito@gmail.com>,
-	Richard Weinberger <richard@nod.at>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	richard@nod.at,
 	anton.ivanov@cambridgegreys.com,
 	johannes@sipsolutions.net,
 	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: virtio_uml: fix heap overflow in vhost_user_get_config()
-Date: Mon, 21 Dec 2026 11:49:14 -0500
-Message-ID: <20261221171316.1184659-39-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: reject too many interface arguments
+Date: Mon, 21 Dec 2026 11:52:04 -0500
+Message-ID: <20261221171316.1184659-209-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,288 +85,299 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michael Bommarito <michael.bommarito@gmail.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit e6d11b42861a469a66b1576f7dade053343cfd03 ]
+[ Upstream commit 9756ecdbffe61797fe1c81bc62ca48eaa27d4055 ]
 
-vhost_user_get_config() sizes its reply buffer from header + payload:
+uml_parse_vector_ifspec() stores parsed key/value pairs in the fixed
+struct arglist token and value arrays, which are both sized to MAXVARGS.
+The parser increments numargs as it discovers pairs, but it never checks
+whether another slot is still available before writing into the arrays.
 
-	size_t payload_size = sizeof(msg->payload.config) + cfg_size;
-	size_t msg_size = sizeof(msg->header) + payload_size;
-	...
-	msg = kzalloc(msg_size, GFP_KERNEL);
+Reject interface specifications that exceed MAXVARGS instead of writing
+past the end of the fixed argument arrays.
 
-but then receives the response with msg_size as the payload cap:
-
-	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
-
-vhost_user_recv() reads the header, then full_read()s header.size bytes
-into &msg->payload after checking only "size > max_payload_size". The
-payload area is msg_size - sizeof(msg->header) == payload_size bytes, so
-passing msg_size as the cap lets a peer set header.size up to msg_size
-and write sizeof(struct vhost_user_msg_header) (12) bytes past the end
-of the kzalloc(msg_size) buffer -- a slab out-of-bounds write of
-peer-controlled content.
-
-Pass payload_size, which is the size the payload area was allocated for.
-
-A malicious or compromised vhost-user backend triggers this during
-device probe (vu_get -> vhost_user_get_config) with no guest action,
-which matters in the confidential-computing model where the guest does
-not trust the device backend.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
-Reviewed-by: Richard Weinberger <richard@nod.at>
-Link: https://patch.msgid.link/20260622124750.1694957-1-michael.bommarito@gmail.com
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260424070106.1-uml-vector-v2-pengpeng@iscas.ac.cn
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e6d11b42861a` to the checked-out Linux v7.3.6 tree.** Its
-UML virtio driver allows a backend reply to write up to 12 bytes past
-the requested heap allocation. The patch corrects one receive limit,
-applies cleanly, and preserves valid configuration reads. I tested the
-fixed functions with mocked transport I/O. [Local receive
-check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:156) ·
-[Affected call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571)
+**Backport `9756ecdbffe61` to the checked-out Linux `v7.3.6` tree.** Its
+UML vector interface parser can write beyond a heap-allocated argument
+list. The upstream patch applies cleanly, preserves all 20 valid
+argument slots, and rejects excess input through an error path both
+callers already handle. I verified those boundaries on the patched
+parser.
 
-## Verification
+### Phase 1 — Commit message forensics
 
-### Phase 1 — Commit message
+- **1.1 Record:** Subsystem `um: vector`. Action verb `reject`. The
+  intent is to reject interface specifications that exceed the parser’s
+  fixed capacity.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>`, `Link:` to the
+  v2 submission, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. It has no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The posted
+  version does identify the introducing commit. [Linked v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **1.3 Record:** The author describes an unchecked count used to index
+  two fixed arrays. The stated failure is an out-of-bounds write. The
+  message gives no affected kernel version, observed crash, or sanitizer
+  trace.
+- **1.4 Record:** This is an explicit memory-safety fix. The subject
+  describes the input policy and the body explains the unsafe write it
+  prevents.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git log` on the named upstream ref identified
-`e6d11b42861a`. Subsystem `um: virtio_uml`, verb `fix`, intent to
-correct a heap overflow in `vhost_user_get_config()`. |
-| 1.2 Tags | The Git message contains `Assisted-by: Claude:claude-
-opus-4-8`, `Signed-off-by: Michael Bommarito
-<michael.bommarito@gmail.com>`, `Reviewed-by: Richard Weinberger
-<richard@nod.at>`, the `Link` below, and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. It contains no `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission linked by
-the commit](https://patch.msgid.link/20260622124750.1694957-1-
-michael.bommarito@gmail.com) |
-| 1.3 Body | The author describes a backend-controlled out-of-bounds
-write during a configuration read and identifies device probe as a
-reachable path. The body gives the size arithmetic. It names no affected
-release and includes no crash trace or observed deployment incident. |
-| 1.4 Hidden fix | The subject explicitly identifies the bug. The
-implementation confirms a memory-safety correction. |
+### Phase 2 — Diff analysis
 
-### Phase 2 — Diff and correctness
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the full diff show one file,
-`arch/um/drivers/virtio_uml.c`, one function, one hunk, **+1/−1**. |
-| 2.2 Before and after | On the normal `GET_CONFIG` reply path, the
-caller changes the receive cap from `msg_size` to `payload_size`. The
-allocation includes the header and payload. The receiver consumes the
-header separately, checks the advertised length, then reads into
-`&msg->payload`. [Allocation and call](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:548) · [Receiver](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:151) |
-| 2.3 Mechanism | The packed header has three `u32` fields and occupies
-12 bytes. The old limit therefore exceeds the destination capacity by 12
-bytes. The caller’s subsequent exact-size check runs **after** the
-payload read, too late to protect the allocation. [Wire
-layout](/home/sasha/linux-cve/arch/um/drivers/vhost_user.h:71) · [Post-
-read check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:579) |
-| 2.4 Fix quality | The new cap equals the allocated space starting at
-the payload. I compiled the candidate’s getter and receive functions
-against the local wire header with mock I/O. Across three offsets and
-four widths, all **12 exact-size replies** returned the expected data.
-All **12 oversized header-only cases** took the `-EPROTO` path before a
-body read and left the caller’s output untouched. |
+- **2.1 Record:** One file, `arch/um/drivers/vector_user.c`, changes by
+  **+3/−0**, including one blank line. The only modified function is
+  `uml_parse_vector_ifspec()`.
+- **2.2 Record:** Previously, the parser stored a token or value pointer
+  whenever a new field started. The single hunk checks `numargs >=
+  MAXVARGS` before either store. At capacity it enters `cleanup`, logs
+  the parse failure, frees the argument list, and returns `NULL`.
+  [Parser and existing cleanup]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:81)
+- **2.3 Record:** This is a heap out-of-bounds write. `MAXVARGS` is 20,
+  both arrays have 20 elements, and `values` is the final member of
+  `struct arglist`. An excess value store therefore extends beyond the
+  allocated structure. [Array declarations]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.h:52)
+- **2.4 Record:** The guard is correctly placed. The twentieth pair uses
+  index 19, and the count advances only after its value is stored. A
+  sanitizer-enabled test of the patched function verified all accepted
+  keys and values and confirmed cleanup on overflow. Regression risk is
+  very low.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `git blame` attributes the current call
-spelling to `2cd097ba8c05`, which introduced the response wrapper.
-Reading that diff and its predecessor shows that **`5d38f324993f`
-introduced the bug** with the original driver: it passed `msg_size` to
-the earlier receiver, which also read into the payload. Ancestry checks
-place the introduction after v5.3 and in v5.4-rc1 and v5.4. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | There is no `Fixes` trailer to follow. The
-original driver diff independently establishes the introduction. |
-| 3.3 File history | The latest 20 local file commits include mconsole
-device addition, probe lifetime handling, locking changes, and a
-`SET_MEM_TABLE` send-size fix. Inspection of the current getter confirms
-the incorrect receive cap survived them. |
-| 3.4 Author | The path-limited author log shows other UML contributions
-by Michael Bommarito, including `af421e9aed392` and `91e901c65b4da`. The
-local UML maintainer entry lists Richard Weinberger, Anton Ivanov, and
-Johannes Berg. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 Prerequisites | The patch references no prerequisite commit. The
-local function already computes `payload_size` and the receiver already
-accepts a payload cap. The candidate is an ancestor of the named
-mainline ref `origin/master`. |
+- **3.1 Record:** Blame attributes the parser, both unchecked stores,
+  and both array declarations to Anton Ivanov’s `49da7e64f33e8`, “High
+  Performance UML Vector Network Driver.” Release-tag ancestry
+  establishes **v4.17** as the first final release containing it. The
+  commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer to
+  follow. Both mailing-list revisions name `49da7e64f33e` in a `Fixes`
+  trailer, independently matching blame. Inspection of that commit
+  confirmed the unchecked parser was present from the driver’s
+  introduction.
+- **3.3 Record:** Subsequent file history includes VDE support, string-
+  copy changes, and transport error handling. None corrected the
+  argument count. The candidate is a standalone patch.
+- **3.4 Record:** Pengpeng Hou also contributed UML fixes for bounded
+  mconsole version formatting (`5bde583d13efe`) and argument-separator
+  accounting (`2f897199494f8`). The UML maintainer list names Johannes
+  Berg, Richard Weinberger, and Anton Ivanov. Berg committed this patch.
+  [UML maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite backport is needed. The constant,
+  count, and cleanup label all exist locally. The entire local target
+  file matches the upstream patch’s preimage byte for byte.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c e6d11b42861a` matched the
-submission by patch ID. `-a` found one revision, v1, dated June 22,
-2026. The `-m` thread contained the submission and Weinberger’s July 22
-`Reviewed-by` reply. That reply raised no objection, requested no
-change, and made no stable nomination. [Review thread](https://lore.kern
-el.org/all/20260622124750.1694957-1-michael.bommarito@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` listed all three UML maintainers, Kees
-Cook, Tiwei Bie, Michael Bommarito, `linux-um`, and `linux-kernel`.
-Weinberger is the reviewer evidenced by the thread. |
-| 4.3 Bug report | The commit link resolves through `b4` to the patch
-submission. The retrieved thread contains no separate user report,
-sanitizer result, or affected-user count. |
-| 4.4 Series | `b4 -a` and the author/subject archive searches found a
-standalone `[PATCH]` and its review. No companion patch or later
-revision surfaced. |
-| 4.5 Stable discussion | **Unverified beyond the original thread.**
-Direct lore requests returned HTTP 403, the web search returned no
-result, and the stable-list-specific `b4` query returned a server error
-after retrying with the client initialized. The broader subject query
-returned the submission and review. The verdict does not rely on stable-
-list history. |
+- **4.1 Record:** `b4 dig` matched v2 by patch ID. Its revision listing
+  displayed v2, and the retrieved three-message thread contained v1,
+  Berg’s reply, and v2. Berg requested removal of a blank line between
+  trailers. Both revisions have the same code diff. The thread contains
+  no technical objection, NAK, or stable nomination. [v1 and review
+  thread](https://lore.kernel.org/linux-
+  um/20260417073704.1817-1-pengpeng@iscas.ac.cn/) · [Berg’s reply](https
+  ://patch.msgid.link/453f5e190ee7bc03c5e9c6326982559e40bed0ab.camel@sip
+  solutions.net)
+- **4.2 Record:** `b4 dig -w` identified all three UML maintainers,
+  `linux-um`, and `linux-kernel` among the recipients. Berg replied and
+  signed off. Receipt alone provides no review or testing evidence from
+  the other recipients.
+- **4.3 Record:** The commit links to the patch submission. The thread
+  contains no separate incident report, crash trace, or count of
+  affected users. An archive search found no independent crash report
+  that I could verify.
+- **4.4 Record:** V1 and v2 are revisions of one patch. The thread
+  identifies no companion patch or dependency. [v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **4.5 Record:** The stable archive search surfaced an earlier
+  `vector_config()` memory-leak fix. I found no stable-specific
+  nomination, objection, or technical discussion about this bounds check
+  in the records retrieved.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The diff changes only
-`vhost_user_get_config()`. Semcode was unavailable, so I traced
-references with `git grep`, `rg`, and direct source inspection. |
-| 5.2 Caller | `vu_get()` is the sole direct caller. It is registered as
-the UML transport’s `virtio_config_ops.get` callback.
-[Caller](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:835) ·
-[Callback table](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:1116) |
-| 5.3 Callees | The getter allocates with `kzalloc()`, sends the
-request, receives through `vhost_user_recv_resp()` and
-`vhost_user_recv()`, then validates and copies the configuration.
-Receive errors go to `kfree(msg)`. [Getter](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:543) |
-| 5.4 Probe path | `virtio_uml_probe()` connects the backend socket and
-registers the virtio device. One concrete consumer is virtio-blk:
-`virtio_dev_probe()` dispatches to `virtblk_probe()`, which calls
-`virtblk_update_capacity()`. Its `virtio_cread()` reaches the
-transport’s `.get`. This configuration read can therefore occur during
-probe without a guest application issuing I/O. [UML
-registration](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:1227) ·
-[Virtio probe dispatch](/home/sasha/linux-
-cve/drivers/virtio/virtio.c:349) · [Block probe](/home/sasha/linux-
-cve/drivers/block/virtio_blk.c:1530) · [Capacity
-read](/home/sasha/linux-cve/drivers/block/virtio_blk.c:925) ·
-[Accessor](/home/sasha/linux-cve/include/linux/virtio_config.h:574) |
-| 5.5 Sibling paths | The other direct response-helper caller,
-`vhost_user_recv_u64()`, already passes the integer payload size. The
-separate request receiver counts its payload storage plus its explicit
-extension. Both corroborate the helper’s payload-only contract. [Integer
-reply](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:199) ·
-[Request buffer](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:386)
-|
+- **5.1 Record:** `uml_parse_vector_ifspec()` is the only changed
+  function.
+- **5.2 Record:** There are two direct callers. `vector_init()`
+  configures interfaces during late boot and skips an interface when
+  parsing returns `NULL`. `vector_config()` handles runtime
+  configuration, frees its copied input on parse failure, and returns
+  `-EINVAL`. [Boot caller](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1679) · [Runtime
+  caller](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:733)
+- **5.3 Record:** The parser uses `uml_kmalloc()` to allocate the fixed-
+  size object, `strlen()` to traverse the input, and `printk()` and
+  `kfree()` on failure. `uml_kmalloc()` delegates to `kmalloc()`.
+  [Allocator](/home/sasha/linux-cve/arch/um/kernel/mem.c:108)
+- **5.4 Record:** At boot, `vector_setup()` saves the interface
+  specification for `vector_init()`. At runtime, the UML management
+  console dispatches configuration to the registered `vector_config()`
+  callback. Both paths take operator-supplied configuration. Packet
+  reception is outside these call chains. [Boot and callback
+  registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1700) · [Console
+  dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:473)
+- **5.5 Record:** A scoped search found the parser is the only UML code
+  writing these arrays. `uml_vector_fetch_arg()` subsequently reads them
+  using `numargs` as its bound. Enforcing capacity at the writer also
+  protects that reader’s assumption. [Reader](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:69)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile reports `7.3.6`. The incorrect argument is
-present at line 571. Initial sandbox startup failed because `/tmp` had
-exhausted its inodes. The read-only checkout checks succeeded on retry.
-The matching project directory had no `memory` subdirectory. [Local
-call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571) |
-| 6.2 Clean application | `git apply --check --verbose` succeeded. Local
-`HEAD`, the working file, and the candidate’s parent all have the same
-driver blob, `7425a8548141a`. **No adjustment is needed.** |
-| 6.3 Equivalent fix | The candidate is outside local `HEAD`’s ancestry.
-A file-scoped history search found no matching corrective change. More
-decisively, the local source still performs the payload read with the
-excessive cap. |
+- **6.1 Record:** `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
+  The Makefile independently reports `7.3.6`. The unchecked stores are
+  present in this checkout. [Local parser](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:95)
+- **6.2 Record:** **Clean application.** `git apply --check --verbose`
+  succeeded on the upstream diff. Local `HEAD` and the upstream parent
+  both identify the target file as blob `2ea67e6fd067d`.
+- **6.3 Record:** No equivalent guard exists locally. The earlier fix
+  `8f88c73afe481` added `kfree(params)` to the runtime caller’s failure
+  path. It complements this change by releasing the caller’s allocation
+  when parsing fails. [Caller cleanup](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:754)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL by reach**: this is the architecture-
-specific User-Mode Linux virtio transport. Its Kconfig entry identifies
-it as the driver for virtio devices over vhost-user sockets.
-[Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:142) |
-| 7.2 Activity | The 20-entry `arch/um` history shows active
-maintenance, including time-travel scheduling and host compatibility
-fixes. Driver-specific blame dates this particular defect to the
-original implementation. |
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The affected code
+  belongs to the architecture-specific User-Mode Linux vector network
+  driver, built with `CONFIG_UML_NET_VECTOR`. [Driver
+  Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** The UML drivers directory remains active. Its recent
+  local history includes a vector receive-path use-after-free fix
+  (`af421e9aed392`) and other driver changes. Blame shows the argument
+  stores themselves date to the original implementation.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | UML instances using `CONFIG_VIRTIO_UML`, a
-configured vhost-user backend, and negotiated
-`VHOST_USER_PROTOCOL_F_CONFIG`. The getter returns early when that
-protocol feature is absent. [Feature negotiation](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:510) · [Getter
-guard](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:552) |
-| 8.2 Trigger | A configuration read must receive a malformed backend
-reply. Probe supplies an ordinary opportunity for the read. The failure
-depends on reply length and requires no timing race. A standalone
-trigger by an unprivileged guest process and real-world occurrence rates
-are unverified. |
-| 8.3 Severity | **HIGH** for the affected instance: backend-controlled
-data can be written beyond a kernel heap allocation. The code
-establishes the overwrite. A resulting panic, privilege escalation, or
-deployment incident was not demonstrated. |
-| 8.4 Risk–benefit | **High benefit for affected users, low regression
-risk.** The one-argument change rejects oversized replies before
-copying. Valid replies retain their expected size and passed the focused
-test. Live UML/backend integration remains untested here. |
+- **8.1 Record:** The affected population is operators of UML instances
+  with vector networking enabled. The runtime management-console path
+  additionally requires `CONFIG_MCONSOLE`. [Build
+  rules](/home/sasha/linux-cve/arch/um/drivers/Makefile:30) · [Console
+  configuration](/home/sasha/linux-cve/arch/um/Kconfig:195)
+- **8.2 Record:** The trigger is an over-capacity interface
+  specification during configuration. It is deterministic and requires
+  no race. UML can run under an unprivileged host account, so an
+  operator can reach the boot path in their own instance. Reachability
+  from an ordinary guest account was not established. [UML execution
+  model](/home/sasha/linux-
+  cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:36)
+- **8.3 Record:** **CRITICAL for the affected UML instance under the
+  requested memory-corruption rubric.** The source establishes a write
+  outside a UML kernel heap object. A specific crash, privilege
+  escalation, or host impact remains unverified and carries no weight in
+  the verdict.
+- **8.4 Record:** **High benefit for affected users, very low regression
+  risk.** One comparison protects both writes. The maximum valid
+  configuration still parses correctly, and both callers already handle
+  rejection.
 
-### Phase 9 — Stable decision
+### Phase 9 — Final synthesis
 
-| Step | Record: |
+- **9.1 Record:** Evidence for backporting is the verified out-of-bounds
+  write, two reachable configuration paths, exact preimage match, clean
+  application, and successful boundary test. The limiting factors are
+  the UML-specific scope and need for an over-capacity configuration.
+  Outstanding uncertainties are incident frequency and full-system
+  runtime testing.
+- **9.2 Record:** The requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Guard precedes both
+  stores. The isolated patched-parser test passed under ASan and UBSan.
+  |
+  | Fixes a real user-affecting bug | **PASS** | Both configuration
+  callers reach the unchecked parser in this tree. |
+  | Fixes an important issue | **PASS** | Prevents a write outside an
+  allocated kernel object. |
+  | Small and contained | **PASS** | Three inserted lines, one function,
+  one file. |
+  | No new feature or API | **PASS** | Enforces the existing array
+  capacity through the existing error path. |
+  | Applies to the local tree | **PASS** | Identical preimage and
+  successful `git apply --check`. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  direct memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to the
+  checked-out tree.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 9.1 Evidence balance | In favor: a demonstrable heap bound violation,
-a verified probe caller, maintainer review, focused test coverage, and
-an exact local preimage. The exposure is limited to the configured UML
-transport. Remaining uncertainties are live integration, observed
-incidents, and wider stable-list discussion. |
-| 9.2 Stable rules | **1. Correct and tested — PASS**, from the size
-invariant and 24 mock-I/O cases. **2. Real bug — PASS**, the local
-receiver accepts more bytes than its destination holds. **3. Important —
-PASS**, kernel heap overwrite. **4. Contained — PASS**, one argument in
-one function. **5. No new feature or API — PASS**, the existing helper
-receives its intended bound. **6. Applies locally — PASS**, verified by
-blob identity and dry-run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | None needed. The patch qualifies directly as a memory-
-safety fix. |
-| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
+| 1 | Read the upstream commit object and compared its subject, body,
+author, committer, and three trailers with the supplied candidate. The
+exact-subject lookup found `9756ecdbffe61` on `origin/master`. |
+| 2 | Inspected `git show --stat --patch`, the local parser, the
+structure definition, and the cleanup label. Confirmed one hunk, +3/−0,
+20 slots per array, and the guard before both writes. |
+| 3 | Ran line-range blame, inspected the introducing commit, checked
+ancestry against `HEAD` and release tags, and reviewed path-limited file
+and author histories. The introduction is absent from `v4.16` and
+present in `v4.17-rc1` and `v4.17`. Checked the UML entry in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved both revision threads
+with `b4 mbox`. Compared diffs, trailers, recipients, and Berg’s reply.
+Direct web access failed, but `b4` retrieved the messages. Exact stable-
+subject and crash-report queries returned HTTP 404. A broader stable
+parser query succeeded and identified the distinct caller leak fix. |
+| 5 | Used `git grep` and source inspection to locate both callers, the
+array reader and writers, the allocator, boot registration, mconsole
+dispatch, and both callers’ failure handling. |
+| 6 | Checked the exact tag, Makefile version, file blobs, target-file
+diff, guard-related history, and ancestry. Ran `git apply --check
+--verbose` successfully. Inspected the separate caller cleanup with
+blame. |
+| 7 | Read UML Kconfig, Makefile, and the last 20 path-limited UML
+driver history entries to establish build scope and subsystem activity.
 |
+| 8 | Checked UML’s documented host privilege model. Compiled the exact
+fixed parser with the local header and host allocation/logging stubs
+under ASan and UBSan. Tests with 0, 1, 19, and 20 pairs verified every
+returned field. The 21-pair test verified `NULL` and exactly one cleanup
+free. No full UML boot or mconsole integration test was run. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified mainline ancestry. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository checks and isolated test
+completed on retry. |
 
 **YES**
 
- arch/um/drivers/virtio_uml.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/um/drivers/vector_user.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/um/drivers/virtio_uml.c b/arch/um/drivers/virtio_uml.c
-index 7425a8548141a..38e960bec9e65 100644
---- a/arch/um/drivers/virtio_uml.c
-+++ b/arch/um/drivers/virtio_uml.c
-@@ -568,7 +568,7 @@ static void vhost_user_get_config(struct virtio_uml_device *vu_dev,
- 		goto free;
- 	}
- 
--	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
-+	rc = vhost_user_recv_resp(vu_dev, msg, payload_size);
- 	if (rc) {
- 		vu_err(vu_dev,
- 		       "receiving VHOST_USER_GET_CONFIG response failed: %d\n",
+diff --git a/arch/um/drivers/vector_user.c b/arch/um/drivers/vector_user.c
+index 2ea67e6fd067d..3bee634f21027 100644
+--- a/arch/um/drivers/vector_user.c
++++ b/arch/um/drivers/vector_user.c
+@@ -93,6 +93,9 @@ struct arglist *uml_parse_vector_ifspec(char *arg)
+ 	len = strlen(arg);
+ 	for (pos = 0; pos < len; pos++) {
+ 		if (next_starts) {
++			if (result->numargs >= MAXVARGS)
++				goto cleanup;
++
+ 			if (parsing_token) {
+ 				result->tokens[result->numargs] = arg + pos;
+ 			} else {
 -- 
 2.53.0
 
