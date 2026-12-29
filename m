@@ -2,74 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F59606A684
-	for <linux-um@archiver.kernel.org>; Mon, 28 Dec 2026 14:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190A0606A31F
+	for <linux-um@archiver.kernel.org>; Tue, 29 Dec 2026 15:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzPg1L2E;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zXdQBgi0;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=h0Y+zaR1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xX2og9yT;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Nw0aLhwk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6vEfBmh9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VrhJaYvkI9OYHrywW41y+cZBH8RC0eNO92ZnGZxL7ag=; b=nzPg1L2EjGoZoKY9X6kf7uU4LX
-	7C4E5DQhsUMcqsz/9AdDGrebpvvrfhlrXOMGOqFaliHHEMVG06XT4pM5EO2YlB93kPoSy/hPjspUm
-	/14LkMEnxkkm2mjC8Vl/inSchPy2NQXthM6y7uG/fWp9jWmoAEW/Z8zgmzoho6L2CMFKHLprTLbKR
-	MPuarxJ5bptyWY2aUqfSVUAwDFem5Nx1QLTxVtKYRgi04UH+b5uiH98Y1jwC1OBTloHQGH+sbo1A+
-	CzZ2xn6Z9XI/rmQK/PKFO4VdBbrKTPUtY73/VtBW764FIZJi9n10K5sivdr2fbtAThuNiNM4gaDKw
-	YOBrTMcg==;
+	bh=n11h26tIKBzCsOT0U7XJCicVEupqCmuFjud+ZGGVmZE=; b=xX2og9yTtwiJRfYb2cpqoG4Jt0
+	USOOT3pDBA8gyFt9m5uz1/EAVmSRw2xWOBqkgYghiXCXLwQ7ZQUzOZJHu09lGY4qP01ghdcxJDn+/
+	j55Z6He6lrQ366Fh3LzgkCkn/XcdMSZdGH1EtQf9eKTnBiVy6zYFM/j/FYQr7xrEXLei8/rfZWTVM
+	U06FdujI6dI5LqW4lK9EJz8N+KyFYH4fOO/8Tm4EJ50Dc5gLlwf1mx58Mb8y00wC242VHduwR30xE
+	7AHjx8Uz/DaS1/5kF9zIyRRuHCvPo+yUgo82eEV8oCkKuAT2djtiiqE+NypmXiLuZHzEzuZiL+y/e
+	YWS7SroQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBrk-00000002Sts-0gHH;
-	Mon, 28 Dec 2026 14:38:24 +0000
+	id 1xiYxF-000000048ZE-1mEE;
+	Tue, 29 Dec 2026 15:17:37 +0000
 Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBrh-00000002StJ-3lvJ
+	id 1xiYxC-000000048Yp-03f5
 	for linux-um@lists.infradead.org;
-	Mon, 28 Dec 2026 14:38:23 +0000
-Date: Mon, 28 Dec 2026 15:38:17 +0100
+	Tue, 29 Dec 2026 15:17:35 +0000
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1798468699;
+	s=2020; t=1798557449;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VrhJaYvkI9OYHrywW41y+cZBH8RC0eNO92ZnGZxL7ag=;
-	b=zXdQBgi0zqXagy5QVplhZFr7KEzsITQM6a5QZ7EMY7M6nwV381MPlWaT+CxLSFuHjgwUBt
-	Pq+A3PMy5jyFJriqfo+7crr+JmI+22xQuZrHPG5aVion7bH1f0G6dB05gtJZ6mgFi2IbDB
-	jzQMQxDiLNacB7xKvSMEp5eqQieHdINGSqvyH7CKPtAyz6HrqLAsTKzWS3H5pGZDe9U9WF
-	FOr4m0iIQ2nCjg2woLcNIVROjOuvmQv9HwSzMWpKrusbys7CwD2+AgTyTiPt8uQDswJqI9
-	B3jbRuIV1Y6KYxjrLaNRZRY6xPyppP5GXIwAIZ40d5HYV1mrrwvH1fj0zGPPmw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=n11h26tIKBzCsOT0U7XJCicVEupqCmuFjud+ZGGVmZE=;
+	b=Nw0aLhwklaNOWYP7BqQzezygAeJn+4lyjWB/j9KdoQcSEVgdML4w/YeFJ7x2eVGyyj/rEm
+	8JoLFZasqvlYA8eygv1O11FI0xe8LcvEaRYiyvYveJTJQNkQVwQB0hinlZxBsZFwD1Ha1n
+	6sBlIwoh2jtEDfKvWFoK5Yz+xhsznOW9SayYjima173v+n333WlFfsJXUJpOi5VWXDcrCx
+	JyTP6BP0pygyBhpSikYu2LIU77hWRmxEwTCVBhXjl/OL1FSLIZ5nLgyfKop88NQiCNQpEd
+	GRmVNa3LqujDxq/DAi5rBUG26N9sK+uLAmaVQah07fO2nz6dgwwg8LpI0/G2bg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1798468699;
+	s=2020e; t=1798557449;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VrhJaYvkI9OYHrywW41y+cZBH8RC0eNO92ZnGZxL7ag=;
-	b=h0Y+zaR1gCLjuf25j4prQ9U/9aU9L0Uj0W9LaiCwRDJY3Bj++0f9Qj3lBbD/wQLxRhc/DD
-	D6kGKPTdXtv1XwCg==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-um@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] um: link .lbss/.ldata/.lrodata correctly
-Message-ID: <20261228153328-2eb05c6b-b068-43e3-8c55-f74483991b92@linutronix.de>
-References: <20260923153523.987904-5-johannes@sipsolutions.net>
- <20260923173523.3675aee4f2fc.Id8b553b971d1428abb1bd1222016758314af3098@changeid>
- <20261228145931-eba2f149-a7c3-4e07-8062-11a0e70d6619@linutronix.de>
- <b04f9faeca31934955fef2f8fb2dc6260dc29aa7.camel@sipsolutions.net>
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=n11h26tIKBzCsOT0U7XJCicVEupqCmuFjud+ZGGVmZE=;
+	b=6vEfBmh9+5R3RRJjdiHaUIaXGvFzYGoTa9Qfon9+398Ixm/5yMANGiguzERh7F8Z3yJhMh
+	fZTwQVmTYYFHJVCA==
+Date: Tue, 29 Dec 2026 16:17:19 +0100
+Subject: [PATCH] um: contain .lrodata within __end_rodata
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <b04f9faeca31934955fef2f8fb2dc6260dc29aa7.camel@sipsolutions.net>
+Message-Id: <20261229-uml-lrodata-v1-1-01af7cd4f63d@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NywqDMBBFf0VmbcCMD9r+iriIOuoUq3WSiCD+u
+ 7F1eeDcc3ewJEwWXtEOQitbnqcAOo6gGczUk+I2MGCChUZ8Kv8Z1Shza5xRjzzTOWk0aZZCWHy
+ FOt5+tbL6s/X1mxp3JW5DaPHhxt3acZxlA2olhAAAAA==
+X-Change-ID: 20261229-uml-lrodata-85415e12a343
+To: Richard Weinberger <richard@nod.at>, 
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798557447; l=1396;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=j9rcFYeIRAvjLL3EgQvhImjt/MI+A8frQGZSgxv87XE=;
+ b=7eCWS+E2NtFr5ku0gs57A6y4bV/HTa4WLE5e6GszW4wXnuqRp7Uje6mymfEKfEyaGbY2TBYWS
+ 2nO4g8TfQ3VDoBYy/7XS1Dt9ExJt4moGqpjfTMmFu/DPAX1KGkze4ri
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_063822_075466_9E39AC8D 
-X-CRM114-Status: GOOD (  14.63  )
+X-CRM114-CacheID: sfid-20261229_071734_210607_25C7C8F4 
+X-CRM114-Status: UNSURE (   5.78  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-um@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,42 +89,54 @@ List-Help: <mailto:linux-um-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-um>,
  <mailto:linux-um-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-um" <linux-um-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 03:25:53PM +0100, Johannes Berg wrote:
-> On Mon, 2026-12-28 at 15:05 +0100, Thomas Wei�schuh wrote:
-> > 
-> > > +++ b/arch/um/include/asm/common.lds.S
-> > > @@ -11,6 +11,8 @@
-> > >  
-> > >    RO_DATA(4096)
-> > >  
-> > > +  .lrodata : { *(.lrodata .lrodata.[0-9a-zA-Z_]* .lrodata..L*) }
-> > 
-> > For me this bit has the reverse effect of what the commit message promises.
-> > String constants end up in this section, not in RO_DATA() above anymore.
-> > So they are outside of __start_rodata/__end_rodata.
-> > Which leads to: is_kernel_rodata((unsigned long)"foo") -> false,
-> > breaks things like kfree_const().
-> 
-> Strange. So before it wasn't even considered _kernel_ for me, maybe it's
-> just two separate issues?
+Since the new explicit placement of .lrodata means that it is not
+contained within __start_rodata/__end_rodata anymore. Previously it
+might have worked by accident due to the implicit orphan section
+handling of the linker.
 
-It might also have been a clang bug originally, which has since been fixed.
+This breaks is_kernel_rodata() for such symbols and therefore
+kfree_const() for string literals.
 
-> IOW, would you have noticed at all if it was not considered kernel? But given
-> that it's is_kernel_rodata() it seems you should have noticed?
+Manually override the __end_rodata label to also contain .lrodata.
+PowerPC does the same.
 
-I think the problem described in the commit message would also have triggered
-the issue I am running into now. (The static "none" fallback name from
-alloc_vfsmount() is actually freed). When I drop the explicit .lrodata handling
-from common.lds.S, everything works fine.
+Closes: https://lore.kernel.org/lkml/20261228145931-eba2f149-a7c3-4e07-8062-11a0e70d6619@linutronix.de/
+Fixes: 779c65ede680 ("um: link .lbss/.ldata/.lrodata correctly")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+ arch/um/include/asm/common.lds.S | 3 +++
+ 1 file changed, 3 insertions(+)
 
+diff --git a/arch/um/include/asm/common.lds.S b/arch/um/include/asm/common.lds.S
+index 7b0c6f8a9d4f..9083a0d420b1 100644
+--- a/arch/um/include/asm/common.lds.S
++++ b/arch/um/include/asm/common.lds.S
+@@ -13,6 +13,9 @@
+ 
+   .lrodata : { *(.lrodata .lrodata.[0-9a-zA-Z_]* .lrodata..L*) }
+ 
++  . = ALIGN(4096);
++  __end_rodata = .;
++
+   .unprotected : { *(.unprotected) }
+   . = ALIGN(4096);
+   PROVIDE (_unprotected_end = .);
 
-Thomas
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261229-uml-lrodata-85415e12a343
+
+Best regards,
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+
 
